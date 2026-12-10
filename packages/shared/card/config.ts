@@ -8,6 +8,7 @@ import {
   number,
   oneOf,
 } from "../settings";
+import { readTheme, type Theme } from "../christmas";
 import { LIGHTS, type Light } from "./light";
 
 const VISIBILITIES = ["always", "after_gift"] as const;
@@ -22,6 +23,7 @@ export interface Settings {
   showPhoto: boolean;
   showCombo: boolean;
   showCoins: boolean;
+  theme: Theme;
   layout: (typeof LAYOUTS)[number];
   align: (typeof ALIGNS)[number];
   font: string;
@@ -48,6 +50,7 @@ export function defaults(title: string): Settings {
     showPhoto: true,
     showCombo: true,
     showCoins: true,
+    theme: "standard",
     layout: "stacked",
     align: "center",
     font: "",
@@ -77,6 +80,7 @@ export function readSettings(config: ConfigData, previous: Settings): Settings {
     showPhoto: boolean(config.show_photo, previous.showPhoto),
     showCombo: boolean(config.show_combo, previous.showCombo),
     showCoins: boolean(config.show_coins, previous.showCoins),
+    theme: readTheme(config.theme, previous.theme),
     layout: oneOf(config.layout, LAYOUTS, previous.layout),
     align: oneOf(config.align, ALIGNS, previous.align),
     font: font.length <= FONT_MAX_LENGTH ? font : previous.font,

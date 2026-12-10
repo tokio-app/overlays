@@ -2,6 +2,9 @@
 // who sent it. Each overlay starts it with its own id, title and rule.
 import { tokio, TOKIO_EVENTS, type GiftData } from "@tokioapp/overlay";
 import { css, mix, parseColor, type RGB } from "../color";
+import { applyTheme, santaHat } from "../christmas";
+import { holly, SNOWFLAKE } from "../christmas/icons";
+import "../christmas/style.css";
 import { COIN } from "../icons";
 import { Streaks } from "../streaks";
 import {
@@ -59,6 +62,7 @@ const box = document.getElementById("box")!;
 const combo = document.getElementById("combo")!;
 const comboCount = document.getElementById("combo-count")!;
 const who = document.getElementById("who")!;
+const photoFrame = document.getElementById("photo-frame")!;
 const photo = document.getElementById("photo")!;
 const nameInk = document.getElementById("name")!;
 const worth = document.getElementById("worth")!;
@@ -134,6 +138,12 @@ export function startCard(options: CardOptions) {
   for (const coin of document.querySelectorAll(".coin")) coin.innerHTML = COIN;
   // A gift picture that doesn't load shows the drawn box.
   gift.addEventListener("error", () => showPicture(false));
+  // The Christmas pieces, which style.css shows only in that theme.
+  santaHat(photoFrame);
+  title.insertAdjacentHTML(
+    "beforeend",
+    `<span class="holly" aria-hidden="true">${holly()}</span>`,
+  );
   applySettings();
   if (!demo) restore();
   paint();
@@ -374,6 +384,7 @@ function applySettings() {
   root.setProperty("--halo-soft", css(dusk, 0.26));
   root.setProperty("--glow", css(mix(ray, WHITE, 0.45), 0.55));
 
+  applyTheme(s.theme);
   const motion = !reduceMotion.matches;
   stage.dataset.layout = s.layout;
   stage.dataset.align = s.align;
@@ -406,7 +417,7 @@ function paint() {
       setPicture(photo, shown.picture);
     }
   }
-  photo.hidden = !settings.showPhoto;
+  photoFrame.hidden = !settings.showPhoto;
   paintCombo();
   cancelAnimationFrame(countFrame);
   coinsShown = shown ? coinsOf(shown) : 0;
@@ -678,7 +689,8 @@ function burst(delay: number) {
     const width = size * (0.12 + Math.random() * 0.12);
     const spark = document.createElement("span");
     spark.className = "spark";
-    spark.innerHTML = SPARK;
+    // At Christmas they are snowflakes.
+    spark.innerHTML = settings.theme === "christmas" ? SNOWFLAKE : SPARK;
     Object.assign(spark.style, {
       width: `${width}px`,
       height: `${width}px`,
@@ -762,7 +774,9 @@ function done(animation: Animation) {
 
 // Writes an outlined text: its outline behind and its fill over it.
 function setInk(el: HTMLElement, text: string) {
-  for (const span of el.children) span.textContent = text;
+  for (const span of el.querySelectorAll(":scope > .back, :scope > .face")) {
+    span.textContent = text;
+  }
 }
 
 function shorten(name: string) {
