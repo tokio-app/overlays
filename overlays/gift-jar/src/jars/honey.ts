@@ -374,6 +374,7 @@ export const honey: JarDesign = {
   outside,
   mouth: { left: CX - 64, right: CX + 64, y: NECK.top },
   bodyTop: 140,
+  rim: { cx: CX, y: NECK.top, rx: NECK.lip, ry: NECK.lip * lipTilt, inner: 64 },
   bodyArea: areaBelow(outline, 140),
   bubbleX: bubbleEdge(() => CX - R, BUBBLE_Y),
   bubbleY: BUBBLE_Y,

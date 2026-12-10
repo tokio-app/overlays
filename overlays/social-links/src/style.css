@@ -22,7 +22,8 @@ body {
   background: transparent;
 }
 
-svg {
+/* Not the snow cap, which sizes itself. */
+svg:not(.snowcap) {
   display: block;
   width: 100%;
   height: 100%;
@@ -46,6 +47,19 @@ svg {
 
 #stage[data-align="right"] {
   align-items: flex-end;
+}
+
+/* The card's snow sits on this and follows its corners. */
+.slot {
+  position: relative;
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+/* Room above each card for its snow. */
+html[data-theme="christmas"] #stage {
+  padding-top: 1rem;
+  gap: 0.9rem;
 }
 
 .card {

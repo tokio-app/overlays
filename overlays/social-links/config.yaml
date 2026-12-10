@@ -201,6 +201,22 @@ fields:
       placeholder: "!socials"
       value: "!socials"
       default: "!socials"
+  - name: Theme
+    id: theme
+    type: dropdown
+    section: card
+    translations: { es: Tema }
+    attributes:
+      multiple: false
+      value: standard
+      default: standard
+      options:
+        - value: standard
+          label: Standard
+          translations: { es: Estándar }
+        - value: christmas
+          label: Christmas
+          translations: { es: Navidad }
   - name: Name shown
     id: text
     type: dropdown

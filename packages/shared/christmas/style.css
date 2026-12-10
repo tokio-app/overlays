@@ -1,0 +1,87 @@
+/* The Christmas theme's pieces. They show only while the page has html[data-theme="christmas"]
+   (applyTheme), so an overlay can add them once and leave them in place. */
+:root {
+  --xmas-red: #f43f5e;
+  --xmas-red-dark: #be123c;
+  --xmas-pine: #1f7a4a;
+  --xmas-pine-dark: #14532d;
+  --xmas-gold: #ffc93c;
+  --xmas-snow: #f8fafc;
+  --xmas-snow-shade: #d5e0ea;
+}
+
+html:not([data-theme="christmas"])
+  :is(.snowcap, .xmas-lights, .santa-hat, .holly) {
+  display: none;
+}
+
+/* Behind everything else on the page. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.snowcap {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
+}
+
+.xmas-lights {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: -5px;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.xmas-lights svg {
+  overflow: visible;
+}
+
+.xmas-lights .bulb {
+  filter: drop-shadow(0 0 3px var(--glow));
+  animation: xmas-twinkle var(--twinkle, 3s) ease-in-out var(--delay, 0s)
+    infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* On a round photo's container, which must not clip it. The variables move it per overlay. */
+.santa-hat {
+  position: absolute;
+  z-index: 1;
+  left: var(--hat-left, -14%);
+  top: var(--hat-top, -44%);
+  width: var(--hat-width, 84%);
+  line-height: 0;
+  transform: rotate(var(--hat-tilt, -18deg));
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+}
+
+.santa-hat svg,
+.holly svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights .bulb {
+    animation: none;
+  }
+}

@@ -373,6 +373,13 @@ body {
   background: #d4d4d4;
 }
 
+/* The Santa hat on the tag's corner, clear of the crown. */
+.tag .santa-hat {
+  --hat-left: -16%;
+  --hat-top: -30%;
+  --hat-width: 64%;
+}
+
 .crown {
   position: absolute;
   top: -12px;

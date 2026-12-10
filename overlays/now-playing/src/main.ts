@@ -1,3 +1,6 @@
+import { applyTheme } from "@tokio-overlays/shared/christmas";
+import { hangLights } from "@tokio-overlays/shared/christmas/lights";
+import "@tokio-overlays/shared/christmas/style.css";
 import { entrance, leaving, play } from "@tokio-overlays/shared/entrances";
 import { tokio, TOKIO_EVENTS, type MusicInfo } from "@tokioapp/overlay";
 import { DEFAULTS, readSettings } from "./config";
@@ -8,6 +11,12 @@ import "./style.css";
 
 const stage = document.getElementById("stage")!;
 const card = document.getElementById("card")!;
+// Shown only with the Christmas theme. They hang from a strip along the card's top, so the
+// bulbs follow the Size setting rather than the layout's height.
+const rail = document.createElement("span");
+rail.className = "lights-rail";
+card.append(rail);
+hangLights(rail);
 const flipper = document.getElementById("flip")!;
 // The record sleeve's record, which turns inside its slide.
 const vinyl = document.getElementById("vinyl")!;
@@ -440,6 +449,7 @@ function applySettings() {
   next.dataset.style = s.nextStyle;
   nextLabel.textContent = s.nextLabel;
   upLabel.textContent = s.nextLabel;
+  applyTheme(s.theme);
 }
 
 /** Four made-up songs, the next one playing every SAMPLE_MS, until the first real queue. */

@@ -612,3 +612,56 @@ body {
   --deep: var(--coin-deep);
   font-variant-numeric: tabular-nums;
 }
+
+/* The Christmas theme: a Santa hat on the photo, holly on the title's corner, and snowflakes for
+   sparkles. The photo clips its picture, so the hat sits on the frame around it. */
+.photo-frame {
+  --hat-left: -22%;
+  --hat-top: -56%;
+  --hat-width: 100%;
+
+  position: relative;
+  flex: none;
+  display: block;
+}
+
+.photo-frame .photo {
+  display: block;
+}
+
+.title {
+  position: relative;
+}
+
+.title .holly {
+  position: absolute;
+  z-index: 1;
+  top: -0.42em;
+  left: -0.6em;
+  width: 1.5em;
+  line-height: 0;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 0.06em 0.06em rgb(0 0 0 / 0.45));
+}
+
+.spark {
+  color: #fff;
+}
+
+/* In a row, the hat needs room under the title, and the holly sits at the title's far end, away
+   from the hat. */
+html[data-theme="christmas"] [data-layout="row"] .title {
+  top: -0.4rem;
+}
+
+[data-layout="row"] .photo-frame {
+  --hat-left: -16%;
+  --hat-top: -40%;
+  --hat-width: 86%;
+}
+
+[data-layout="row"] .title .holly {
+  right: -0.6em;
+  left: auto;
+  transform: scaleX(-1) rotate(-24deg);
+}

@@ -42,6 +42,22 @@ fields:
       max: 15
       value: 5
       default: 5
+  - name: Theme
+    id: theme
+    type: dropdown
+    section: look
+    translations: { es: Tema }
+    attributes:
+      multiple: false
+      value: standard
+      default: standard
+      options:
+        - value: standard
+          label: Standard
+          translations: { es: Estándar }
+        - value: christmas
+          label: Christmas
+          translations: { es: Navidad }
   - name: Name on the banner
     id: shown_name
     type: dropdown

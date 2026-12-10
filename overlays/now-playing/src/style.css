@@ -67,6 +67,21 @@ body {
   box-shadow: 0 0.15rem 0.6rem rgb(0 0 0 / 0.35);
 }
 
+/* The Christmas lights' strip along the card's top, as tall as the pill. main.ts hangs them on it. */
+.card {
+  position: relative;
+}
+
+.lights-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5rem;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 /* The cover cut round, with a ring in the accent color around it and a gap of the card's color
    between. The hole in the middle is what shows it turning. */
 .disc {

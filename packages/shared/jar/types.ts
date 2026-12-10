@@ -11,6 +11,16 @@ export interface Rect {
   height: number;
 }
 
+/** An ellipse seen from a little above, as a rim's or lid's top: its center, half-widths and opening. */
+export interface Rim {
+  cx: number;
+  y: number;
+  rx: number;
+  ry: number;
+  /** The opening's half-width, for a rim. A lid has none. */
+  inner?: number;
+}
+
 /** A thin static rectangle the gifts rest against, in the jar's units. */
 export interface Wall {
   x: number;
@@ -53,6 +63,18 @@ export interface JarShape {
   bodyTop: number;
   /** The area inside the body below its top, in px², for how many gifts a reload pours. */
   bodyArea: number;
+  /**
+   * The row the Christmas garland hangs from, where the art covers the bottom of the neck
+   * (dressJar's pick).
+   */
+  garlandY?: number;
+  /**
+   * The top of the rim or lid the Christmas snow lies on: an ellipse, and the opening's
+   * half-width inside it for a rim. Without it (or `lip`), no snow on top.
+   */
+  rim?: Rim;
+  /** A wavy rim's top edge instead, its back and its front lip, each from left to right. */
+  lip?: { back: Point[]; front: Point[] };
   /** How the glass bends the gifts behind it. None bends nothing. */
   lenses?: Lens[];
 }

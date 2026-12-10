@@ -9,6 +9,7 @@ import {
   oneOf,
 } from "@tokio-overlays/shared/settings";
 import { isRecord } from "@tokio-overlays/shared/util";
+import { readTheme, type Theme } from "@tokio-overlays/shared/christmas";
 
 export interface Account {
   platform: string;
@@ -39,6 +40,7 @@ export interface Settings {
   align: (typeof ALIGNS)[number];
   cardColor: string;
   textColor: string;
+  theme: Theme;
 }
 
 const PAPER = "#f1f5f9";
@@ -67,6 +69,7 @@ export const DEFAULTS: Settings = {
   align: "left",
   cardColor: "#18181b",
   textColor: PAPER,
+  theme: "standard",
 };
 
 function string(value: unknown, fallback: string) {
@@ -112,5 +115,6 @@ export function readSettings(
     align: oneOf(config.align, ALIGNS, previous.align),
     cardColor: color(config.card_color, previous.cardColor),
     textColor: color(config.text_color, previous.textColor),
+    theme: readTheme(config.theme, previous.theme),
   };
 }

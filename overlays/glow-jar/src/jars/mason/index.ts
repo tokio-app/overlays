@@ -20,6 +20,8 @@ export const mason: JarPictures = {
   cord: "ribbon",
   // Below the shoulder, so the pile stops short of the neck.
   bodyTop: 160,
+  // The lid's top ring, read off front.png.
+  rim: { cx: 200, y: 53, rx: 122, ry: 13.5, inner: 104 },
   tag: { x: 282, y: 116 },
   sparkles: [
     { x: 134, y: 216, r: 9 },

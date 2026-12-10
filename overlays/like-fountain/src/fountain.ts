@@ -1,3 +1,4 @@
+import { SANTA_HAT } from "@tokio-overlays/shared/christmas/icons";
 import { clamp } from "@tokio-overlays/shared/util";
 import type { UserData } from "@tokioapp/overlay";
 
@@ -17,6 +18,8 @@ export interface FountainOptions {
   pictures: boolean;
   /** Each heart takes one of the two. */
   colors: [string, string];
+  /** The Christmas theme: some hearts are snowflakes, and pictures wear Santa hats. */
+  christmas: boolean;
 }
 
 // Where one like's hearts rise: a column at a side or in the middle, or anywhere along the bottom.
@@ -56,6 +59,8 @@ interface Picture {
   img: HTMLImageElement;
   status: "loading" | "loaded" | "failed";
   sprite?: HTMLCanvasElement;
+  /** Whether the sprite wears the hat. */
+  hat?: boolean;
 }
 
 // TikTok sends a viewer's taps in batches, after a short while or every 15 taps.
@@ -88,6 +93,19 @@ const HEART = new Path2D(
   "M12 21s-9-6.5-9-12.2C3 5.6 5.4 3.5 8 3.5c1.8 0 3.2 1 4 2.5.8-1.5 2.2-2.5 4-2.5 2.6 0 5 2.1 5 5.3C21 14.5 12 21 12 21z",
 );
 const HEART_BOX = { x: 3, y: 3.5, width: 18, height: 17.5 };
+// At Christmas, about this share of the hearts are snowflakes, in snow white.
+const SNOWFLAKES = 1 / 3;
+const SNOW = "#f8fafc";
+// The Santa hat on a picture, in diameters from its top left corner, as Top Likes wears it.
+const HAT = {
+  left: -0.1,
+  top: -0.36,
+  width: 0.76,
+  tilt: (-18 * Math.PI) / 180,
+};
+// Its picture (100 × 86), loaded the first time Christmas is on, and whether it has loaded.
+let hat: HTMLImageElement | undefined;
+let hatLoaded = false;
 
 // Kept so a viewer who likes again doesn't load their picture again. The oldest go first.
 const MAX_PICTURES = 100;
@@ -107,6 +125,7 @@ export class Fountain {
     size: 48,
     pictures: true,
     colors: ["#ff1f2f", "#22e632"],
+    christmas: false,
   };
   private _ctx: CanvasRenderingContext2D;
   private _width = 0;
@@ -129,6 +148,16 @@ export class Fountain {
   /** New settings apply to the hearts that rise from now on. */
   setOptions(options: FountainOptions) {
     this.options = options;
+    if (options.christmas && !hat) {
+      hat = new Image();
+      hat.addEventListener("load", () => (hatLoaded = true), { once: true });
+      // An SVG loaded as an image needs its namespace, which the inline icon leaves out.
+      const svg = SANTA_HAT.replace(
+        "<svg ",
+        '<svg xmlns="http://www.w3.org/2000/svg" ',
+      );
+      hat.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
     this.drawSprites();
   }
 
@@ -168,7 +197,13 @@ export class Fountain {
       this._queue.push({
         lane,
         due: now + (i * BATCH_MS) / count,
-        color: Math.random() < 0.5 ? 0 : 1,
+        // 2 is the snowflake.
+        color:
+          this.options.christmas && Math.random() < SNOWFLAKES
+            ? 2
+            : Math.random() < 0.5
+              ? 0
+              : 1,
       });
     }
 
@@ -307,7 +342,10 @@ export class Fountain {
   }
 
   private drawSprites() {
-    this._sprites = this.options.colors.map((color) => this.heartSprite(color));
+    this._sprites = [
+      ...this.options.colors.map((color) => this.heartSprite(color)),
+      this.snowflakeSprite(),
+    ];
   }
 
   // A heart `size` px wide, with a soft shine on its left lobe.
@@ -336,6 +374,40 @@ export class Fountain {
     return canvas;
   }
 
+  // A snowflake as wide as a heart: six arms, each with a pair of branches, like the kit's icon.
+  private snowflakeSprite(): HTMLCanvasElement {
+    // The flake spans 20 units, drawn a little narrower than a heart; the stroke and the shadow
+    // need room around it.
+    const scale = (this.options.size / 22) * this._ratio;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = Math.ceil(24 * scale) + 4;
+    const ctx = context(canvas);
+    ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+    ctx.strokeStyle = SNOW;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    // Keeps it apart from a bright video, as the hearts' color does.
+    ctx.shadowColor = "rgb(0 0 0 / 0.35)";
+    ctx.shadowBlur = 2 * this._ratio;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const angle = (i * Math.PI) / 3;
+      const arm = (x: number, y: number) =>
+        [
+          x * Math.cos(angle) - y * Math.sin(angle),
+          x * Math.sin(angle) + y * Math.cos(angle),
+        ] as const;
+      ctx.moveTo(0, 0);
+      ctx.lineTo(...arm(0, -10));
+      ctx.moveTo(...arm(0, -6));
+      ctx.lineTo(...arm(-3, -9));
+      ctx.moveTo(...arm(0, -6));
+      ctx.lineTo(...arm(3, -9));
+    }
+    ctx.stroke();
+    return canvas;
+  }
+
   // The picture cut round, as wide as a heart or MIN_PICTURE, with a white ring. Drawn again when
   // the size changes. False when the picture has no size.
   private pictureSprite(picture: Picture): HTMLCanvasElement | false {
@@ -347,11 +419,22 @@ export class Fountain {
     );
     // Room for the ring's antialiasing.
     const pad = 1;
-    if (picture.sprite?.width === diameter + 2 * pad) return picture.sprite;
+    // Room for the hat, which reaches above and left of the picture.
+    const withHat = this.options.christmas && hatLoaded;
+    const top = withHat ? Math.ceil(diameter * 0.5) : 0;
+    const left = withHat ? Math.ceil(diameter * 0.2) : 0;
+    if (
+      picture.sprite?.height === diameter + 2 * pad + top &&
+      picture.hat === withHat
+    ) {
+      return picture.sprite;
+    }
 
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = diameter + 2 * pad;
+    canvas.width = diameter + 2 * pad + left;
+    canvas.height = diameter + 2 * pad + top;
     const ctx = context(canvas);
+    ctx.translate(left, top);
     const ring = Math.max(1, diameter * 0.06);
     const center = diameter / 2 + pad;
     ctx.beginPath();
@@ -373,7 +456,20 @@ export class Fountain {
     ctx.lineWidth = ring;
     ctx.strokeStyle = "#fff";
     ctx.stroke();
+    if (withHat && hat) {
+      const width = HAT.width * diameter;
+      const height = width * 0.86;
+      ctx.translate(
+        pad + HAT.left * diameter + width / 2,
+        pad + HAT.top * diameter + height / 2,
+      );
+      ctx.rotate(HAT.tilt);
+      ctx.shadowColor = "rgb(0 0 0 / 0.35)";
+      ctx.shadowBlur = 2 * this._ratio;
+      ctx.drawImage(hat, -width / 2, -height / 2, width, height);
+    }
     picture.sprite = canvas;
+    picture.hat = withHat;
     return canvas;
   }
 }

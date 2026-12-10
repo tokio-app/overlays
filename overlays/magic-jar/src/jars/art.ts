@@ -260,6 +260,10 @@ export interface VesselSpec {
   silhouette: Point[];
   /** The fill limit counts the inside below this. */
   bodyTop: number;
+  /** Where the Christmas garland hangs, when the art covers dressJar's pick. */
+  garlandY?: number;
+  /** Where the Christmas snow lies on top: the rim's top ellipse. Without it, no snow there. */
+  rim?: { y: number; outer: number; inner: number; tilt: number };
   /** Where the message's tail touches, and how far left the drawing reaches at each height. */
   bubbleY: number;
   leftmost: (y: number) => number;
@@ -286,6 +290,14 @@ export function vessel(spec: VesselSpec): JarDesign {
     outside: both(spec.silhouette, width),
     mouth: { left: opening.x, right: width - opening.x, y: opening.y },
     bodyTop: spec.bodyTop,
+    garlandY: spec.garlandY,
+    rim: spec.rim && {
+      cx: width / 2,
+      y: spec.rim.y,
+      rx: spec.rim.outer,
+      ry: spec.rim.outer * spec.rim.tilt,
+      inner: spec.rim.inner,
+    },
     bodyArea: areaBelow(outline, spec.bodyTop),
     bubbleX: bubbleEdge(spec.leftmost, spec.bubbleY),
     bubbleY: spec.bubbleY,

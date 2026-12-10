@@ -10,6 +10,22 @@ sections:
     id: colors
     translations: { es: Colores }
 fields:
+  - name: Theme
+    id: theme
+    type: dropdown
+    section: ranking
+    translations: { es: Tema }
+    attributes:
+      multiple: false
+      value: standard
+      default: standard
+      options:
+        - value: standard
+          label: Standard
+          translations: { es: Estándar }
+        - value: christmas
+          label: Christmas
+          translations: { es: Navidad }
   - name: Viewers shown
     id: max_users
     type: slider

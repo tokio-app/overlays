@@ -4,10 +4,14 @@ import {
   type ConfigData,
   type GiftData,
 } from "@tokioapp/overlay";
+import { applyTheme, readTheme, santaHat, type Theme } from "../christmas";
+import { snowCap } from "../christmas/cap";
+import "../christmas/style.css";
 import { COIN, medal } from "../icons";
 import { find, hours, setPicture } from "../util";
 import { GIFT_BOX } from "./gifts";
 import { Jar, placement, STAGE } from "./jar";
+import { dressJar } from "./dress";
 import { loadTally, playSample, saveTally } from "./page";
 import { Tally, type Gifting } from "./tally";
 import type { JarShape } from "./types";
@@ -70,12 +74,25 @@ export function startJarApp<D extends DrawnJar>({
   const gifterName = document.getElementById("gifter-name")!;
   const gifterCoins = document.getElementById("gifter-coins")!;
   const gifterBar = document.getElementById("gifter-bar")!;
-  const gifterPill = gifter.querySelector(".pill")!;
+  const gifterPill = gifter.querySelector<HTMLElement>(".pill")!;
   const gifterAmount = gifter.querySelector<HTMLElement>(".amount")!;
   const total = document.getElementById("total")!;
   const totalCoins = document.getElementById("total-coins")!;
   const jarBack = document.getElementById("jar-back")!;
   const jarFront = document.getElementById("jar-front")!;
+  // The Christmas theme's pieces, hidden by its style.css unless the theme is on.
+  const jarLightsLayer = document.createElement("div");
+  jarLightsLayer.className = "jar xmas-lights";
+  jarLightsLayer.setAttribute("aria-hidden", "true");
+  jarFront.after(jarLightsLayer);
+  // The snow behind the jar, which shows through glass.
+  const jarSnowLayer = document.createElement("div");
+  jarSnowLayer.className = "jar xmas-lights";
+  jarSnowLayer.setAttribute("aria-hidden", "true");
+  jarBack.before(jarSnowLayer);
+  snowCap(gifterPill);
+  snowCap(total);
+  santaHat(gifterPhoto.parentElement!);
   for (const coin of document.querySelectorAll(".coin")) coin.innerHTML = COIN;
   // A gift picture that doesn't load shows the drawn box.
   messageImage.addEventListener("error", () => {
@@ -108,6 +125,7 @@ export function startJarApp<D extends DrawnJar>({
   let showGifter = true;
   let gifterMs = 8000;
   let overflow = false;
+  let theme: Theme = "standard";
   // The line the jar stands on.
   let bottom = BOTTOM;
   applyConfig(window.__OVERLAY_CONFIG__);
@@ -193,6 +211,8 @@ export function startJarApp<D extends DrawnJar>({
     // ?jar=<id> wins, to look at each jar while developing.
     const jarValue = params.get("jar") ?? config.jar;
     if (typeof jarValue === "string") jarId = jarById(jarValue).id;
+    theme = readTheme(config.theme, theme);
+    applyTheme(theme);
     readColors(config);
     if (typeof config.max_gifts === "number") maxGifts = config.max_gifts;
     if (typeof config.gift_size === "number") giftSize = config.gift_size;
@@ -233,6 +253,9 @@ export function startJarApp<D extends DrawnJar>({
     placeDesign(next);
     jarBack.innerHTML = next.back;
     jarFront.innerHTML = next.front;
+    const dressed = dressJar(next);
+    jarLightsLayer.innerHTML = dressed.front;
+    jarSnowLayer.innerHTML = dressed.back;
   }
 
   // Puts the jar in the middle of the stage, and the message's tail where it touches the jar on

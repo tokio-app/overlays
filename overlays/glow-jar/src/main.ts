@@ -1,7 +1,16 @@
+import {
+  applyTheme,
+  readTheme,
+  santaHat,
+  type Theme,
+} from "@tokio-overlays/shared/christmas";
+import { snowCap } from "@tokio-overlays/shared/christmas/cap";
+import "@tokio-overlays/shared/christmas/style.css";
 import { css, mix, parseColor } from "@tokio-overlays/shared/color";
 import { COIN } from "@tokio-overlays/shared/icons";
 import { GIFT_BOX } from "@tokio-overlays/shared/jar/gifts";
 import { Jar, placement, STAGE } from "@tokio-overlays/shared/jar/jar";
+import { dressJar } from "@tokio-overlays/shared/jar/dress";
 import {
   loadTally,
   playSample,
@@ -65,6 +74,18 @@ const bubbleList = document.getElementById("bubbles")!;
 const bubbleTemplate = find("bubble-template", HTMLTemplateElement);
 const total = document.getElementById("total")!;
 const totalCoins = document.getElementById("total-coins")!;
+// The Christmas theme's pieces, hidden by its style.css unless the theme is on.
+const jarLightsLayer = document.createElement("div");
+jarLightsLayer.className = "jar xmas-lights";
+jarLightsLayer.setAttribute("aria-hidden", "true");
+jarFront.after(jarLightsLayer);
+// The snow behind the jar, which shows through the glass.
+const jarSnowLayer = document.createElement("div");
+jarSnowLayer.className = "jar xmas-lights";
+jarSnowLayer.setAttribute("aria-hidden", "true");
+jarBack.before(jarSnowLayer);
+snowCap(total);
+santaHat(tagPhoto.parentElement!);
 
 const params = new URLSearchParams(location.search);
 // Tokio fills in the ID. While developing, open the page with ?id=<test ID>, made on Tokio's
@@ -92,6 +113,7 @@ let showBubbles = true;
 let bubbleMs = 5000;
 let showTopGifter = true;
 let overflow = false;
+let theme: Theme = "standard";
 // The line the pictures stand on.
 let bottom = BOTTOM;
 applyConfig(window.__OVERLAY_CONFIG__);
@@ -183,6 +205,8 @@ function applyConfig(config: ConfigData) {
   if (typeof jarValue === "string" && Object.hasOwn(JARS, jarValue)) {
     jarId = jarValue;
   }
+  theme = readTheme(config.theme, theme);
+  applyTheme(theme);
   if (typeof config.accent_color === "string") accent = config.accent_color;
   if (typeof config.max_gifts === "number") maxGifts = config.max_gifts;
   if (typeof config.gift_size === "number") giftSize = config.gift_size;
@@ -243,6 +267,10 @@ function showDesign() {
   tag.dataset.cord = design.cord;
   jarBack.replaceChildren(backLayer.canvas);
   jarFront.replaceChildren(frontLayer.canvas);
+  // The tag already hangs from a bow.
+  const dressed = dressJar(design, { bow: false });
+  jarLightsLayer.innerHTML = dressed.front;
+  jarSnowLayer.innerHTML = dressed.back;
   // Each sparkle twinkles on a beat of its own, so they never pulse together.
   sparkleLayer.replaceChildren(
     ...design.sparkles.map(({ x, y, r }, i) => {
@@ -369,6 +397,7 @@ function makeBubble(side: Side, anchor: Point): Bubble {
   }
   el.classList.add(side);
   bubbleList.append(el);
+  snowCap(el);
   const gift = within(el, ".gift", HTMLImageElement);
   // A gift picture that doesn't load shows the drawn box.
   gift.addEventListener("error", () => {
