@@ -546,6 +546,7 @@ export const heart: JarDesign = {
   outside,
   mouth: { left: CX - RIM.inner, right: CX + RIM.inner, y: MOUTH_Y },
   bodyTop: BODY_TOP,
+  rim: { cx: CX, ...brim, inner: RIM.inner },
   bodyArea: areaBelow(outline, BODY_TOP),
   bubbleX: bubbleEdge((y) => CX - (reach(outerLeft, y) ?? 0), BUBBLE_Y),
   bubbleY: BUBBLE_Y,

@@ -153,8 +153,7 @@ export const tub = vessel({
   inside,
   silhouette,
   bodyTop: 130,
-  // Foam on top, not snow, and the garland under it.
-  snowTop: false,
+  // Under the foam, which gets no snow on top.
   garlandY: 168,
   bubbleY: 200,
   leftmost: leftEdge(silhouette),

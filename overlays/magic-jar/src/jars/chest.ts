@@ -115,8 +115,6 @@ export const chest = vessel({
   inside,
   silhouette,
   bodyTop: 190,
-  // Its top is an open box under the lid: snow there would cover the front.
-  snowTop: false,
   bubbleY: 270,
   leftmost: leftEdge(silhouette),
   ground: { y: GROUND, rx: 196 },

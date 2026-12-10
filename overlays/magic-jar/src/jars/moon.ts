@@ -188,6 +188,7 @@ export const moonCup = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: RIM,
   bodyTop: 110,
   bubbleY: 300,
   leftmost: leftEdge(silhouette),

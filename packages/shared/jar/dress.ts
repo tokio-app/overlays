@@ -1,5 +1,5 @@
 // The Christmas theme's dressing for a jar: a pine garland swagged round its neck with lights
-// woven in, a few baubles and a red bow, snow on its rim or lid and a snowbank it stands in.
+// woven in, a few baubles and a red bow, snow on its rim or lid, and the jar sunk into snow.
 // Worked out from the jar's silhouette, so it fits every design. Only drawn: the gifts never
 // touch it.
 import { closedCurve, seeded } from "../christmas/cap";
@@ -13,33 +13,48 @@ const SNOW_SHADOW = "filter:drop-shadow(0 2px 2px rgb(15 23 42 / 0.35))";
 type XY = [number, number];
 
 /**
- * SVG markup over the jar, its viewBox the jar's box. The garland hangs at the bottom of the
- * neck, the lowest row between the mouth and the body's top that's about as narrow as the
- * narrowest, or at the jar's `garlandY`. `bow: false` leaves the bow off, for a jar that has one.
+ * SVG markup over the jar (`front`) and behind it (`back`), their viewBox the jar's box. The
+ * garland hangs at the bottom of the neck, the lowest row between the mouth and the body's top
+ * that's about as narrow as the narrowest, or at the jar's `garlandY`. `bow: false` leaves the bow
+ * off, for a jar that has one.
  */
-export function dressJar(shape: JarShape, { bow = true } = {}): string {
+export function dressJar(
+  shape: JarShape,
+  { bow = true } = {},
+): { front: string; back: string } {
   // Seeded by the jar, so a jar looks the same each time it's dressed.
   const random = seeded(Math.round(shape.width * 31 + shape.height));
+  const base = sunk(shape, random);
   const parts = [
-    snowbank(shape, random),
+    base.front,
     garland(shape, random, bow),
-    shape.snowTop === false ? "" : snowTop(shape, random),
+    topSnow(shape, random),
   ];
   const glows = BULBS.map(
     (color, i) =>
       `<radialGradient id="xmas-glow-${i}"><stop offset="0" stop-color="${color}" stop-opacity=".7"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`,
   ).join("");
-  return `<svg viewBox="0 0 ${shape.width} ${shape.height}" aria-hidden="true">
-    <defs>${glows}
+  const svg = (defs: string, body: string) =>
+    `<svg viewBox="0 0 ${shape.width} ${shape.height}" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+  const bank = (
+    id: string,
+  ) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e6edf4"/><stop offset="1" stop-color="#a9bdd2"/>
+    </linearGradient>`;
+  return {
+    front: svg(
+      `${glows}
       <linearGradient id="xmas-snow" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5e0ea"/>
       </linearGradient>
-      <linearGradient id="xmas-bank" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3ebf3"/><stop offset="1" stop-color="#a9bdd2"/>
+      <linearGradient id="xmas-snow-top" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#ffffff"/>
       </linearGradient>
-    </defs>
-    ${parts.join("")}
-  </svg>`;
+      ${bank("xmas-bank")}`,
+      parts.join(""),
+    ),
+    back: svg(bank("xmas-bank-back"), base.back),
+  };
 }
 
 function garland(shape: JarShape, random: () => number, withBow: boolean) {
@@ -153,87 +168,225 @@ function bow(x: number, y: number, size: number) {
   </g>`;
 }
 
-// Snow on the rim or lid: a thick band along the rim's front with drips over it, and a thinner
-// one along its back, leaving the opening between them clear for the gifts.
-function snowTop(shape: JarShape, random: () => number) {
-  const first = shape.outside[0];
-  const last = shape.outside[shape.outside.length - 1];
-  const x0 = Math.min(first.x, last.x) - 3;
-  const x1 = Math.max(first.x, last.x) + 3;
-  const y0 = (first.y + last.y) / 2;
-  const rx = (x1 - x0) / 2;
-  const cx = x0 + rx;
-  // The rim seen from a little above: an ellipse this much flatter than it's wide.
-  const ry = rx * 0.1;
-  const rise = Math.max(9, Math.min(20, rx * 0.13));
-  const arc = (x: number) => Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
-  const taper = (x: number) =>
-    Math.min(1, (rx - Math.abs(x - cx)) / (rx * 0.25)) ** 0.6;
-
-  const front: XY[] = [[x0, y0 + 2]];
-  for (let x = x0 + 8; x < x1 - 8; x += 9 + random() * 12) {
-    const top = rise * (0.45 + random() * 0.55) * taper(x);
-    front.push([x, y0 + ry * arc(x) - top]);
+// Snow lying on the rim or lid, in perspective: a lumpy ring along its top (a pillow on a lid),
+// thicker and rolled over the front, thin along the back, the opening inside left clear.
+function topSnow(shape: JarShape, random: () => number) {
+  const ring = topRing(shape);
+  if (!ring) return "";
+  const { outer, inner, front, span } = ring;
+  const n = outer.length;
+  const last = front.length - 1;
+  const thick = Math.max(8, Math.min(18, span * 0.12));
+  // A wavy rim's crests hold more snow than its troughs.
+  const crest = outer.map(([, y], i) => {
+    const around = (outer[(i + n - 2) % n][1] + outer[(i + 2) % n][1]) / 2;
+    return Math.max(-0.75, Math.min(1, ((around - y) / 8) * 1.6));
+  });
+  // Soft pillows of different sizes along the ring, merging into one another.
+  const pillows: { at: number; size: number; width: number }[] = [];
+  for (let at = random() * 2; at < n; at += 2.2 + random() * 2.4) {
+    pillows.push({ at, size: 0.5 + random() * 0.5, width: 1 + random() * 0.8 });
   }
-  front.push([x1, y0 + 2]);
-  for (let x = x1 - 6 - random() * 6; x > x0 + 6; x -= 7 + random() * 10) {
-    const deep = random() < 0.3;
-    const drip = rise * (deep ? 0.6 + random() * 0.5 : 0.15 + random() * 0.15);
-    front.push([x, y0 + ry * arc(x) + drip * taper(x)]);
-  }
-
-  const back: XY[] = [[x0 + rx * 0.08, y0 - 1]];
-  for (let x = x0 + rx * 0.15; x < x1 - rx * 0.15; x += 12 + random() * 12) {
-    const top = rise * (0.3 + random() * 0.3) * taper(x);
-    back.push([x, y0 - ry * arc(x) - top]);
-  }
-  back.push([x1 - rx * 0.08, y0 - 1]);
-  for (let x = x1 - rx * 0.15; x > x0 + rx * 0.15; x -= 18) {
-    back.push([x, y0 - ry * arc(x) + 2]);
-  }
-  return `<g style="${SNOW_SHADOW}">
-    <path d="${closedCurve(back)}" fill="url(#xmas-snow)"/>
-    <path d="${closedCurve(front)}" fill="url(#xmas-snow)"/>
+  const lumps = outer.map((_, i) =>
+    Math.max(
+      ...pillows.map(({ at, size, width }) => {
+        const gap = Math.min(Math.abs(i - at), n - Math.abs(i - at));
+        return size * Math.exp(-((gap / width) ** 2));
+      }),
+    ),
+  );
+  const lift = outer.map(
+    (_, i) =>
+      thick * (0.3 + 0.7 * front[i]) * (0.4 + 0.8 * lumps[i]) * (1 + crest[i]),
+  );
+  const [cx, cy] = ring.center;
+  const top = outer.map(([x, y], i): XY => {
+    const d = Math.hypot(x - cx, y - cy) || 1;
+    const bulge = 2 * lumps[i];
+    return [x + ((x - cx) / d) * bulge, y + ((y - cy) / d) * bulge - lift[i]];
+  });
+  const hole = inner?.map(([x, y], i): XY => [x, y - lift[i] * 0.45]);
+  // One or two soft overhangs over the front, never a row of icicles.
+  const hangs = [0.25 + random() * 0.2, 0.6 + random() * 0.2].slice(
+    0,
+    random() < 0.5 ? 1 : 2,
+  );
+  const hang = (i: number) =>
+    1 +
+    hangs.reduce(
+      (sum, at) => sum + thick * 0.5 * Math.exp(-(((i / last - at) * 10) ** 2)),
+      0,
+    );
+  const roll = [
+    ...top.slice(0, last + 1),
+    ...outer
+      .slice(0, last + 1)
+      .map(([x, y], i): XY => [x, y + hang(i) * front[i]])
+      .reverse(),
+  ];
+  const contact = outer
+    .slice(0, last + 1)
+    .map(([x, y]) => `${f(x)},${f(y + 1.5)}`)
+    .join(" ");
+  return `<g style="filter:drop-shadow(0 1px 1.5px rgb(30 41 59 / 0.35))">
+    <polyline points="${contact}" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.2px)"/>
+    <path d="${closedCurve(roll)}" fill="url(#xmas-snow)"/>
+    <path d="${closedCurve(top)}${hole ? closedCurve(hole) : ""}" fill="url(#xmas-snow-top)" fill-rule="evenodd"/>
   </g>`;
 }
 
-// A low drift round the jar's foot, wider than it, bluish underneath, with a couple of glints.
-function snowbank(shape: JarShape, random: () => number) {
-  const xs = shape.outside.map((p) => p.x);
-  const bottom = Math.max(...shape.outside.map((p) => p.y));
-  const foot = across(shape.outside, bottom - 4);
-  const cx = shape.width / 2;
-  const half = Math.min(
-    shape.width * 0.55,
-    Math.max(
-      foot ? (foot.right - foot.left) * 0.8 : 0,
-      (Math.max(...xs) - Math.min(...xs)) * 0.42,
-    ),
-  );
-  const tall = shape.height * 0.09;
-  const points: XY[] = [[cx - half, bottom + 3]];
-  const LUMPS = 9;
-  for (let i = 1; i < LUMPS; i++) {
-    const u = i / LUMPS;
-    const envelope = Math.sin(Math.PI * u) ** 0.45;
-    points.push([
-      cx - half + u * half * 2 + (random() - 0.5) * 10,
-      bottom + 3 - tall * envelope * (0.6 + random() * 0.4),
+// The rim's top edge as a loop from its right tip round the front to its left tip and back round
+// the back, with the opening's edge inside it, how much each point faces the front (0 to 1) and
+// the rim's span.
+function topRing(shape: JarShape) {
+  if (shape.lip) {
+    const { back, front } = shape.lip;
+    const outer: XY[] = [
+      ...[...front].reverse().map((p): XY => [p.x, p.y]),
+      ...back.slice(1, -1).map((p): XY => [p.x, p.y]),
+    ];
+    const left = front[0];
+    const right = front[front.length - 1];
+    const center: XY = [
+      (left.x + right.x) / 2,
+      outer.reduce((sum, [, y]) => sum + y, 0) / outer.length,
+    ];
+    const last = front.length - 1;
+    const facing = outer.map((_, i) =>
+      i <= last ? Math.sin((Math.PI * i) / last) : 0,
+    );
+    // The fluted lip is thin glass: the snow on it is a narrow band along it.
+    const k = 0.93;
+    const inner = outer.map(([x, y]): XY => [
+      center[0] + (x - center[0]) * k,
+      center[1] + (y - center[1]) * k,
     ]);
+    return {
+      outer,
+      inner,
+      front: facing,
+      center,
+      span: (right.x - left.x) / 2,
+    };
   }
-  points.push(
-    [cx + half, bottom + 3],
-    [cx + half * 0.6, bottom + 7],
-    [cx - half * 0.6, bottom + 7],
+  const rim = shape.rim;
+  if (!rim) return undefined;
+  const N = 44;
+  const angles = Array.from({ length: N }, (_, i) => (Math.PI * 2 * i) / N);
+  const outer = angles.map((a): XY => [
+    rim.cx + rim.rx * Math.cos(a),
+    rim.y + rim.ry * Math.sin(a),
+  ]);
+  const k = (rim.inner ?? 0) / rim.rx;
+  const inner =
+    rim.inner === undefined
+      ? undefined
+      : angles.map((a): XY => [
+          rim.cx + rim.rx * k * Math.cos(a),
+          rim.y + rim.ry * k * Math.sin(a),
+        ]);
+  return {
+    outer,
+    inner,
+    // The first half, 0 to 180 degrees, is the front, from the right tip to the left.
+    front: angles
+      .map((a) => Math.max(0, Math.sin(a)))
+      .slice(0, N / 2 + 1)
+      .concat(angles.slice(N / 2 + 1).map(() => 0)),
+    center: [rim.cx, rim.y] as XY,
+    span: rim.rx,
+  };
+}
+
+// The jar sunk into snow: the snow's surface meets it along its foot's front ellipse, raised off
+// its bottom, piling up a little against it and sloping away on both sides. Its back half goes
+// behind the jar (`back`), to show faintly through glass.
+function sunk(shape: JarShape, random: () => number) {
+  const bottom = Math.max(...shape.outside.map((p) => p.y));
+  const floor = Math.max(...shape.outline.map((p) => p.y));
+  // About a tenth of the jar's height, but no higher than just over its floor, so the gifts
+  // resting there still show.
+  const front = Math.min(
+    bottom - 6,
+    Math.max(bottom - shape.height * 0.1, floor - 6),
   );
-  const glints = [0.3, 0.68]
+  const cx = shape.width / 2;
+  const foot = across(shape.outside, bottom - 4);
+  const footHalf = foot ? (foot.right - foot.left) / 2 : shape.width * 0.3;
+  // The level's ellipse round the jar, as flat as a rim seen from a little above.
+  let rx = footHalf;
+  let ry = rx * 0.09;
+  const level = front - ry;
+  const row = across(shape.outside, level);
+  if (row) {
+    rx = (row.right - row.left) / 2 + 1;
+    ry = rx * 0.09;
+  }
+  const cy = front - ry;
+  const reach = Math.min(
+    shape.width * 0.75,
+    Math.max(footHalf * 1.4, rx + shape.width * 0.22),
+  );
+  const ground = bottom + 5;
+  const arc = (x: number) => Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+
+  // The front: its far ends on the ground, mounds rising to the jar's sides, the ridge along the
+  // front of the foot, and the ground under it.
+  const side = (sign: -1 | 1): XY[] => {
+    const points: XY[] = [];
+    // From the far end, where the drift meets the ground, up to the jar's side.
+    for (let u = 0.85; u > 0.06; u -= 0.14 + random() * 0.06) {
+      const x = cx + sign * (rx + (reach - rx) * u);
+      const rise = (ground - front + 6) * (1 - u) ** 1.2;
+      points.push([x, ground - rise * (0.85 + random() * 0.3)]);
+    }
+    points.push([cx + sign * rx, front - 6 - random() * 3]);
+    return points;
+  };
+  const ridge: XY[] = [];
+  for (let x = cx - rx + 10; x < cx + rx - 10; x += 12 + random() * 10) {
+    ridge.push([x, cy + ry * arc(x) - 2 - random() * 4]);
+  }
+  const left = side(-1);
+  const right = side(1).reverse();
+  const frontPoints: XY[] = [
+    [cx - reach, ground - 1],
+    ...left,
+    [cx - rx + 2, front - 3],
+    ...ridge,
+    [cx + rx - 2, front - 3],
+    ...right,
+    [cx + reach, ground - 1],
+    [cx + reach * 0.55, ground + 4],
+    [cx, ground + 6],
+    [cx - reach * 0.55, ground + 4],
+  ];
+  const contact = ridge
+    .map(([x]) => `${f(x)},${f(cy + ry * arc(x) - 3)}`)
+    .join(" ");
+  const glints = [-0.75, 0.7]
     .map((u) => {
-      const x = cx - half + u * half * 2;
-      const y = bottom - tall * 0.45;
+      const x = cx + u * (rx + (reach - rx) * 0.4);
+      const y = cy + 6;
       return `<path d="M${f(x)},${f(y - 4)}l1,3 3,1-3,1-1,3-1-3-3-1 3-1Z" fill="#fff"/>`;
     })
     .join("");
-  return `<g style="${SNOW_SHADOW}"><path d="${closedCurve(points)}" fill="url(#xmas-bank)"/>${glints}</g>`;
+
+  // The back: the level's far side, seen through the glass.
+  const backPoints: XY[] = [[cx - rx + 2, front - 4]];
+  for (let x = cx - rx + 8; x < cx + rx - 8; x += 16 + random() * 10) {
+    backPoints.push([x, front - 6 - ry * 1.4 * arc(x) - random() * 4]);
+  }
+  backPoints.push([cx + rx - 2, front - 4]);
+  for (let x = cx + rx - 12; x > cx - rx + 12; x -= 24) {
+    backPoints.push([x, cy + ry * arc(x) + 4]);
+  }
+
+  return {
+    front: `<polyline points="${contact}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" opacity=".5" style="filter:blur(1.5px)"/>
+      <g style="${SNOW_SHADOW}"><path d="${closedCurve(frontPoints)}" fill="url(#xmas-bank)"/>${glints}</g>`,
+    back: `<path d="${closedCurve(backPoints)}" fill="url(#xmas-bank-back)" opacity=".55"/>`,
+  };
 }
 
 // The garland's row: bottom to top, so the first row as narrow as the narrowest is the lowest.

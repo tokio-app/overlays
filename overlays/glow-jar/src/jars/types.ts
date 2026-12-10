@@ -30,6 +30,9 @@ export interface JarPictures {
   bodyTop: number;
   /** Where the Christmas garland hangs, when the art covers dressJar's pick. */
   garlandY?: number;
+  /** Where the Christmas snow lies on top, read off the pictures: see JarShape. */
+  rim?: JarShape["rim"];
+  lip?: JarShape["lip"];
   /** The knot the top gifter's tag hangs from. */
   tag: Point;
   /** Where each gift bubble's tail touches the jar, on each side, top to bottom. */

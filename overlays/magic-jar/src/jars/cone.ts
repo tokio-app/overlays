@@ -120,8 +120,7 @@ export const cone = vessel({
   inside,
   silhouette,
   bodyTop: 110,
-  // Ice cream on top, not a rim, so no snow, and the garland under it.
-  snowTop: false,
+  // Under the melting ice cream, which gets no snow on top.
   garlandY: 180,
   bubbleY: 132,
   leftmost: leftEdge(silhouette),

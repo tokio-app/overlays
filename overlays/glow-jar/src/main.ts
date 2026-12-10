@@ -79,6 +79,11 @@ const jarLightsLayer = document.createElement("div");
 jarLightsLayer.className = "jar xmas-lights";
 jarLightsLayer.setAttribute("aria-hidden", "true");
 jarFront.after(jarLightsLayer);
+// The snow behind the jar, which shows through the glass.
+const jarSnowLayer = document.createElement("div");
+jarSnowLayer.className = "jar xmas-lights";
+jarSnowLayer.setAttribute("aria-hidden", "true");
+jarBack.before(jarSnowLayer);
 snowCap(total);
 santaHat(tagPhoto.parentElement!);
 
@@ -263,7 +268,9 @@ function showDesign() {
   jarBack.replaceChildren(backLayer.canvas);
   jarFront.replaceChildren(frontLayer.canvas);
   // The tag already hangs from a bow.
-  jarLightsLayer.innerHTML = dressJar(design, { bow: false });
+  const dressed = dressJar(design, { bow: false });
+  jarLightsLayer.innerHTML = dressed.front;
+  jarSnowLayer.innerHTML = dressed.back;
   // Each sparkle twinkles on a beat of its own, so they never pulse together.
   sparkleLayer.replaceChildren(
     ...design.sparkles.map(({ x, y, r }, i) => {

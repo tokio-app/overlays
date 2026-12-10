@@ -119,6 +119,7 @@ export const gumballMachine = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: NECK,
   bodyTop: 110,
   bubbleY: GLOBE.cy,
   leftmost: leftEdge(silhouette),

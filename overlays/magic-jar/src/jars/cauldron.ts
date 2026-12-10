@@ -127,6 +127,7 @@ export const cauldron = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: RIM,
   bodyTop: 160,
   bubbleY: 252,
   leftmost: leftEdge(pot),

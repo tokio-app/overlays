@@ -46,29 +46,30 @@ const punt = { rx: 74, height: 34, opening: jar.ellipse(base.y, 74) };
 const domeTop = `M${num(cx - punt.rx)} ${num(base.y)}A${punt.rx} ${punt.height} 0 0 1 ${num(cx + punt.rx)} ${num(base.y)}`;
 const domeInside = `M${num(cx - punt.rx + 6)} ${num(base.y)}A${punt.rx - 6} ${punt.height - 5} 0 0 1 ${num(cx + punt.rx - 6)} ${num(base.y)}`;
 
-export const tip = roundJar({
-  id: "tip",
-  label: "Tip jar",
-  jar,
-  glints: [
-    { from: -62, to: -44, y0: 34, y1: 240, opacity: 0.3, blur: 4 },
-    { from: -62, to: -44, y0: 252, y1: 386, opacity: 0.26, blur: 4 },
-    { from: -56, to: -52, y0: 50, y1: 236, opacity: 0.6, blur: 1 },
-    { from: -56, to: -52, y0: 256, y1: 376, opacity: 0.5, blur: 1 },
-    { from: 53, to: 58, y0: 44, y1: 380, opacity: 0.42, blur: 1 },
-  ],
-  farGlints: [
-    { from: 126, to: 140, y0: 50, y1: 370, opacity: 0.14, blur: 4 },
-    { from: -150, to: -144, y0: 60, y1: 360, opacity: 0.1, blur: 2 },
-  ],
-  parts: {
-    defs: `<radialGradient id="jf-punt" cx=".5" cy="1" r="1">
+export const tip = {
+  ...roundJar({
+    id: "tip",
+    label: "Tip jar",
+    jar,
+    glints: [
+      { from: -62, to: -44, y0: 34, y1: 240, opacity: 0.3, blur: 4 },
+      { from: -62, to: -44, y0: 252, y1: 386, opacity: 0.26, blur: 4 },
+      { from: -56, to: -52, y0: 50, y1: 236, opacity: 0.6, blur: 1 },
+      { from: -56, to: -52, y0: 256, y1: 376, opacity: 0.5, blur: 1 },
+      { from: 53, to: 58, y0: 44, y1: 380, opacity: 0.42, blur: 1 },
+    ],
+    farGlints: [
+      { from: 126, to: 140, y0: 50, y1: 370, opacity: 0.14, blur: 4 },
+      { from: -150, to: -144, y0: 60, y1: 360, opacity: 0.1, blur: 2 },
+    ],
+    parts: {
+      defs: `<radialGradient id="jf-punt" cx=".5" cy="1" r="1">
       ${stop(0, "deep", 0.15)}
       ${stop(0.7, "deep", 0.35)}
       ${stop(1, "light", 0.45)}
     </radialGradient>`,
-    back: lip.back,
-    front: `
+      back: lip.back,
+      front: `
       ${shape(`${domeTop}A${num(punt.rx)} ${num(punt.opening.ry)} 0 0 1 ${num(cx - punt.rx)} ${num(base.y)}Z`, "fill:url(#jf-punt)")}
       ${line(domeTop, "white", 0.55, 1.4)}
       ${line(domeInside, "deep", 0.5, 1.6, blur("jf", 0.6))}
@@ -77,5 +78,8 @@ export const tip = roundJar({
       ${heel(jar, 430)}
       ${lip.front}
     `,
-  },
-});
+    },
+  }),
+  // Where the Christmas snow lies on top.
+  rim: { cx: jar.cx, ...jar.ellipse(jar.mouthY, 140), inner: 126 },
+};

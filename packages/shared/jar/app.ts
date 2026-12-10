@@ -85,6 +85,11 @@ export function startJarApp<D extends DrawnJar>({
   jarLightsLayer.className = "jar xmas-lights";
   jarLightsLayer.setAttribute("aria-hidden", "true");
   jarFront.after(jarLightsLayer);
+  // The snow behind the jar, which shows through glass.
+  const jarSnowLayer = document.createElement("div");
+  jarSnowLayer.className = "jar xmas-lights";
+  jarSnowLayer.setAttribute("aria-hidden", "true");
+  jarBack.before(jarSnowLayer);
   snowCap(gifterPill);
   snowCap(total);
   santaHat(gifterPhoto.parentElement!);
@@ -248,7 +253,9 @@ export function startJarApp<D extends DrawnJar>({
     placeDesign(next);
     jarBack.innerHTML = next.back;
     jarFront.innerHTML = next.front;
-    jarLightsLayer.innerHTML = dressJar(next);
+    const dressed = dressJar(next);
+    jarLightsLayer.innerHTML = dressed.front;
+    jarSnowLayer.innerHTML = dressed.back;
   }
 
   // Puts the jar in the middle of the stage, and the message's tail where it touches the jar on

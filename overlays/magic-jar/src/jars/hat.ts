@@ -118,6 +118,7 @@ export const hat = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: BRIM,
   bodyTop: 110,
   bubbleY: 300,
   leftmost: leftEdge(silhouette),

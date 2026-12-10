@@ -95,23 +95,24 @@ const footTop = jar.ellipse(465, 118);
 // The bowl's underside, the stem and its flare, down to the foot: solid glass.
 const stem = `${pathOf(jar.outerSide(-1, base.y, 463))} ${pathOf(jar.outerSide(1, base.y, 463).reverse(), "L")} A${num(base.rx)} ${num(base.ry)} 0 0 1 ${num(cx - base.rx)} ${num(base.y)}Z`;
 
-export const apothecary = roundJar({
-  id: "apothecary",
-  label: "Candy jar",
-  jar,
-  glints: [
-    { from: -62, to: -44, y0: 64, y1: 250, opacity: 0.3, blur: 4 },
-    { from: -62, to: -44, y0: 262, y1: 396, opacity: 0.26, blur: 4 },
-    { from: -56, to: -52, y0: 84, y1: 246, opacity: 0.6, blur: 1 },
-    { from: -56, to: -52, y0: 266, y1: 386, opacity: 0.5, blur: 1 },
-    { from: 53, to: 58, y0: 110, y1: 392, opacity: 0.42, blur: 1 },
-  ],
-  farGlints: [
-    { from: 126, to: 140, y0: 140, y1: 390, opacity: 0.14, blur: 4 },
-    { from: -150, to: -144, y0: 150, y1: 380, opacity: 0.1, blur: 2 },
-  ],
-  parts: {
-    defs: `<linearGradient id="jf-under" x1="0" x2="0" y1="0" y2="1">
+export const apothecary = {
+  ...roundJar({
+    id: "apothecary",
+    label: "Candy jar",
+    jar,
+    glints: [
+      { from: -62, to: -44, y0: 64, y1: 250, opacity: 0.3, blur: 4 },
+      { from: -62, to: -44, y0: 262, y1: 396, opacity: 0.26, blur: 4 },
+      { from: -56, to: -52, y0: 84, y1: 246, opacity: 0.6, blur: 1 },
+      { from: -56, to: -52, y0: 266, y1: 386, opacity: 0.5, blur: 1 },
+      { from: 53, to: 58, y0: 110, y1: 392, opacity: 0.42, blur: 1 },
+    ],
+    farGlints: [
+      { from: 126, to: 140, y0: 140, y1: 390, opacity: 0.14, blur: 4 },
+      { from: -150, to: -144, y0: 150, y1: 380, opacity: 0.1, blur: 2 },
+    ],
+    parts: {
+      defs: `<linearGradient id="jf-under" x1="0" x2="0" y1="0" y2="1">
       ${stop(0, "deep", 0.55)}
       ${stop(0.5, "glass", 0.3)}
       ${stop(1, "light", 0.25)}
@@ -131,9 +132,9 @@ export const apothecary = roundJar({
       ${stop(0.4, "light", 0.35)}
       ${stop(1, "deep", 0.6)}
     </linearGradient>`,
-    back: flare.back,
-    // The foot's top, seen from above, then its front edge, and the stem standing on it.
-    inner: `
+      back: flare.back,
+      // The foot's top, seen from above, then its front edge, and the stem standing on it.
+      inner: `
       ${shape(`M${num(cx - footTop.rx)} ${num(footTop.y)} A${num(footTop.rx)} ${num(footTop.ry)} 0 1 1 ${num(cx + footTop.rx)} ${num(footTop.y)} A${num(footTop.rx)} ${num(footTop.ry)} 0 1 1 ${num(cx - footTop.rx)} ${num(footTop.y)}Z`, paint("fill", "light", 0.22))}
       ${line(arc(cx, footTop, false), "white", 0.35, 1.2)}
       ${shape(bandFront(cx, footTop, 9), "fill:url(#jf-foot)")}
@@ -143,11 +144,14 @@ export const apothecary = roundJar({
       ${line(`M${num(cx - 16)} ${num(base.y + 12)}V${num(footTop.y - 4)}`, "white", 0.6, 4, blur("jf", 1.5))}
       <ellipse cx="${num(cx - 74)}" cy="${num(footTop.y + 13)}" rx="9" ry="2" fill="#fff" opacity=".7" ${blur("jf", 1)}/>
     `,
-    // The flare's underside, in the shadow of the rim.
-    front: `
+      // The flare's underside, in the shadow of the rim.
+      front: `
       ${shape(jar.strip(-90, 90, 28, 44), "fill:url(#jf-under)")}
       ${heel(jar, 418)}
       ${flare.front}
     `,
-  },
-});
+    },
+  }),
+  // Where the Christmas snow lies on top.
+  rim: { cx: jar.cx, ...jar.ellipse(jar.mouthY, 128), inner: 96 },
+};

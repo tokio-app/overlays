@@ -124,6 +124,7 @@ export const trophy = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: RIM,
   bodyTop: 100,
   bubbleY: 135,
   leftmost: leftEdge(silhouette, handleEdge),

@@ -127,6 +127,7 @@ export const piggy = vessel({
   height: HEIGHT,
   inside,
   silhouette,
+  rim: SLOT,
   bodyTop: 130,
   bubbleY: BODY.cy,
   leftmost: leftEdge(silhouette),
