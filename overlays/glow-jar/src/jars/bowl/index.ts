@@ -20,6 +20,8 @@ export const bowl: JarPictures = {
   cord: "rope",
   // The neck's waist, where the rope is, so the pile fills the belly.
   bodyTop: 140,
+  // Under the rope round the neck.
+  lightsY: 180,
   tag: { x: 330, y: 162 },
   sparkles: [
     // Glints on the rim's tips and the base, and stars in the belly.

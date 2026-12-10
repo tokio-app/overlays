@@ -28,6 +28,8 @@ export interface JarPictures {
   cord: "ribbon" | "rope";
   /** The body's top: once gifts rest above it, the jar is full. */
   bodyTop: number;
+  /** Where the Christmas lights hang, when the art covers jarLights' pick. */
+  lightsY?: number;
   /** The knot the top gifter's tag hangs from. */
   tag: Point;
   /** Where each gift bubble's tail touches the jar, on each side, top to bottom. */
