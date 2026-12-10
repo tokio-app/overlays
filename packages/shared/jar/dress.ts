@@ -324,27 +324,39 @@ function lipSnow(lip: { back: Point[]; front: Point[] }, random: () => number) {
 // contact height, so the jar goes down into it. At each side the snow is piled against the jar and
 // rolls away to the ground in smaller and smaller lumps. It's all round blobs over one gradient,
 // so the drift has no points or straight slopes. Its far half goes behind the jar (`back`), to
-// show faintly through glass.
+// show faintly through glass. A jar on a thin foot and a stem (the candy jar) sinks only its foot
+// and the stem's lower half: the snow's level is the stem's middle, below the body, and reaches
+// past the foot.
 function sunk(shape: JarShape, random: () => number) {
   const bottom = Math.max(...shape.outside.map((p) => p.y));
   const floor = Math.max(...shape.outline.map((p) => p.y));
-  // About a tenth of the jar's height, but no higher than just over its floor, so the gifts
-  // resting there still show.
-  const front = Math.min(
-    bottom - 6,
-    Math.max(bottom - shape.height * 0.1, floor - 6),
-  );
   const cx = shape.width / 2;
-  const foot = across(shape.outside, bottom - 4);
+  const halfAt = (y: number) => {
+    const row = across(shape.outside, y);
+    return row ? (row.right - row.left) / 2 : 0;
+  };
+  const stem = stemOf(shape, bottom, halfAt);
   // The level's ellipse round the jar, as flat as a rim seen from a little above.
-  let rx = foot ? (foot.right - foot.left) / 2 : shape.width * 0.3;
-  let ry = rx * 0.09;
-  const row = across(shape.outside, front - ry);
-  if (row) {
-    rx = (row.right - row.left) / 2 + 1;
-    ry = rx * 0.09;
+  let rx: number;
+  let cy: number;
+  if (stem) {
+    rx = stem.foot + 6;
+    cy = stem.y;
+  } else {
+    // About a tenth of the jar's height, but no higher than just over its floor, so the gifts
+    // resting there still show.
+    const front = Math.min(
+      bottom - 6,
+      Math.max(bottom - shape.height * 0.1, floor - 6),
+    );
+    rx = halfAt(bottom - 4) || shape.width * 0.3;
+    const level = halfAt(front - rx * 0.09);
+    if (level) rx = level + 1;
+    cy = front - rx * 0.09;
   }
-  const cy = front - ry;
+  const ry = rx * 0.09;
+  // Where the snow meets the jar, for the contact shadow: the stem, or the whole level.
+  const meets = stem ? halfAt(cy) : rx;
   const ground = bottom + 4;
   const arc = (x: number) => Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
   // How tall the snow stands at the jar's sides.
@@ -387,11 +399,11 @@ function sunk(shape: JarShape, random: () => number) {
   const top = ground - tall * 1.2;
   const edgeX = reach + 20;
   const contact: string[] = [];
-  for (let x = cx - rx + 8; x < cx + rx - 8; x += 10) {
+  for (let x = cx - meets + 6; x < cx + meets - 6; x += 6) {
     contact.push(`${f(x)},${f(cy + ry * arc(x) - 3)}`);
   }
 
-  // The far half: the level's back, seen through the glass.
+  // The far half: the level's back, seen through the glass, or past a stem in plain sight.
   const backPoints: XY[] = [[cx - rx + 2, cy + 1]];
   for (let x = cx - rx + 8; x < cx + rx - 8; x += 16 + random() * 10) {
     backPoints.push([x, cy - ry * arc(x) - 2 - random() * 3]);
@@ -409,8 +421,34 @@ function sunk(shape: JarShape, random: () => number) {
       <ellipse cx="${f(cx)}" cy="${f(ground + 2)}" rx="${f(reach * 0.95)}" ry="5" fill="#3b4a63" opacity=".4" style="filter:blur(3px)"/>
       <polyline points="${contact.join(" ")}" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.5px)"/>
       <g fill="url(#xmas-drift)" clip-path="url(#xmas-drift-ground)">${blobs.join("")}</g>`,
-    back: `<path d="${closedCurve(backPoints)}" fill="url(#xmas-bank-back)" opacity=".55"/>`,
+    back: `<path d="${closedCurve(backPoints)}" fill="url(#xmas-bank-back)" opacity="${stem ? 1 : 0.55}"/>`,
   };
+}
+
+// A thin foot under a stem: from the bottom up, within the bottom 8% of the jar, the first row much
+// narrower than the foot below it. The stem runs up from there while it stays that narrow; its
+// middle is where the snow stops. Null for a jar without one.
+function stemOf(
+  shape: JarShape,
+  bottom: number,
+  halfAt: (y: number) => number,
+) {
+  let foot = 0;
+  for (let y = bottom - 2; y > bottom - shape.height * 0.08; y -= 2) {
+    const half = halfAt(y);
+    if (half >= foot) {
+      foot = half;
+    } else if (half < foot * 0.6) {
+      let top = y;
+      while (top > y - shape.height * 0.2) {
+        const above = halfAt(top - 2);
+        if (!above || above >= foot * 0.6) break;
+        top -= 2;
+      }
+      return { y: (y + top) / 2, foot };
+    }
+  }
+  return null;
 }
 
 // The garland's row: bottom to top, so the first row as narrow as the narrowest is the lowest.
