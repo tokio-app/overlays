@@ -1,3 +1,5 @@
+import { applyTheme, readTheme } from "@tokio-overlays/shared/christmas";
+import "@tokio-overlays/shared/christmas/style.css";
 import { SAMPLE_USERS } from "@tokio-overlays/shared/samples";
 import { find, randomInt } from "@tokio-overlays/shared/util";
 import { tokio, TOKIO_EVENTS, type ConfigData } from "@tokioapp/overlay";
@@ -36,6 +38,10 @@ tokio.connect(overlayId);
 // The keys are the field ids in config.yaml.
 function applyConfig(config: ConfigData) {
   const options = { ...fountain.options };
+  options.christmas =
+    readTheme(config.theme, options.christmas ? "christmas" : "standard") ===
+    "christmas";
+  applyTheme(options.christmas ? "christmas" : "standard");
   if (isOrigin(config.origin)) options.origin = config.origin;
   if (typeof config.heart_size === "number" && config.heart_size > 0) {
     options.size = config.heart_size;
