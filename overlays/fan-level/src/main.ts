@@ -1,3 +1,7 @@
+import { applyTheme } from "@tokio-overlays/shared/christmas";
+import { snowCap } from "@tokio-overlays/shared/christmas/cap";
+import "@tokio-overlays/shared/christmas/style.css";
+import { SNOWFLAKE } from "@tokio-overlays/shared/christmas/icons";
 import { entrance, leaving, play } from "@tokio-overlays/shared/entrances";
 import { SAMPLE_USERS } from "@tokio-overlays/shared/samples";
 import { tokio, TOKIO_EVENTS, type Fan } from "@tokioapp/overlay";
@@ -25,11 +29,12 @@ const label = document.getElementById("label")!;
 const levelText = document.getElementById("level")!;
 const badge = document.getElementById("badge")!;
 const band = document.getElementById("band")!;
-document.getElementById("spark")!.innerHTML = SPARK;
+const spark = document.getElementById("spark")!;
+// Shown only with the Christmas theme.
+snowCap(banner);
 const twinkles = TWINKLES.map(([x, y, size]) => {
   const twinkle = document.createElement("span");
   twinkle.className = "twinkle";
-  twinkle.innerHTML = SPARK;
   Object.assign(twinkle.style, {
     left: `${x}%`,
     top: `${y}%`,
@@ -75,6 +80,8 @@ let timer: Timer;
 let badgeUrl: string | null = null;
 // Bumped for each picture, so one that loads late can't replace a newer one.
 let badgeToken = 0;
+// The Super Fan sparkles' icon: a sparkle, or a snowflake at Christmas.
+let sparkIcon = "";
 
 applySettings();
 refresh();
@@ -246,6 +253,13 @@ function applySettings() {
   stage.dataset.effect = s.superfanEffect;
   label.textContent = s.label;
   label.hidden = !s.label;
+  applyTheme(s.theme);
+  // A Super Fan's sparkles are snowflakes at Christmas.
+  const icon = s.theme === "christmas" ? SNOWFLAKE : SPARK;
+  if (icon !== sparkIcon) {
+    sparkIcon = icon;
+    for (const el of [spark, ...twinkles]) el.innerHTML = icon;
+  }
 }
 
 function withAlpha(hex: string, alpha: number) {

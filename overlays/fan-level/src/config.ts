@@ -1,4 +1,5 @@
 // Reads the overlay's settings. A missing or bad value keeps the previous one.
+import { readTheme, type Theme } from "@tokio-overlays/shared/christmas";
 import { ENTRANCES } from "@tokio-overlays/shared/entrances";
 import {
   ALIGNS,
@@ -18,6 +19,7 @@ export interface Settings {
   minLevel: number;
   superfansOnly: boolean;
   seconds: number;
+  theme: Theme;
   shownName: (typeof NAMES)[number];
   label: string;
   align: (typeof ALIGNS)[number];
@@ -36,6 +38,7 @@ export const DEFAULTS: Settings = {
   minLevel: 1,
   superfansOnly: false,
   seconds: 5,
+  theme: "standard",
   shownName: "name",
   label: "Fan level",
   align: "left",
@@ -56,6 +59,7 @@ export function readSettings(config: ConfigData, previous: Settings): Settings {
     minLevel: number(config.min_level, 1, previous.minLevel),
     superfansOnly: boolean(config.superfans_only, previous.superfansOnly),
     seconds: number(config.seconds, 1, previous.seconds),
+    theme: readTheme(config.theme, previous.theme),
     shownName: oneOf(config.shown_name, NAMES, previous.shownName),
     label:
       typeof config.label === "string" ? config.label.trim() : previous.label,
