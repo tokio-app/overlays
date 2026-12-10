@@ -9,6 +9,7 @@
     <script id="tokio-setup">
       window.__OVERLAY_ID__ = "";
       window.__OVERLAY_CONFIG__ = {
+        theme: "standard",
         jar: "mason",
         max_gifts: 150,
         overflow: false,
@@ -51,7 +52,9 @@
       <div id="gifter" class="gifter">
         <div class="pill">
           <span id="gifter-medal" class="medal"></span>
-          <span id="gifter-photo" class="photo"></span>
+          <span class="frame">
+            <span id="gifter-photo" class="photo"></span>
+          </span>
           <span id="gifter-name" class="name"></span>
           <span class="amount">
             <span class="coin"></span>
