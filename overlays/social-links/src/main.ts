@@ -1,3 +1,6 @@
+import { applyTheme } from "@tokio-overlays/shared/christmas";
+import { snowCap } from "@tokio-overlays/shared/christmas/cap";
+import "@tokio-overlays/shared/christmas/style.css";
 import { HEART } from "@tokio-overlays/shared/icons";
 import { tokio, TOKIO_EVENTS } from "@tokioapp/overlay";
 import { DEFAULTS, readSettings, type Account, type Settings } from "./config";
@@ -5,7 +8,9 @@ import { platformOf } from "./platforms";
 import "./style.css";
 
 interface Card {
+  // Holds the card and its snow, which the card's own overflow would clip. It's what moves.
   el: HTMLDivElement;
+  box: HTMLDivElement;
   tile: HTMLSpanElement;
   text: HTMLSpanElement;
   platform: HTMLSpanElement;
@@ -95,6 +100,7 @@ function applyStyle(s: Settings) {
     `${s.font ? `${JSON.stringify(s.font)}, ` : ""}system-ui, sans-serif`,
   );
   stage.dataset.align = s.align;
+  applyTheme(s.theme);
 }
 
 // The card's edge over dark video. Written as rgb() because older OBS browsers lack color-mix().
@@ -239,8 +245,8 @@ function span(className: string) {
 }
 
 function createCard(): Card {
-  const el = document.createElement("div");
-  el.className = "card";
+  const box = document.createElement("div");
+  box.className = "card";
   const tile = span("tile");
   const platform = span("platform");
   const name = span("name");
@@ -251,8 +257,12 @@ function createCard(): Card {
   const label = span("label");
   const button = span("button");
   button.append(heart, label);
-  el.append(tile, text, button);
-  return { el, tile, text, platform, name, button, heart, label };
+  box.append(tile, text, button);
+  const el = document.createElement("div");
+  el.className = "slot";
+  el.append(box);
+  snowCap(el);
+  return { el, box, tile, text, platform, name, button, heart, label };
 }
 
 function fill(card: Card, account: Account, s: Settings) {
@@ -266,7 +276,7 @@ function fill(card: Card, account: Account, s: Settings) {
   card.platform.textContent = title;
   card.platform.hidden = s.text !== "both" || account.username === "";
   card.button.hidden = !s.showButton;
-  card.el.classList.toggle("bare", !s.showButton);
+  card.box.classList.toggle("bare", !s.showButton);
   card.button.style.color = account.iconColor;
   card.button.style.background = account.iconBackground;
   card.label.textContent = s.buttonText;
