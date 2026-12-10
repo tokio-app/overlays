@@ -83,6 +83,10 @@ body {
   position: relative;
   width: var(--avatar-size);
   height: var(--avatar-size);
+  /* The Santa hat's brim rests on the photo's ring, clear of the row above. */
+  --hat-left: -10%;
+  --hat-top: -36%;
+  --hat-width: 76%;
 }
 
 .photo {
@@ -137,7 +141,11 @@ body {
   height: 100%;
 }
 
-#ranking:not(.no-crown) .viewer[data-rank="1"] .crown {
+/* At Christmas the top viewer wears a Santa hat like everyone else, and the medal shows the rank. */
+html:not([data-theme="christmas"])
+  #ranking:not(.no-crown)
+  .viewer[data-rank="1"]
+  .crown {
   display: block;
 }
 

@@ -1,3 +1,10 @@
+import {
+  applyTheme,
+  readTheme,
+  santaHat,
+  type Theme,
+} from "@tokio-overlays/shared/christmas";
+import "@tokio-overlays/shared/christmas/style.css";
 import { HEART, medal } from "@tokio-overlays/shared/icons";
 import { SAMPLE_USERS } from "@tokio-overlays/shared/samples";
 import { hours, randomInt, setPicture } from "@tokio-overlays/shared/util";
@@ -43,6 +50,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let maxUsers = 3;
 let resetMs = hours(6);
 let showTotal = true;
+let theme: Theme = "standard";
 applyConfig(window.__OVERLAY_CONFIG__);
 
 // Kept across reloads, since streaming apps reload overlays when scenes change.
@@ -82,6 +90,8 @@ function applyConfig(config: ConfigData) {
   if (typeof config.reset_hours === "number") {
     resetMs = hours(config.reset_hours);
   }
+  theme = readTheme(config.theme, theme);
+  applyTheme(theme);
   list.classList.toggle("no-crown", config.show_crown === false);
   showTotal = config.show_total !== false;
   if (typeof config.total_label === "string") {
@@ -158,6 +168,8 @@ function createRow(): Row {
   const photo = document.createElement("div");
   photo.className = "photo";
   avatar.append(crown, photo);
+  // Shown only at Christmas, when it also takes the crown's place.
+  santaHat(avatar);
 
   const info = document.createElement("div");
   info.className = "info";
