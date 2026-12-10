@@ -1,4 +1,5 @@
 // Reads the overlay's settings. A missing or bad value keeps the previous one.
+import { readTheme, type Theme } from "@tokio-overlays/shared/christmas";
 import { ENTRANCES } from "@tokio-overlays/shared/entrances";
 import {
   ALIGNS,
@@ -20,6 +21,7 @@ export interface Settings {
   nextCount: number;
   nextStyle: (typeof STYLES)[number];
   nextLabel: string;
+  theme: Theme;
   layout: (typeof LAYOUTS)[number];
   align: (typeof ALIGNS)[number];
   font: string;
@@ -36,6 +38,7 @@ export const DEFAULTS: Settings = {
   nextCount: 2,
   nextStyle: "list",
   nextLabel: "Up next",
+  theme: "standard",
   layout: "pill",
   align: "left",
   font: "",
@@ -63,6 +66,7 @@ export function readSettings(config: ConfigData, previous: Settings): Settings {
       typeof config.next_label === "string"
         ? config.next_label.trim()
         : previous.nextLabel,
+    theme: readTheme(config.theme, previous.theme),
     layout: oneOf(config.layout, LAYOUTS, previous.layout),
     align: oneOf(config.align, ALIGNS, previous.align),
     font: font.length <= FONT_MAX_LENGTH ? font : previous.font,
