@@ -48,8 +48,7 @@ export function dressJar(
       </linearGradient>
       <linearGradient id="xmas-snow-top" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#ffffff"/>
-      </linearGradient>
-      ${bank("xmas-bank")}`,
+      </linearGradient>`,
       parts.join(""),
     ),
     back: svg(bank("xmas-bank-back"), base.back),
@@ -321,10 +320,11 @@ function lipSnow(lip: { back: Point[]; front: Point[] }, random: () => number) {
   return `<g style="filter:drop-shadow(0 1px 1.5px rgb(30 41 59 / 0.35))">${back.join("")}${front.join("")}</g>`;
 }
 
-// The jar sunk into a drift: the snow is highest right against the jar's sides, where it piled up,
-// and falls away from there in a dune's curve to the ground. In front, its edge follows the foot's
-// front ellipse at the contact height, so the jar goes down into it. Its far half goes behind the
-// jar (`back`), to show faintly through glass.
+// The jar sunk into a drift. In front, the snow's edge follows the foot's front ellipse at the
+// contact height, so the jar goes down into it. At each side the snow is piled against the jar and
+// rolls away to the ground in smaller and smaller lumps. It's all round blobs over one gradient,
+// so the drift has no points or straight slopes. Its far half goes behind the jar (`back`), to
+// show faintly through glass.
 function sunk(shape: JarShape, random: () => number) {
   const bottom = Math.max(...shape.outside.map((p) => p.y));
   const floor = Math.max(...shape.outline.map((p) => p.y));
@@ -336,9 +336,8 @@ function sunk(shape: JarShape, random: () => number) {
   );
   const cx = shape.width / 2;
   const foot = across(shape.outside, bottom - 4);
-  const footHalf = foot ? (foot.right - foot.left) / 2 : shape.width * 0.3;
   // The level's ellipse round the jar, as flat as a rim seen from a little above.
-  let rx = footHalf;
+  let rx = foot ? (foot.right - foot.left) / 2 : shape.width * 0.3;
   let ry = rx * 0.09;
   const row = across(shape.outside, front - ry);
   if (row) {
@@ -348,61 +347,49 @@ function sunk(shape: JarShape, random: () => number) {
   const cy = front - ry;
   const ground = bottom + 4;
   const arc = (x: number) => Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
-  const spread = Math.max(30, Math.min(56, shape.width * 0.14));
-  // 2 to 4 lumps of different sizes, never evenly spaced, anywhere along the top.
-  const lumps = Array.from({ length: 2 + Math.floor(random() * 3) }, () => ({
-    x: cx + (random() * 2 - 1) * (rx + spread * 0.6),
-    size: 2 + random() * 4,
-    width: 8 + random() * 16,
-  }));
-  const lumpAt = (x: number) =>
-    lumps.reduce(
-      (sum, { x: at, size, width }) =>
-        sum + size * Math.exp(-(((x - at) / width) ** 2)),
-      0,
-    );
+  // How tall the snow stands at the jar's sides.
+  const tall = ground - cy;
 
-  // Each side: from the ground, a concave rise into a convex shoulder, up to the peak against the
-  // jar.
-  const side = (sign: -1 | 1): XY[] => {
-    const peak = cy - 3 - random() * 4;
-    const reach = spread * (0.85 + random() * 0.3);
-    const points: XY[] = [];
-    for (let t = 0; t <= 1.001; t += 0.125) {
-      const x = cx + sign * (rx + reach * (1 - t)) - sign * 3;
-      const ease = 0.16 + 0.84 * t * t * (3 - 2 * t);
-      points.push([x, ground - (ground - peak) * ease - lumpAt(x) * t]);
-    }
-    // A rounded toe where it meets the ground, not a point.
-    const toe = points[0][0];
-    points.unshift(
-      [toe + sign * 9, ground + 1],
-      [toe + sign * 6, ground - (ground - peak) * 0.08],
+  // Blobs stand on the ground, which cuts off their lower halves.
+  const blobs = [
+    `<path d="M${f(cx - rx)},${f(ground + 8)}V${f(cy)}A${f(rx)},${f(ry)} 0 0 0 ${f(cx + rx)},${f(cy)}V${f(ground + 8)}Z"/>`,
+  ];
+  const blob = (x: number, height: number, width: number, y = ground) =>
+    blobs.push(
+      `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(width)}" ry="${f(height)}"/>`,
     );
-    return sign < 0 ? points : points.reverse();
-  };
-  const edge: XY[] = [];
-  for (let x = cx - rx + 8; x < cx + rx - 8; x += 10 + random() * 8) {
-    edge.push([x, cy + ry * arc(x) - 1.5 - lumpAt(x) * 0.5 - random() * 1.5]);
+  // A few soft lumps along the front arc.
+  for (
+    let x = cx - rx * 0.75;
+    x < cx + rx * 0.75;
+    x += rx * (0.3 + random() * 0.3)
+  ) {
+    const height = tall * (0.05 + random() * 0.06);
+    blob(x, height, height * (2.4 + random()), cy + ry * arc(x) + height * 0.4);
   }
-  const left = side(-1);
-  const right = side(1);
-  // The ground line, soft and a little uneven, bulging toward us under the jar.
-  const groundLine: XY[] = [];
-  const far = right[right.length - 1][0];
-  const near = left[0][0];
-  for (let k = 1; k < 6; k++) {
-    const x = far - ((far - near) * k) / 6;
-    groundLine.push([
-      x,
-      ground + 3 * Math.sin((Math.PI * k) / 6) + (random() - 0.5) * 2,
-    ]);
+  // At each side, a shoulder piled against the jar, then two smaller lumps down to the ground.
+  let reach = rx;
+  for (const sign of [-1, 1]) {
+    const h1 = tall * (1.06 + random() * 0.1);
+    const w1 = h1 * (1.3 + random() * 0.3);
+    const x1 = cx + sign * (rx - w1 * 0.15);
+    const h2 = h1 * (0.55 + random() * 0.1);
+    const w2 = h2 * (1.5 + random() * 0.4);
+    const x2 = x1 + sign * (w1 * 0.62 + random() * 4);
+    const h3 = h1 * (0.28 + random() * 0.08);
+    const w3 = h3 * (1.8 + random() * 0.5);
+    const x3 = x2 + sign * (w2 * 0.72 + random() * 4);
+    blob(x1, h1, w1);
+    blob(x2, h2, w2);
+    blob(x3, h3, w3);
+    reach = Math.max(reach, Math.abs(x3 - cx) + w3);
   }
-  const drift = [...left, ...edge, ...right, ...groundLine];
-  const contact = edge
-    .map(([x]) => `${f(x)},${f(cy + ry * arc(x) - 3)}`)
-    .join(" ");
-  const halfWidth = (far - near) / 2;
+  const top = ground - tall * 1.2;
+  const edgeX = reach + 20;
+  const contact: string[] = [];
+  for (let x = cx - rx + 8; x < cx + rx - 8; x += 10) {
+    contact.push(`${f(x)},${f(cy + ry * arc(x) - 3)}`);
+  }
 
   // The far half: the level's back, seen through the glass.
   const backPoints: XY[] = [[cx - rx + 2, cy + 1]];
@@ -415,9 +402,13 @@ function sunk(shape: JarShape, random: () => number) {
   }
 
   return {
-    front: `<ellipse cx="${f(cx)}" cy="${f(ground + 2)}" rx="${f(halfWidth * 0.95)}" ry="5" fill="#3b4a63" opacity=".4" style="filter:blur(3px)"/>
-      <path d="${closedCurve(drift)}" fill="url(#xmas-bank)"/>
-      <polyline points="${contact}" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.5px)"/>`,
+    front: `<linearGradient id="xmas-drift" gradientUnits="userSpaceOnUse" x1="0" y1="${f(top)}" x2="0" y2="${f(ground)}">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset=".8" stop-color="#d6e0eb"/><stop offset="1" stop-color="#b6c7d9"/>
+      </linearGradient>
+      <clipPath id="xmas-drift-ground"><path d="M${f(cx - edgeX)},${f(top - 20)}H${f(cx + edgeX)}V${f(ground)}Q${f(cx)},${f(ground + 6)} ${f(cx - edgeX)},${f(ground)}Z"/></clipPath>
+      <ellipse cx="${f(cx)}" cy="${f(ground + 2)}" rx="${f(reach * 0.95)}" ry="5" fill="#3b4a63" opacity=".4" style="filter:blur(3px)"/>
+      <polyline points="${contact.join(" ")}" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.5px)"/>
+      <g fill="url(#xmas-drift)" clip-path="url(#xmas-drift-ground)">${blobs.join("")}</g>`,
     back: `<path d="${closedCurve(backPoints)}" fill="url(#xmas-bank-back)" opacity=".55"/>`,
   };
 }
