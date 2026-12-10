@@ -10,7 +10,7 @@ import { css, mix, parseColor } from "@tokio-overlays/shared/color";
 import { COIN } from "@tokio-overlays/shared/icons";
 import { GIFT_BOX } from "@tokio-overlays/shared/jar/gifts";
 import { Jar, placement, STAGE } from "@tokio-overlays/shared/jar/jar";
-import { jarLights } from "@tokio-overlays/shared/jar/lights";
+import { dressJar } from "@tokio-overlays/shared/jar/dress";
 import {
   loadTally,
   playSample,
@@ -262,7 +262,8 @@ function showDesign() {
   tag.dataset.cord = design.cord;
   jarBack.replaceChildren(backLayer.canvas);
   jarFront.replaceChildren(frontLayer.canvas);
-  jarLightsLayer.innerHTML = jarLights(design);
+  // The tag already hangs from a bow.
+  jarLightsLayer.innerHTML = dressJar(design, { bow: false });
   // Each sparkle twinkles on a beat of its own, so they never pulse together.
   sparkleLayer.replaceChildren(
     ...design.sparkles.map(({ x, y, r }, i) => {

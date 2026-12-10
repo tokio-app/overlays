@@ -96,7 +96,7 @@ function drift(
 }
 
 // A smooth closed path through the points (Catmull-Rom as cubic Béziers).
-function closedCurve(points: [number, number][]): string {
+export function closedCurve(points: [number, number][]): string {
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   const xy = (x: number, y: number) => `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -112,7 +112,7 @@ function closedCurve(points: [number, number][]): string {
 }
 
 // The same numbers for the same seed, so a redraw keeps the drift's shape.
-function seeded(seed: number) {
+export function seeded(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);

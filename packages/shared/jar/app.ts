@@ -11,7 +11,7 @@ import { COIN, medal } from "../icons";
 import { find, hours, setPicture } from "../util";
 import { GIFT_BOX } from "./gifts";
 import { Jar, placement, STAGE } from "./jar";
-import { jarLights } from "./lights";
+import { dressJar } from "./dress";
 import { loadTally, playSample, saveTally } from "./page";
 import { Tally, type Gifting } from "./tally";
 import type { JarShape } from "./types";
@@ -248,7 +248,7 @@ export function startJarApp<D extends DrawnJar>({
     placeDesign(next);
     jarBack.innerHTML = next.back;
     jarFront.innerHTML = next.front;
-    jarLightsLayer.innerHTML = jarLights(next);
+    jarLightsLayer.innerHTML = dressJar(next);
   }
 
   // Puts the jar in the middle of the stage, and the message's tail where it touches the jar on

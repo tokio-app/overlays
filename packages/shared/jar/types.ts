@@ -54,10 +54,12 @@ export interface JarShape {
   /** The area inside the body below its top, in px², for how many gifts a reload pours. */
   bodyArea: number;
   /**
-   * The row the Christmas lights hang from, where the bottom of the neck (jarLights' pick) is
-   * covered by the art.
+   * The row the Christmas garland hangs from, where the art covers the bottom of the neck
+   * (dressJar's pick).
    */
-  lightsY?: number;
+  garlandY?: number;
+  /** False where the jar's top is no lid or rim to put Christmas snow on. */
+  snowTop?: boolean;
   /** How the glass bends the gifts behind it. None bends nothing. */
   lenses?: Lens[];
 }
