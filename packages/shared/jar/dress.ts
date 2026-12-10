@@ -8,7 +8,6 @@ import type { JarShape, Point } from "./types";
 // The kit's bulb colors (christmas/lights.ts), so the jars' lights match the other overlays'.
 const BULBS = ["#f43f5e", "#ffc93c", "#4ade80", "#7dd3fc"];
 const PINE = ["#14532d", "#1f7a4a", "#2f9e63"];
-const SNOW_SHADOW = "filter:drop-shadow(0 2px 2px rgb(15 23 42 / 0.35))";
 
 type XY = [number, number];
 
@@ -168,139 +167,164 @@ function bow(x: number, y: number, size: number) {
   </g>`;
 }
 
-// Snow lying on the rim or lid, in perspective: a lumpy ring along its top (a pillow on a lid),
-// thicker and rolled over the front, thin along the back, the opening inside left clear.
+// Snow lying on the rim, in perspective: a ring along its top ellipse that's uneven on purpose,
+// with two or three thick pillows mostly on the front, thin stretches and a bare gap or two between
+// them, one soft overhang on the front, and the opening inside left clear.
 function topSnow(shape: JarShape, random: () => number) {
-  const ring = topRing(shape);
-  if (!ring) return "";
-  const { outer, inner, front, span } = ring;
-  const n = outer.length;
-  const last = front.length - 1;
-  const thick = Math.max(8, Math.min(18, span * 0.12));
-  // A wavy rim's crests hold more snow than its troughs.
-  const crest = outer.map(([, y], i) => {
-    const around = (outer[(i + n - 2) % n][1] + outer[(i + 2) % n][1]) / 2;
-    return Math.max(-0.75, Math.min(1, ((around - y) / 8) * 1.6));
-  });
-  // Soft pillows of different sizes along the ring, merging into one another.
-  const pillows: { at: number; size: number; width: number }[] = [];
-  for (let at = random() * 2; at < n; at += 2.2 + random() * 2.4) {
-    pillows.push({ at, size: 0.5 + random() * 0.5, width: 1 + random() * 0.8 });
-  }
-  const lumps = outer.map((_, i) =>
-    Math.max(
-      ...pillows.map(({ at, size, width }) => {
-        const gap = Math.min(Math.abs(i - at), n - Math.abs(i - at));
-        return size * Math.exp(-((gap / width) ** 2));
-      }),
-    ),
-  );
-  const lift = outer.map(
-    (_, i) =>
-      thick * (0.3 + 0.7 * front[i]) * (0.4 + 0.8 * lumps[i]) * (1 + crest[i]),
-  );
-  const [cx, cy] = ring.center;
-  const top = outer.map(([x, y], i): XY => {
-    const d = Math.hypot(x - cx, y - cy) || 1;
-    const bulge = 2 * lumps[i];
-    return [x + ((x - cx) / d) * bulge, y + ((y - cy) / d) * bulge - lift[i]];
-  });
-  const hole = inner?.map(([x, y], i): XY => [x, y - lift[i] * 0.45]);
-  // One or two soft overhangs over the front, never a row of icicles.
-  const hangs = [0.25 + random() * 0.2, 0.6 + random() * 0.2].slice(
+  if (shape.lip) return lipSnow(shape.lip, random);
+  const rim = shape.rim;
+  if (!rim) return "";
+  const N = 48;
+  const angles = Array.from({ length: N }, (_, i) => (Math.PI * 2 * i) / N);
+  // 0 to 180 degrees is the front, from the right end to the left.
+  const facing = angles.map((a) => Math.max(0, Math.sin(a)));
+  const bump = (i: number, at: number, width: number) => {
+    const gap = Math.min(Math.abs(i - at), N - Math.abs(i - at));
+    return Math.exp(-((gap / width) ** 2));
+  };
+  const thick = Math.max(10, Math.min(24, rim.rx * 0.16));
+  // The pillows: two on the front, one anywhere.
+  const pillows = [
+    { at: 4 + random() * 7, size: 0.8 + random() * 0.4, width: 1.8 + random() },
+    {
+      at: 13 + random() * 7,
+      size: 0.8 + random() * 0.4,
+      width: 1.8 + random(),
+    },
+    { at: random() * N, size: 0.5 + random() * 0.4, width: 1.5 + random() },
+  ];
+  // The bare gaps, on the sides or the back.
+  const gaps = [26 + random() * 6, 38 + random() * 8].slice(
     0,
     random() < 0.5 ? 1 : 2,
   );
-  const hang = (i: number) =>
-    1 +
-    hangs.reduce(
-      (sum, at) => sum + thick * 0.5 * Math.exp(-(((i / last - at) * 10) ** 2)),
-      0,
-    );
-  const roll = [
-    ...top.slice(0, last + 1),
-    ...outer
-      .slice(0, last + 1)
-      .map(([x, y], i): XY => [x, y + hang(i) * front[i]])
-      .reverse(),
+  const cover = angles.map((_, i) =>
+    Math.max(0, 1 - Math.max(...gaps.map((at) => bump(i, at, 1.1))) * 1.15),
+  );
+  const lift = angles.map(
+    (_, i) =>
+      thick *
+      (0.3 + 0.7 * facing[i]) *
+      (0.3 +
+        Math.max(
+          ...pillows.map(({ at, size, width }) => size * bump(i, at, width)),
+        )) *
+      cover[i],
+  );
+  const k = (rim.inner ?? 0) / rim.rx;
+  // The snow's band on the rim, pinched to nothing at the gaps.
+  const point = (a: number, r: number): XY => [
+    rim.cx + rim.rx * r * Math.cos(a),
+    rim.y + rim.ry * r * Math.sin(a),
   ];
-  const contact = outer
+  const mid = (1 + k) / 2;
+  const jitter = angles.map(() => (random() - 0.5) * 0.035);
+  const outer = angles.map((a, i) => {
+    const r = mid + (1 - mid) * cover[i] + (0.015 * cover[i] * lift[i]) / thick;
+    const [x, y] = point(a, r);
+    return [x, y - lift[i]] as XY;
+  });
+  const inner = angles.map((a, i) => {
+    const r = mid - (mid - k) * cover[i] + jitter[i] * cover[i];
+    const [x, y] = point(a, r);
+    return [x, y - lift[i] * 0.45] as XY;
+  });
+  // One soft overhang, under the biggest front pillow.
+  const hangAt =
+    pillows[0].size > pillows[1].size ? pillows[0].at : pillows[1].at;
+  const last = N / 2;
+  const rollBottom = angles
     .slice(0, last + 1)
+    .map((a, i): XY => {
+      const [x, y] = point(a, 1);
+      return [
+        x,
+        y + (1 + thick * 0.6 * bump(i, hangAt, 1.6)) * facing[i] * cover[i],
+      ];
+    })
+    .reverse();
+  const roll = [...outer.slice(0, last + 1), ...rollBottom];
+  const contact = angles
+    .slice(0, last + 1)
+    .map((a, i) => (cover[i] > 0.3 ? point(a, 1) : undefined))
+    .filter((p) => p !== undefined)
     .map(([x, y]) => `${f(x)},${f(y + 1.5)}`)
     .join(" ");
   return `<g style="filter:drop-shadow(0 1px 1.5px rgb(30 41 59 / 0.35))">
-    <polyline points="${contact}" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.2px)"/>
+    <polyline points="${contact}" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity=".5" style="filter:blur(1.2px)"/>
     <path d="${closedCurve(roll)}" fill="url(#xmas-snow)"/>
-    <path d="${closedCurve(top)}${hole ? closedCurve(hole) : ""}" fill="url(#xmas-snow-top)" fill-rule="evenodd"/>
+    <path d="${closedCurve(outer)}${rim.inner === undefined ? "" : closedCurve(inner)}" fill="url(#xmas-snow-top)" fill-rule="evenodd"/>
   </g>`;
 }
 
-// The rim's top edge as a loop from its right tip round the front to its left tip and back round
-// the back, with the opening's edge inside it, how much each point faces the front (0 to 1) and
-// the rim's span.
-function topRing(shape: JarShape) {
-  if (shape.lip) {
-    const { back, front } = shape.lip;
-    const outer: XY[] = [
-      ...[...front].reverse().map((p): XY => [p.x, p.y]),
-      ...back.slice(1, -1).map((p): XY => [p.x, p.y]),
-    ];
-    const left = front[0];
-    const right = front[front.length - 1];
-    const center: XY = [
-      (left.x + right.x) / 2,
-      outer.reduce((sum, [, y]) => sum + y, 0) / outer.length,
-    ];
-    const last = front.length - 1;
-    const facing = outer.map((_, i) =>
-      i <= last ? Math.sin((Math.PI * i) / last) : 0,
-    );
-    // The fluted lip is thin glass: the snow on it is a narrow band along it.
-    const k = 0.93;
-    const inner = outer.map(([x, y]): XY => [
-      center[0] + (x - center[0]) * k,
-      center[1] + (y - center[1]) * k,
-    ]);
-    return {
-      outer,
-      inner,
-      front: facing,
-      center,
-      span: (right.x - left.x) / 2,
-    };
-  }
-  const rim = shape.rim;
-  if (!rim) return undefined;
-  const N = 44;
-  const angles = Array.from({ length: N }, (_, i) => (Math.PI * 2 * i) / N);
-  const outer = angles.map((a): XY => [
-    rim.cx + rim.rx * Math.cos(a),
-    rim.y + rim.ry * Math.sin(a),
-  ]);
-  const k = (rim.inner ?? 0) / rim.rx;
-  const inner =
-    rim.inner === undefined
-      ? undefined
-      : angles.map((a): XY => [
-          rim.cx + rim.rx * k * Math.cos(a),
-          rim.y + rim.ry * k * Math.sin(a),
-        ]);
-  return {
-    outer,
-    inner,
-    // The first half, 0 to 180 degrees, is the front, from the right tip to the left.
-    front: angles
-      .map((a) => Math.max(0, Math.sin(a)))
-      .slice(0, N / 2 + 1)
-      .concat(angles.slice(N / 2 + 1).map(() => 0)),
-    center: [rim.cx, rim.y] as XY,
-    span: rim.rx,
+// Snow on a fluted lip: a soft pillow on each crest, rolled a little over the front ones, and the
+// troughs between left bare.
+function lipSnow(lip: { back: Point[]; front: Point[] }, random: () => number) {
+  const along = (line: Point[], x: number) => {
+    for (let i = 1; i < line.length; i++) {
+      const [p, q] = [line[i - 1], line[i]];
+      if (x <= q.x) return p.y + ((x - p.x) / (q.x - p.x || 1)) * (q.y - p.y);
+    }
+    return line[line.length - 1].y;
   };
+  const crests = (line: Point[]) =>
+    line.filter(
+      (p, i) =>
+        i > 0 &&
+        i < line.length - 1 &&
+        p.y < line[i - 1].y &&
+        p.y <= line[i + 1].y,
+    );
+  const span = lip.front[lip.front.length - 1].x - lip.front[0].x;
+  const mound = (
+    line: Point[],
+    x: number,
+    width: number,
+    height: number,
+    hang: number,
+  ) => {
+    const top: XY[] = [];
+    const base: XY[] = [];
+    // A round dome over the crest, its ends settling onto the lip on either side.
+    const crestY = along(line, x);
+    const lean = (random() - 0.5) * 0.2;
+    for (let s = 0; s <= 1.001; s += 0.125) {
+      const px = x + (s - 0.5) * width;
+      const y = along(line, px);
+      const u = Math.min(1, Math.max(-1, 2 * s - 1 - lean));
+      const dome = crestY + height * 0.2 - height * Math.sqrt(1 - u * u);
+      top.push([px, Math.min(y, dome)]);
+      base.push([px, y + hang * Math.sin(Math.PI * s) ** 2]);
+    }
+    return `<path d="${closedCurve([...top, ...base.reverse()])}" fill="url(#xmas-snow)"/>`;
+  };
+  const size = span / 380;
+  const back = crests(lip.back).map((p) =>
+    mound(
+      lip.back,
+      p.x,
+      (40 + random() * 8) * size,
+      (8 + random() * 3) * size,
+      0,
+    ),
+  );
+  // The tips are left bare: a pillow there would follow the steep edge into a spike.
+  const front = crests(lip.front).map((p) =>
+    mound(
+      lip.front,
+      p.x,
+      (58 + random() * 10) * size,
+      (14 + random() * 4) * size,
+      4 * size,
+    ),
+  );
+  return `<g style="filter:drop-shadow(0 1px 1.5px rgb(30 41 59 / 0.35))">${back.join("")}${front.join("")}</g>`;
 }
 
-// The jar sunk into snow: the snow's surface meets it along its foot's front ellipse, raised off
-// its bottom, piling up a little against it and sloping away on both sides. Its back half goes
-// behind the jar (`back`), to show faintly through glass.
+// The jar sunk into a drift: the snow is highest right against the jar's sides, where it piled up,
+// and falls away from there in a dune's curve to the ground. In front, its edge follows the foot's
+// front ellipse at the contact height, so the jar goes down into it. Its far half goes behind the
+// jar (`back`), to show faintly through glass.
 function sunk(shape: JarShape, random: () => number) {
   const bottom = Math.max(...shape.outside.map((p) => p.y));
   const floor = Math.max(...shape.outline.map((p) => p.y));
@@ -316,75 +340,84 @@ function sunk(shape: JarShape, random: () => number) {
   // The level's ellipse round the jar, as flat as a rim seen from a little above.
   let rx = footHalf;
   let ry = rx * 0.09;
-  const level = front - ry;
-  const row = across(shape.outside, level);
+  const row = across(shape.outside, front - ry);
   if (row) {
     rx = (row.right - row.left) / 2 + 1;
     ry = rx * 0.09;
   }
   const cy = front - ry;
-  const reach = Math.min(
-    shape.width * 0.75,
-    Math.max(footHalf * 1.4, rx + shape.width * 0.22),
-  );
-  const ground = bottom + 5;
+  const ground = bottom + 4;
   const arc = (x: number) => Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+  const spread = Math.max(30, Math.min(56, shape.width * 0.14));
+  // 2 to 4 lumps of different sizes, never evenly spaced, anywhere along the top.
+  const lumps = Array.from({ length: 2 + Math.floor(random() * 3) }, () => ({
+    x: cx + (random() * 2 - 1) * (rx + spread * 0.6),
+    size: 2 + random() * 4,
+    width: 8 + random() * 16,
+  }));
+  const lumpAt = (x: number) =>
+    lumps.reduce(
+      (sum, { x: at, size, width }) =>
+        sum + size * Math.exp(-(((x - at) / width) ** 2)),
+      0,
+    );
 
-  // The front: its far ends on the ground, mounds rising to the jar's sides, the ridge along the
-  // front of the foot, and the ground under it.
+  // Each side: from the ground, a concave rise into a convex shoulder, up to the peak against the
+  // jar.
   const side = (sign: -1 | 1): XY[] => {
+    const peak = cy - 3 - random() * 4;
+    const reach = spread * (0.85 + random() * 0.3);
     const points: XY[] = [];
-    // From the far end, where the drift meets the ground, up to the jar's side.
-    for (let u = 0.85; u > 0.06; u -= 0.14 + random() * 0.06) {
-      const x = cx + sign * (rx + (reach - rx) * u);
-      const rise = (ground - front + 6) * (1 - u) ** 1.2;
-      points.push([x, ground - rise * (0.85 + random() * 0.3)]);
+    for (let t = 0; t <= 1.001; t += 0.125) {
+      const x = cx + sign * (rx + reach * (1 - t)) - sign * 3;
+      const ease = 0.16 + 0.84 * t * t * (3 - 2 * t);
+      points.push([x, ground - (ground - peak) * ease - lumpAt(x) * t]);
     }
-    points.push([cx + sign * rx, front - 6 - random() * 3]);
-    return points;
+    // A rounded toe where it meets the ground, not a point.
+    const toe = points[0][0];
+    points.unshift(
+      [toe + sign * 9, ground + 1],
+      [toe + sign * 6, ground - (ground - peak) * 0.08],
+    );
+    return sign < 0 ? points : points.reverse();
   };
-  const ridge: XY[] = [];
-  for (let x = cx - rx + 10; x < cx + rx - 10; x += 12 + random() * 10) {
-    ridge.push([x, cy + ry * arc(x) - 2 - random() * 4]);
+  const edge: XY[] = [];
+  for (let x = cx - rx + 8; x < cx + rx - 8; x += 10 + random() * 8) {
+    edge.push([x, cy + ry * arc(x) - 1.5 - lumpAt(x) * 0.5 - random() * 1.5]);
   }
   const left = side(-1);
-  const right = side(1).reverse();
-  const frontPoints: XY[] = [
-    [cx - reach, ground - 1],
-    ...left,
-    [cx - rx + 2, front - 3],
-    ...ridge,
-    [cx + rx - 2, front - 3],
-    ...right,
-    [cx + reach, ground - 1],
-    [cx + reach * 0.55, ground + 4],
-    [cx, ground + 6],
-    [cx - reach * 0.55, ground + 4],
-  ];
-  const contact = ridge
+  const right = side(1);
+  // The ground line, soft and a little uneven, bulging toward us under the jar.
+  const groundLine: XY[] = [];
+  const far = right[right.length - 1][0];
+  const near = left[0][0];
+  for (let k = 1; k < 6; k++) {
+    const x = far - ((far - near) * k) / 6;
+    groundLine.push([
+      x,
+      ground + 3 * Math.sin((Math.PI * k) / 6) + (random() - 0.5) * 2,
+    ]);
+  }
+  const drift = [...left, ...edge, ...right, ...groundLine];
+  const contact = edge
     .map(([x]) => `${f(x)},${f(cy + ry * arc(x) - 3)}`)
     .join(" ");
-  const glints = [-0.75, 0.7]
-    .map((u) => {
-      const x = cx + u * (rx + (reach - rx) * 0.4);
-      const y = cy + 6;
-      return `<path d="M${f(x)},${f(y - 4)}l1,3 3,1-3,1-1,3-1-3-3-1 3-1Z" fill="#fff"/>`;
-    })
-    .join("");
+  const halfWidth = (far - near) / 2;
 
-  // The back: the level's far side, seen through the glass.
-  const backPoints: XY[] = [[cx - rx + 2, front - 4]];
+  // The far half: the level's back, seen through the glass.
+  const backPoints: XY[] = [[cx - rx + 2, cy + 1]];
   for (let x = cx - rx + 8; x < cx + rx - 8; x += 16 + random() * 10) {
-    backPoints.push([x, front - 6 - ry * 1.4 * arc(x) - random() * 4]);
+    backPoints.push([x, cy - ry * arc(x) - 2 - random() * 3]);
   }
-  backPoints.push([cx + rx - 2, front - 4]);
+  backPoints.push([cx + rx - 2, cy + 1]);
   for (let x = cx + rx - 12; x > cx - rx + 12; x -= 24) {
-    backPoints.push([x, cy + ry * arc(x) + 4]);
+    backPoints.push([x, cy + ry * arc(x) + 3]);
   }
 
   return {
-    front: `<polyline points="${contact}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" opacity=".5" style="filter:blur(1.5px)"/>
-      <g style="${SNOW_SHADOW}"><path d="${closedCurve(frontPoints)}" fill="url(#xmas-bank)"/>${glints}</g>`,
+    front: `<ellipse cx="${f(cx)}" cy="${f(ground + 2)}" rx="${f(halfWidth * 0.95)}" ry="5" fill="#3b4a63" opacity=".4" style="filter:blur(3px)"/>
+      <path d="${closedCurve(drift)}" fill="url(#xmas-bank)"/>
+      <polyline points="${contact}" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" opacity=".55" style="filter:blur(1.5px)"/>`,
     back: `<path d="${closedCurve(backPoints)}" fill="url(#xmas-bank-back)" opacity=".55"/>`,
   };
 }
