@@ -260,6 +260,8 @@ export interface VesselSpec {
   silhouette: Point[];
   /** The fill limit counts the inside below this. */
   bodyTop: number;
+  /** Where the Christmas lights hang, when the art covers jarLights' pick. */
+  lightsY?: number;
   /** Where the message's tail touches, and how far left the drawing reaches at each height. */
   bubbleY: number;
   leftmost: (y: number) => number;
@@ -286,6 +288,7 @@ export function vessel(spec: VesselSpec): JarDesign {
     outside: both(spec.silhouette, width),
     mouth: { left: opening.x, right: width - opening.x, y: opening.y },
     bodyTop: spec.bodyTop,
+    lightsY: spec.lightsY,
     bodyArea: areaBelow(outline, spec.bodyTop),
     bubbleX: bubbleEdge(spec.leftmost, spec.bubbleY),
     bubbleY: spec.bubbleY,

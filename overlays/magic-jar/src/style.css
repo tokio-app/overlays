@@ -230,6 +230,13 @@ body {
   height: 100%;
 }
 
+/* Holds the photo and, at Christmas, its Santa hat, which the photo would clip. */
+.frame {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+
 .photo {
   position: relative;
   flex: none;
