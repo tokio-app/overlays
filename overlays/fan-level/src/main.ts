@@ -54,7 +54,6 @@ const overlayId = window.__OVERLAY_ID__ || params.get("id") || "";
 // there only with Test, so the preview, like ?demo, starts with sample fans.
 const preview = window.name === `TOKIO_APP-${overlayId}`;
 const demo = preview || params.has("demo");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // The pause between one fan leaving and the next coming in.
 const GAP_MS = 300;
 // The overlay's own font, and its heaviest face for the level. Windows has that as a family of
@@ -181,7 +180,6 @@ function put(fan: Fan) {
 
 /** A Super Fan's effect once they're in. The pulsing glow is in style.css. */
 function celebrate(delay: number) {
-  if (reduceMotion.matches) return;
   if (settings.superfanEffect === "sweep") {
     band.animate(
       [{ transform: "translateX(-100%)" }, { transform: "translateX(260%)" }],

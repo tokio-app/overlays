@@ -1,7 +1,5 @@
 // One line of text on the card. A new text slides up in place of the old one, and a text wider
-// than the card scrolls to its end and back, or ends in an ellipsis with less motion.
-
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+// than the card scrolls to its end and back.
 
 /** How long a text takes to change, in ms. */
 export const CHANGE_MS = 450;
@@ -91,13 +89,11 @@ export class Line {
       this.retire(from);
       return;
     }
-    // Only a fade, with less motion.
-    const move = (y: string) => (reduceMotion.matches ? "none" : y);
     from.el.classList.add("out");
     const out = from.el.animate(
       [
         { opacity: 1, transform: "none" },
-        { opacity: 0, transform: move("translateY(-45%)") },
+        { opacity: 0, transform: "translateY(-45%)" },
       ],
       { duration: OUT_MS, easing: "ease-in", fill: "forwards" },
     );
@@ -107,7 +103,7 @@ export class Line {
     });
     to.el.animate(
       [
-        { opacity: 0, transform: move("translateY(45%)") },
+        { opacity: 0, transform: "translateY(45%)" },
         { opacity: 1, transform: "none" },
       ],
       {
@@ -126,7 +122,7 @@ export class Line {
   measure() {
     const slot = this.slots[this.current];
     this.stopScroll(slot);
-    if (slot.el.hidden || reduceMotion.matches) return;
+    if (slot.el.hidden) return;
     slot.scroll = scrollAcross(slot.el, slot.run);
   }
 

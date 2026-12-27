@@ -34,14 +34,13 @@ const overlayId =
 // stays hidden for long, so the preview isn't empty.
 const preview = window.name === `TOKIO_APP-${overlayId}`;
 const PREVIEW_HIDDEN_MS = 3000;
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // The whole card coming in or out, and each half of a swap (tile and text only, for the flip).
 const CARD_MS: Record<Kind, number> = { flip: 300, slide: 350, fade: 250 };
 const HALF_MS = 220;
 const STAGGER_MS = 90;
 const REST: Keyframe = { opacity: 1, transform: "none" };
-// A fade changes nothing but opacity, which is also all reduced motion allows.
+// A fade changes nothing but opacity.
 const FADE_REST: Keyframe = { opacity: 1 };
 
 let settings = readSettings(window.__OVERLAY_CONFIG__, DEFAULTS);
@@ -282,10 +281,6 @@ function fill(card: Card, account: Account, s: Settings) {
   card.label.textContent = s.buttonText;
 }
 
-function kindOf(s: Settings): Kind {
-  return reduceMotion.matches ? "fade" : s.transition;
-}
-
 function restOf(kind: Kind) {
   return kind === "fade" ? FADE_REST : REST;
 }
@@ -312,7 +307,7 @@ function away(card: Card, s: Settings, kind: Kind, turn: 1 | -1): Keyframe {
 }
 
 async function enter(cards: Card[], s: Settings, signal: AbortSignal) {
-  const kind = kindOf(s);
+  const kind = s.transition;
   const from = cards.map((card) => away(card, s, kind, -1));
   await Promise.all(
     cards.map(
@@ -330,7 +325,7 @@ async function enter(cards: Card[], s: Settings, signal: AbortSignal) {
 
 // The cards stay out of view until the caller removes them.
 async function leave(cards: Card[], s: Settings, signal: AbortSignal) {
-  const kind = kindOf(s);
+  const kind = s.transition;
   const to = cards.map((card) => away(card, s, kind, 1));
   await Promise.all(
     cards.map(
@@ -353,7 +348,7 @@ async function swap(
   s: Settings,
   signal: AbortSignal,
 ) {
-  const kind = kindOf(s);
+  const kind = s.transition;
   if (kind === "flip") return flip(card, account, s, signal);
 
   const out = card.el.animate([restOf(kind), away(card, s, kind, 1)], {
@@ -442,7 +437,7 @@ async function flip(
 
 // Once an account settles, its heart beats once.
 function beat(card: Card) {
-  if (reduceMotion.matches || card.button.hidden) return;
+  if (card.button.hidden) return;
   card.heart.animate(
     [
       { transform: "scale(1)" },

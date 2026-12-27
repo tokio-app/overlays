@@ -320,10 +320,3 @@ body {
 #stage.no-gifter .total {
   top: calc(var(--jar-y) + var(--jar-height) + 22px);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .message,
-  .gifter {
-    transition: none;
-  }
-}

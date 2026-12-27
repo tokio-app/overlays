@@ -30,7 +30,6 @@ export function snowfall(host: HTMLElement): Snowfall {
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
   const context = canvas.getContext("2d")!;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let width = 0;
   let height = 0;
@@ -72,7 +71,6 @@ export function snowfall(host: HTMLElement): Snowfall {
       one.age = Math.random() * one.life;
       return one;
     });
-    if (still) draw(0);
   }
 
   function draw(seconds: number) {
@@ -114,7 +112,7 @@ export function snowfall(host: HTMLElement): Snowfall {
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
-  if (!still) frame = requestAnimationFrame(tick);
+  frame = requestAnimationFrame(tick);
 
   return {
     stop() {

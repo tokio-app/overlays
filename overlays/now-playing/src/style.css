@@ -183,11 +183,10 @@ body {
   opacity: 0.72;
 }
 
-/* A text too wide for the card scrolls (line.ts), or ends in an ellipsis with less motion, below.
-   Otherwise it's clipped: a text less than a pixel too wide doesn't scroll, and an ellipsis would
-   cut its last letters. The slot reaches a little past the line on both sides, into the gap after
-   the disc and the card's padding, so a scrolling text fades out there instead of being cut
-   mid-letter. At rest it sits clear of the fades. */
+/* A text too wide for the card scrolls (line.ts). Otherwise it's clipped: a text less than a pixel
+   too wide doesn't scroll, and an ellipsis would cut its last letters. The slot reaches a little
+   past the line on both sides, into the gap after the disc and the card's padding, so a scrolling
+   text fades out there instead of being cut mid-letter. At rest it sits clear of the fades. */
 .slot {
   display: block;
   overflow: hidden;
@@ -690,17 +689,4 @@ body {
 
 #stage[data-layout="text"][data-align="right"] .up {
   justify-content: flex-end;
-}
-
-/* Less motion: the discs stay still, and long texts end in an ellipsis. */
-@media (prefers-reduced-motion: reduce) {
-  .turn,
-  .vinyl-spin {
-    animation-play-state: paused;
-  }
-
-  .slot,
-  .next[data-style="ticker"] .next-list {
-    text-overflow: ellipsis;
-  }
 }

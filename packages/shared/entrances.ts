@@ -26,8 +26,6 @@ export interface Motion {
   origin: string;
 }
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
 /** Plays the motion on the element, from its origin. */
 export function play(
   el: HTMLElement,
@@ -39,14 +37,14 @@ export function play(
 }
 
 /**
- * How the element comes in, from the side it's aligned to. Less motion leaves a fade. `radius` is
- * the wipe's corners, the element's own.
+ * How the element comes in, from the side it's aligned to. `radius` is the wipe's corners, the
+ * element's own.
  */
 export function entrance(settings: EntranceSettings, radius: string): Motion {
   const { align } = settings;
   const x = { left: "0%", center: "50%", right: "100%" }[align];
   const origin = `${x} 50%`;
-  switch (reduceMotion.matches ? "fade" : settings.entrance) {
+  switch (settings.entrance) {
     case "slide": {
       const from =
         align === "center"
@@ -149,7 +147,7 @@ export function entrance(settings: EntranceSettings, radius: string): Motion {
 /** How the element leaves: the way it came in, backwards and faster. A dropped one falls out. */
 export function leaving(settings: EntranceSettings, radius: string): Motion {
   const motion = entrance(settings, radius);
-  if (settings.entrance === "drop" && !reduceMotion.matches) {
+  if (settings.entrance === "drop") {
     return {
       ...motion,
       frames: [
