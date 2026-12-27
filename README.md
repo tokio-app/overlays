@@ -1,18 +1,17 @@
 # Tokio Overlays
 
-Overlays for [Tokio](https://tokio.ialfaro.com), the desktop app that makes your TikTok LIVE react to chat, gifts, likes and more. Each overlay is a web page that Tokio serves to OBS Studio, TikTok LIVE Studio or any streaming app that can show one.
-
-This repository holds the overlays' source, one folder each, and publishes their builds as GitHub releases.
+The official overlays for [Tokio](https://tokio.ialfaro.com), the desktop app that makes your LIVE react to chat, gifts, likes and more. Each overlay is a web page that Tokio serves to OBS Studio, TikTok LIVE Studio or any streaming app that can show one.
 
 ## Using an overlay
 
-In Tokio, open the **Overlays** page, click **Official Overlays** and **Install** the overlay you want. Tokio installs new versions on its own and keeps your settings. A version that changes how the overlay works, like 2.0 after 1.4, waits until you click **Update** on **Official Overlays** and confirm. The website's [Overlays page](https://tokio.ialfaro.com/overlays/) shows them all.
+In Tokio, open the **Overlays** page, click **Official Overlays** and **Install** the overlay you want. The website's [Overlays page](https://tokio.ialfaro.com/overlays/) shows them all.
+
+Tokio installs new versions on its own and keeps your settings. A version that changes how the overlay works, like 2.0 after 1.4, waits until you click **Update** and confirm.
 
 To add one by hand instead:
 
-1. Open the [latest release](https://github.com/tokio-app/overlays/releases/latest), or the release `overlays.json` lists for the overlay you want, and download its zip.
-2. Extract it.
-3. In Tokio, import the extracted folder with **Overlays → Import overlay** (the **+**). Imported overlays don't get updates.
+1. Download its zip from the [latest release](https://github.com/tokio-app/overlays/releases/latest), or from the release [`overlays.json`](#the-catalog) lists for it, and extract it.
+2. In Tokio, import the extracted folder with **Overlays → Import overlay** (the **+**). Imported overlays don't get updates.
 
 See [Adding an overlay](https://tokio.ialfaro.com/docs/guides/adding-an-overlay/) to show it on stream.
 
@@ -27,7 +26,7 @@ yarn dev gift-goal               # dev server, open it with ?id=<test ID>
 yarn build gift-goal             # builds overlays/gift-goal/dist and checks it
 ```
 
-An overlay is a folder in `overlays/`. The folder's name is the overlay's id: kebab-case, and it never changes once released.
+The folder's name is the overlay's id: kebab-case, and it never changes once released.
 
 ```
 overlays/gift-goal/
@@ -39,13 +38,13 @@ overlays/gift-goal/
 └── src/
 ```
 
-Use any framework, or none. The only requirement is that `yarn build` writes a static site to `dist/` with relative asset paths. The template uses Vite with plain TypeScript. For React, Svelte or Vue, add the framework's Vite plugin to `vite.config.ts`, and keep `base: "./"` and the setup block in `index.html`.
+Use any framework, or none. The only requirement is that `yarn build` writes a static site to `dist/` with relative asset paths. The template uses Vite and plain TypeScript. For React, Svelte or Vue, add the framework's Vite plugin to `vite.config.ts`, and keep `base: "./"` and the setup block in `index.html`.
 
-Code that several overlays use lives in `packages/shared`. To use it, add `"@tokio-overlays/shared": "*"` to the overlay's `dependencies` and import what you need, such as `import { Streaks } from "@tokio-overlays/shared/streaks"`. The overlay's build bundles it.
+Code that several overlays use lives in `packages/shared`. Add `"@tokio-overlays/shared": "*"` to the overlay's `dependencies` and import what you need, such as `import { Streaks } from "@tokio-overlays/shared/streaks"`.
 
 `info.yaml` lists the platforms the overlay works on, `platforms: [tiktok, youtube]`, or `platforms: any` when it works on every platform Tokio connects to.
 
-The build copies `info.yaml` and `config.yaml` into `dist/`. It then runs the checks Tokio's import does: the YAML files against Tokio's schemas, the exact setup block, and relative asset paths. The `dist/` folder is ready to import into Tokio.
+The build copies the YAML files into `dist/` and runs the checks Tokio's import does. The `dist/` folder is then ready to import into Tokio.
 
 See [Building an overlay](https://tokio.ialfaro.com/docs/developers/building-an-overlay/) for `info.yaml`, `config.yaml`, the setup block and the [`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) library.
 
@@ -54,9 +53,9 @@ See [Building an overlay](https://tokio.ialfaro.com/docs/developers/building-an-
 1. In Tokio, turn on **Settings → Overlay Server**.
 2. On **Tools → Test Overlays**, create a test ID.
 3. Run `yarn dev <id>` and open the page with `?id=<test ID>`, for example `http://localhost:5173/?id=<test ID>`.
-4. Click **Test** in Tokio. It sends the overlay every LIVE event, carrying on from the last test: the same viewers come back, likes and coins add up, and a gift streak grows over a few clicks before it ends.
+4. Click **Test** in Tokio to send the overlay every LIVE event your profile's platforms send.
 
-The template connects with `window.__OVERLAY_ID__` and falls back to the `id` in the URL, so there's nothing to change before you import it.
+The template falls back to the `id` in the URL when it has no `window.__OVERLAY_ID__`, so there's nothing to change before you import it.
 
 ### Commands
 
@@ -76,16 +75,17 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), sco
 
 ## Releases
 
-One release covers every overlay that is new or changed. Overlays have their own versions, in `info.yaml` and `package.json`, which must match. An overlay is only released when its version changes. `yarn release:build` warns about an overlay whose build changed since its release while its version didn't, for example after a change to `packages/shared`.
+One release covers every overlay that is new or whose version changed. Overlays have their own versions, in `info.yaml` and `package.json`, which must match. `yarn release:build` warns about an overlay whose build changed without a new version, for example after a change to `packages/shared`.
 
-Tokio installs a new version in the background, unless its first number went up: then it asks the streamer first. Bump the first number (2.0.0) only for a change that makes streamers set the overlay up again, like settings that reset or a layout that moves.
-
-A version that needs a newer Tokio, like one using a setting type older Tokio builds refuse, sets `tokio` in its `info.yaml` to the first Tokio release that has what it needs, such as `tokio: 0.3.0-beta.1`. The catalog lists it under `versions`, and older Tokio builds keep the last version without `tokio`. Keep `tokio` in the versions after it: one without it replaces them all. A new overlay's first version can't set it.
+- **Bump the first number** (2.0.0) only for a change that makes streamers set the overlay up again, like settings that reset or a layout that moves. Tokio asks the streamer before installing it.
+- **A version that needs a newer Tokio**, like one using a setting type older builds refuse, sets `tokio` in its `info.yaml` to the first Tokio release that has what it needs, such as `tokio: 0.3.0-beta.1`. Older builds keep the last version without `tokio`. Keep `tokio` in the versions after it: one without it replaces them all. A new overlay's first version can't set it.
+- **To retire an overlay**, run `yarn delete <id>` and release. Its zips in older releases stay downloadable.
+- **Don't delete old releases:** the catalog links to their files.
 
 To release:
 
 1. Bump the version of each overlay you changed.
-2. Bump `version` in the root `package.json`, then commit.
+2. Bump `version` in the root `package.json`, then commit (`chore(release): 0.2.0`).
 3. Push a matching tag:
 
    ```sh
@@ -99,13 +99,9 @@ The [Release](.github/workflows/release.yml) workflow checks and builds everythi
 - `<id>.png`, its preview, when it has one;
 - `overlays.json`, the catalog of every overlay.
 
-Overlays that didn't change aren't uploaded again: the catalog points at the release that holds them. This keeps each release under GitHub's limit of 1,000 files.
+Overlays that didn't change aren't uploaded again: the catalog points at the release that holds them.
 
-After a release that isn't a prerelease, the workflow asks the website to rebuild, so its Overlays page shows the new catalog. That needs a `WEBSITE_DISPATCH_TOKEN` secret, a fine-grained token with Contents read and write on `tokio-app/website`. Without it, the release still goes out with a warning.
-
-Prerelease versions such as `0.2.0-beta.1` are marked as prereleases, so the catalog URL below skips them. Don't delete old releases: the catalog links to their files.
-
-To retire an overlay, run `yarn delete <id>` and release. The new catalog no longer lists it, and its zips in older releases stay downloadable.
+Prerelease versions such as `0.2.0-beta.1` are marked as prereleases, so the catalog URL below skips them. After any other release, the workflow asks the website to rebuild its Overlays page. That needs a `WEBSITE_DISPATCH_TOKEN` secret, a fine-grained token with Contents read and write on `tokio-app/website`. Without it, the release still goes out with a warning.
 
 ### The catalog
 
@@ -170,9 +166,9 @@ https://github.com/tokio-app/overlays/releases/latest/download/overlays.json
 | `versions`    | Newer versions that need a newer Tokio, newest first. Optional.         |
 | `tokio`       | In `versions`: the first Tokio release that runs that version.          |
 
-The top-level fields from `name` to `preview` describe the newest version that every Tokio build runs, which is all that Tokio builds from before `versions` read. Newer Tokio builds pick the newest of `versions` whose `tokio` they meet, and fall back to the top level.
+The top-level fields from `name` to `preview` describe the newest version that every Tokio build runs. Newer builds pick the newest of `versions` whose `tokio` they meet, and fall back to the top level.
 
-The platforms are `tiktok`, `twitch`, `youtube` and `kick`. An overlay whose `info.yaml` says `platforms: any` has none in the catalog. Tokio's Official overlays lists an overlay only on profiles with one of its platforms, plus the ones already installed.
+`platforms` lists `tiktok`, `twitch`, `youtube` and `kick`. An overlay whose `info.yaml` says `platforms: any` has none in the catalog. **Official Overlays** shows an overlay only on profiles with one of its platforms, plus the ones already installed.
 
 Read the catalog and the zips from a server, a build script or a desktop app, not from a browser page: GitHub's download links send no CORS headers.
 
