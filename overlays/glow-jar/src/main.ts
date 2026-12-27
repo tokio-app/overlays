@@ -98,7 +98,6 @@ const overlayId = window.__OVERLAY_ID__ || params.get("id") || "";
 const preview = window.name === `TOKIO_APP-${overlayId}`;
 const demo = preview || params.has("demo");
 const storageKey = `glow-jar:${overlayId}`;
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // The tag hangs at this angle, in degrees: its bottom leans away from the glass. Keep it in sync
 // with .tag in style.css.
 const TAG_REST = -6;
@@ -443,7 +442,7 @@ function showBubble(gifting: Gifting) {
     setPicture(bubble.photo, bubble.picture);
   }
   bubble.el.classList.add("visible");
-  if (!showing && !reduceMotion.matches) {
+  if (!showing) {
     bubble.el.animate(
       [
         { transform: "scale(0.92)", opacity: 0 },
@@ -504,7 +503,7 @@ function renderTag() {
   }
   const swing = tagHandle !== "" && tagHandle !== leader.handle;
   tagHandle = leader.handle;
-  if (swing && !reduceMotion.matches) {
+  if (swing) {
     const turn = (degrees: number) => ({
       transform: `rotate(${TAG_REST + degrees}deg)`,
     });

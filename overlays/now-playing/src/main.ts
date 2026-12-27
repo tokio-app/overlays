@@ -45,7 +45,6 @@ const overlayId = window.__OVERLAY_ID__ || params.get("id") || "";
 // there only with Test, so the preview, like ?demo, starts with sample songs.
 const preview = window.name === `TOKIO_APP-${overlayId}`;
 const demo = preview || params.has("demo");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // The longest a cover's picture holds up a song, while it loads.
 const LOAD_MS = 1000;
 // How long the card takes to ease to a new width, about as long as the old text takes to go.
@@ -103,7 +102,6 @@ new ResizeObserver(() => {
   measure();
 }).observe(text);
 document.fonts.addEventListener("loadingdone", measure);
-reduceMotion.addEventListener("change", measure);
 
 tokio.connect(overlayId);
 if (demo) stopSample = playSample();
@@ -168,13 +166,13 @@ function setSong(song: MusicInfo, key: string, cover: Node, animate: boolean) {
 
 /**
  * Runs a change to what the card shows, and eases the card to its new width instead of jumping,
- * since it's as wide as what it shows. Not while it's hidden, nor with less motion.
+ * since it's as wide as what it shows. Not while it's hidden.
  */
 function resizing(change: () => void) {
   const before = card.offsetWidth;
   change();
   const after = card.offsetWidth;
-  if (before === after || before === 0 || reduceMotion.matches) return;
+  if (before === after || before === 0) return;
   card.animate([{ width: `${before}px` }, { width: `${after}px` }], {
     duration: RESIZE_MS,
     easing: "ease-out",
@@ -186,7 +184,6 @@ function resizing(change: () => void) {
  * slides back in and out again. A big cover and text alone only change.
  */
 function changeMotion() {
-  if (reduceMotion.matches) return;
   const { layout } = settings;
   // A frozen disc would be left upside down.
   if ((layout === "pill" || layout === "bar") && settings.spin) flip();
@@ -352,13 +349,13 @@ function miniCover(url: string) {
   return disc;
 }
 
-/** The ticker slides when its songs don't fit, unless the streamer wants less motion. */
+/** The ticker slides when its songs don't fit. */
 function measureTicker() {
   tickerScroll?.cancel();
   tickerScroll = undefined;
   delete nextList.dataset.scroll;
   const run = nextList.querySelector<HTMLElement>(".run");
-  if (!run || next.hidden || reduceMotion.matches) return;
+  if (!run || next.hidden) return;
   tickerScroll = scrollAcross(nextList, run);
 }
 
@@ -374,7 +371,7 @@ function syncNext(delay: number) {
     [
       {
         opacity: 0,
-        transform: reduceMotion.matches ? "none" : "translateY(-0.4rem)",
+        transform: "translateY(-0.4rem)",
       },
       { opacity: 1, transform: "none" },
     ],

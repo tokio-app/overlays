@@ -110,7 +110,6 @@ export function startJarApp<D extends DrawnJar>({
   const preview = window.name === `TOKIO_APP-${overlayId}`;
   const demo = preview || params.has("demo");
   const storageKey = `${id}:${overlayId}`;
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   // With nobody waiting, the gifter pill goes round this many of the top gifters.
   const TOP_GIFTERS = 5;
 
@@ -333,7 +332,7 @@ export function startJarApp<D extends DrawnJar>({
         message.classList.add("tight");
       }
       message.classList.add("visible");
-      if (!same && !reduceMotion.matches) {
+      if (!same) {
         message.animate(
           [
             { transform: "scale(0.94)", opacity: 0.4 },
@@ -390,15 +389,14 @@ export function startJarApp<D extends DrawnJar>({
     gifterHandle = handle;
     renderGifter();
     gifter.classList.add("visible");
-    if (changed && !reduceMotion.matches) {
+    if (changed) {
       gifterPill.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 300,
         easing: "ease-out",
       });
     }
 
-    // The bar drains over the turn. It keeps running with reduced motion: it's the countdown, not
-    // a flourish.
+    // The bar drains over the turn.
     for (const animation of gifterBar.getAnimations()) animation.cancel();
     gifterBar.animate(
       [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],

@@ -45,7 +45,6 @@ const overlayId = window.__OVERLAY_ID__ || params.get("id") || "";
 const preview = window.name === `TOKIO_APP-${overlayId}`;
 const demo = preview || params.has("demo");
 const storageKey = `top-likes:${overlayId}`;
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let maxUsers = 3;
 let resetMs = hours(6);
@@ -150,7 +149,7 @@ function render() {
     list.append(row.el);
   });
 
-  if (!reduceMotion.matches) animateMoves(before);
+  animateMoves(before);
 }
 
 function createRow(): Row {
@@ -216,7 +215,7 @@ function updateRow(row: Row, viewer: Viewer, position: number) {
 
   row.name.textContent = viewer.name;
   if (row.likes !== viewer.likes) {
-    if (row.likes > 0 && !reduceMotion.matches) {
+    if (row.likes > 0) {
       row.heart.animate(
         [
           { transform: "scale(1)" },

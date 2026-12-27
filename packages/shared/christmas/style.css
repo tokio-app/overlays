@@ -79,9 +79,3 @@ html:not([data-theme="christmas"])
   width: 100%;
   height: auto;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .xmas-lights .bulb {
-    animation: none;
-  }
-}

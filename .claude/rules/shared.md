@@ -17,6 +17,8 @@ Code two or more overlays use lives in `packages/shared`, the workspace `@tokio-
 - It gets what differs between overlays as arguments: a rule, a radius, the jars, the colors. Saved state stays under each overlay's own key (`<overlay id>:<overlayId>`).
 - A change to it changes every overlay that bundles it. Check each one, and bump the ones `yarn release:build` warns about.
 
+No overlay follows the computer's setting for less motion (`prefers-reduced-motion`): a browser source reports the streamer's, and with Windows' **Animation effects** off the viewers got still overlays.
+
 ## Entrances
 
 `entrances.ts` is how fan-level's banner and now-playing's card come in and leave. `ENTRANCES` must match the entrance options in both `config.yaml` files.

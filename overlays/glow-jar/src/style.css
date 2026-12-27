@@ -437,13 +437,3 @@ body {
   width: 32px;
   height: 32px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .bubble {
-    transition: none;
-  }
-
-  .sparkle {
-    animation: none;
-  }
-}

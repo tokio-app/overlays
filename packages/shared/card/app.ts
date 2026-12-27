@@ -79,7 +79,6 @@ const demo = preview || params.has("demo");
 // Set by startCard.
 let storageKey = "";
 let biggest = false;
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // A gift stays on the card at least this long before the next one replaces it, so each can be read
 // on a busy LIVE. Gifts that come in meanwhile wait, and only the newest of them shows next.
 const HOLD_MS = 2500;
@@ -385,17 +384,15 @@ function applySettings() {
   root.setProperty("--glow", css(mix(ray, WHITE, 0.45), 0.55));
 
   applyTheme(s.theme);
-  const motion = !reduceMotion.matches;
   stage.dataset.layout = s.layout;
   stage.dataset.align = s.align;
-  stage.dataset.float = String(s.float && motion);
+  stage.dataset.float = String(s.float);
   // Another kind of light, or one that starts or stops moving, is drawn anew, and None leaves
   // nothing behind the gift.
-  const moves = s.lightMoves && motion;
-  const drawn = `${s.light}:${moves}`;
+  const drawn = `${s.light}:${s.lightMoves}`;
   if (drawn !== drawnLight) {
     drawnLight = drawn;
-    stage.dataset.moves = String(moves);
+    stage.dataset.moves = String(s.lightMoves);
     light.innerHTML = drawLight(s.light);
   }
 }
@@ -448,7 +445,7 @@ function grow() {
   const coins = coinsOf(shown);
   worth.hidden = !settings.showCoins || coins === 0;
   countCoins(coins, coinsShown, 420);
-  if (reduceMotion.matches || performance.now() < settledAt) return;
+  if (performance.now() < settledAt) return;
   play(
     pic,
     [
@@ -468,7 +465,7 @@ function grow() {
 
 // The old gift and its text leave, the way the entrance came in.
 function leave() {
-  const kind = entrance();
+  const kind = settings.entrance;
   const out = { duration: 170, easing: "ease-in", fill: "forwards" } as const;
   if (kind === "slide") {
     const to = `translateX(${-slideFrom() * 1.6}rem)`;
@@ -511,17 +508,14 @@ function leave() {
 // burst as it lands, and its name and coins follow, the coins counting up. With `appearing`, the
 // title and the light come in too.
 function enter(appearing: boolean) {
-  const kind = entrance();
-  const motion = !reduceMotion.matches;
+  const kind = settings.entrance;
   if (appearing) {
     play(
       title,
-      motion
-        ? [
-            { opacity: 0, transform: "translateY(-0.4em) scale(0.9)" },
-            { opacity: 1, transform: "none" },
-          ]
-        : [{ opacity: 0 }, { opacity: 1 }],
+      [
+        { opacity: 0, transform: "translateY(-0.4em) scale(0.9)" },
+        { opacity: 1, transform: "none" },
+      ],
       { duration: 320, easing: "ease-out" },
     );
   }
@@ -572,12 +566,6 @@ function enter(appearing: boolean) {
 // The light flares up behind the gift, or comes in with the card.
 function flare(appearing: boolean) {
   if (settings.light === "none") return;
-  if (reduceMotion.matches) {
-    if (appearing) {
-      play(light, [{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
-    }
-    return;
-  }
   play(
     light,
     [
@@ -668,11 +656,6 @@ function enterGift(kind: Settings["entrance"]): [number, number] {
   }
 }
 
-// Reduced motion leaves only fades.
-function entrance(): Settings["entrance"] {
-  return reduceMotion.matches ? "fade" : settings.entrance;
-}
-
 // The side a slide comes in from: the page's near edge, or the left when centered.
 function slideFrom() {
   return settings.align === "right" ? 1 : -1;
@@ -680,7 +663,7 @@ function slideFrom() {
 
 // Sparkles fly out from behind the gift and fade.
 function burst(delay: number) {
-  if (!settings.sparkles || reduceMotion.matches) return;
+  if (!settings.sparkles) return;
   const size = pic.offsetWidth;
   const count = 12;
   for (let i = 0; i < count; i++) {
@@ -728,7 +711,7 @@ function burst(delay: number) {
 // Counts the coins up from `from` to `to`, starting after `delay`.
 function countCoins(to: number, from: number, ms: number, delay = 0) {
   cancelAnimationFrame(countFrame);
-  if (reduceMotion.matches || to === from) {
+  if (to === from) {
     coinsShown = to;
     setInk(coinsInk, to.toLocaleString());
     return;
