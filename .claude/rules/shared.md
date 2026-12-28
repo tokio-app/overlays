@@ -19,6 +19,14 @@ Code two or more overlays use lives in `packages/shared`, the workspace `@tokio-
 
 No overlay follows the computer's setting for less motion (`prefers-reduced-motion`): a browser source reports the streamer's, and with Windows' **Animation effects** off the viewers got still overlays.
 
+## What moves without end
+
+Each frame an overlay draws costs the computer the game runs on, for as long as it's open: at 120 frames a second the Christmas theme took one and a half processor cores with nothing happening. So the snow, the lights, the sparkles and the card's light all move 30 times a second, in the same frames, through `decorations.ts`:
+
+- A new endless loop goes through `decorate`, not `requestAnimationFrame`.
+- A new endless CSS animation adds its name to its page's `decorateWith` (`ENDLESS` in `card/app.ts`). It takes the animation over, so `animation-play-state` stops working on it. One that CSS pauses, like now-playing's record, steps in CSS instead (`steps(240)` over 8 seconds).
+- What answers an event and ends (entrances, sparks, a jar's falling gifts) keeps every frame.
+
 ## Entrances
 
 `entrances.ts` is how fan-level's banner and now-playing's card come in and leave. `ENTRANCES` must match the entrance options in both `config.yaml` files.

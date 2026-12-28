@@ -7,6 +7,7 @@ import {
 import { snowCap } from "@tokio-overlays/shared/christmas/cap";
 import "@tokio-overlays/shared/christmas/style.css";
 import { css, mix, parseColor } from "@tokio-overlays/shared/color";
+import { decorateWith } from "@tokio-overlays/shared/decorations";
 import { COIN } from "@tokio-overlays/shared/icons";
 import { GIFT_BOX } from "@tokio-overlays/shared/jar/gifts";
 import { Jar, placement, STAGE } from "@tokio-overlays/shared/jar/jar";
@@ -146,6 +147,8 @@ for (const coin of document.querySelectorAll(".coin")) coin.innerHTML = COIN;
 for (const crown of document.querySelectorAll(".crown"))
   crown.innerHTML = CROWN;
 showDesign();
+// The sparkles
+decorateWith("twinkle");
 showColors();
 fit();
 addEventListener("resize", fit);

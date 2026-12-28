@@ -80,8 +80,8 @@ body {
   overflow: visible;
 }
 
-/* Sparkles in the empty jar, behind the gifts, twinkling. Each one is a layer of its own, so the
-   twinkle runs on the compositor and nothing is painted again. */
+/* Sparkles in the empty jar, behind the gifts, twinkling. Each one is a layer of its own, so nothing
+   is painted again as they do. */
 .sparkle {
   position: absolute;
   border-radius: 50%;

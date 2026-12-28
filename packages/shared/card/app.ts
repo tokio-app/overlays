@@ -5,6 +5,7 @@ import { css, mix, parseColor, type RGB } from "../color";
 import { applyTheme, santaHat } from "../christmas";
 import { holly, SNOWFLAKE } from "../christmas/icons";
 import "../christmas/style.css";
+import { decorateWith } from "../decorations";
 import { COIN } from "../icons";
 import { Streaks } from "../streaks";
 import {
@@ -50,6 +51,17 @@ interface Saved {
   at: number;
   shown: Shown;
 }
+
+// The endless animations in style.css: the light's, and the picture's sway.
+const ENDLESS = [
+  "turn",
+  "sweep",
+  "throb",
+  "ripple",
+  "twinkle",
+  "breathe",
+  "float",
+];
 
 const stage = document.getElementById("stage")!;
 const card = document.getElementById("card")!;
@@ -144,6 +156,7 @@ export function startCard(options: CardOptions) {
     `<span class="holly" aria-hidden="true">${holly()}</span>`,
   );
   applySettings();
+  decorateWith(...ENDLESS);
   if (!demo) restore();
   paint();
   card.hidden = settings.visibility === "after_gift";

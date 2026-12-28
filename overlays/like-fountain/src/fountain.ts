@@ -67,6 +67,8 @@ interface Picture {
 const MAX_BATCH = 15;
 // A batch's hearts rise one after another over about this long, as they were tapped.
 const BATCH_MS = 900;
+// A stream shows up to 60 frames a second, but a streaming app can ask for the screen's 120 or more.
+const MIN_FRAME_MS = 10;
 // How many hearts may start rising each second: a column gets one for each heart that fits up the
 // page, and All along the bottom one for every ten that fit on it. Likes over it are dropped, so a
 // busy LIVE keeps a steady fountain that looks the same at any size. Pictures get a sixth of it.
@@ -139,6 +141,8 @@ export class Fountain {
   private _heartBudget = new Budget();
   private _pictureBudget = new Budget();
   private _running = false;
+  // When the last frame was drawn.
+  private _drawn = 0;
 
   constructor(private _canvas: HTMLCanvasElement) {
     this._ctx = context(_canvas);
@@ -228,7 +232,10 @@ export class Fountain {
   }
 
   private _tick = (now: number) => {
-    this.frame(now);
+    if (now - this._drawn >= MIN_FRAME_MS) {
+      this._drawn = now;
+      this.frame(now);
+    }
     const busy =
       this._hearts.length ||
       this._pictures.length ||
