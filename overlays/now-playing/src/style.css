@@ -113,7 +113,8 @@ body {
   background: var(--card);
 }
 
-/* One turn in 8 seconds. The song change's half turn is on .flip, so the two add up. */
+/* One turn in 8 seconds, 30 moves in each: every frame would keep the streaming app drawing as long
+   as music plays. The song change's half turn is on .flip, so the two add up. */
 .turn,
 .flip,
 .layer {
@@ -123,7 +124,7 @@ body {
 }
 
 .turn {
-  animation: turn 8s linear infinite;
+  animation: turn 8s steps(240) infinite;
 }
 
 #stage[data-spin="off"] .turn {
@@ -485,7 +486,7 @@ body {
   width: 100%;
   height: 100%;
   color: var(--accent);
-  animation: turn 8s linear infinite;
+  animation: turn 8s steps(240) infinite;
 }
 
 .vinyl-spin svg {

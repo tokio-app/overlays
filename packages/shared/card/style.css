@@ -427,7 +427,7 @@ body {
   inset: 0;
 }
 
-/* A slow sway, on the compositor too. */
+/* A slow sway, on a layer of its own too. */
 [data-float="true"] .float {
   will-change: transform;
   animation: float 3.4s ease-in-out infinite;
