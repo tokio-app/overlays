@@ -1,0 +1,15 @@
+/* White glaze in the bracket-ended panels Chinese porcelain frames its scenes with, edged in the
+   collar's double line. The name card is the other way round, a medal in cobalt glaze and gold. */
+[data-cat="porcelain"] {
+  --font: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  --panel: url("./panel.svg");
+  --plate: url("./plate.svg");
+  --card: url("./card.svg");
+  --chain: url("./chain.svg");
+  --ink: #14265a;
+  --plate-ink: #fff;
+  --ring: #1d3c8f;
+  --metal: #e0a93b;
+  /* It looks to the right, and is seen from a little above. */
+  --pose: perspective(1100px) rotateX(-12deg) rotateY(27deg);
+}

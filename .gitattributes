@@ -3,4 +3,5 @@
 *.* text eol=lf
 *.* conflict-marker-size=10
 *.png binary
+*.webp binary
 .husky/* text eol=lf

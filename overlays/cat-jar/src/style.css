@@ -1,0 +1,118 @@
+/* How the bubbles, the name card and the total are laid out. What they're made of is each cat's own:
+   its look.css sets the variables without a value here. */
+:root {
+  --bubble-height: 46px;
+  --bubble-tail: 1px;
+  --tag-width: 140px;
+}
+
+body {
+  font-family: var(--font);
+}
+
+/* A panel drawn 120 by 46, with room round it for its shadow: its ends as they are, 28 wide, and its
+   middle stretched between them. An end's point is the bubble's tail. */
+.bubble,
+.total,
+.tag .name {
+  border: 0 solid transparent;
+  border-width: 0 var(--end);
+  border-image: var(--panel) 0 38 fill / 0 calc(var(--end) + var(--room)) /
+    var(--room) stretch;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.coin {
+  color: var(--metal);
+}
+
+.photo {
+  border: 2px solid var(--ring);
+}
+
+.bubble {
+  --end: 28px;
+  --room: 10px;
+  font-size: 18px;
+  /* On a layer of its own. Without it, each bubble's entrance made one and dropped it, and drew the
+     page under it again: 10 redraws a gift instead of 2. */
+  will-change: transform, opacity;
+}
+
+/* Into the panel's end, so its curve goes round the photo. */
+.bubble .photo {
+  width: 32px;
+  height: 32px;
+  margin-left: -13px;
+}
+
+/* Room for the letters that reach under the line. */
+.bubble .name {
+  line-height: 1.4;
+}
+
+.bubble > :last-child {
+  margin-right: -10px;
+}
+
+/* The name card: the photo in the middle of the card's drawing, and the name on a plate across its
+   foot. It hangs from the chain by the middle of its top, turned the way the cat looks. */
+.tag {
+  z-index: 1;
+}
+
+.pose {
+  transform: var(--pose);
+  transform-origin: 50% 0;
+}
+
+.card {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  background: var(--card) center / contain no-repeat;
+}
+
+.tag .photo {
+  width: 47px;
+  height: 47px;
+  border: none;
+}
+
+.tag .name {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 122px;
+  height: 29px;
+  margin: -34px auto 0;
+  --end: 17px;
+  --room: 17.6px;
+  border-image-source: var(--plate);
+  border-image-slice: 0 56 fill;
+  color: var(--plate-ink);
+  font-size: 14px;
+  line-height: 30px;
+}
+
+.chain {
+  background: var(--chain) center / 100% 100% no-repeat;
+}
+
+.tag[hidden] + .chain {
+  display: none;
+}
+
+.total {
+  height: 54px;
+  --end: 33px;
+  --room: 11.7px;
+  font-size: 30px;
+}
+
+.total .coin {
+  width: 30px;
+  height: 30px;
+  margin-left: -9px;
+}

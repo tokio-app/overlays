@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="361" height="552" viewBox="0 0 361 552" fill="none" stroke-linecap="round">
+  <defs>
+    <path id="neck" d="M115.8 201.6C116.4 203.7 117.1 209.1 119 214.2C120.9 219.3 123.9 226.7 127.4 232.4C130.9 238.1 135.1 243.5 140 248.5C144.9 253.5 150.5 258 156.8 262.1C163.1 266.3 170.2 270.1 177.8 273.3C185.4 276.6 194.1 279.5 202.3 281.8C210.5 284 218.6 285.5 226.8 286.6C235 287.8 243.5 288.3 251.3 288.8C259.1 289.2 267.6 290 273.7 289.1C279.8 288.2 283.6 286 287.7 283.5C291.8 281 295.1 277.7 298.2 274C301.3 270.4 304.2 265.9 306.2 261.8C308.3 257.7 309.5 253.2 310.4 249.2C311.4 245.2 311.6 239.9 311.8 238"/>
+  </defs>
+  <!-- Its shadow on the glass, then its beads: dark round the edge, gold, and a glint on each -->
+  <use href="#neck" x="-1.4" y="3" stroke="#0a122c" stroke-opacity=".12" stroke-width="5.6"/>
+  <use href="#neck" x="-1.4" y="3" stroke="#0a122c" stroke-opacity=".2" stroke-width="3"/>
+  <use href="#neck" stroke="#7d5418" stroke-width="4.2" stroke-dasharray="0 4.3"/>
+  <use href="#neck" stroke="#e0a93b" stroke-width="3.2" stroke-dasharray="0 4.3"/>
+  <use href="#neck" x="-.5" y="-.6" stroke="#fdf0c8" stroke-width="1.2" stroke-dasharray="0 4.3"/>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "@tokio-overlays/cat-jar",
+  "version": "1.0.0",
+  "description": "Gifts drop into a glass cat through its head and pile up, with a bubble for the latest gifts and the top gifter's photo on its collar.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tokio-overlays/shared": "*",
+    "@tokioapp/overlay": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}
