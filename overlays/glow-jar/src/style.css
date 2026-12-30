@@ -15,69 +15,10 @@
   /* The tag's name strip and the hole its cord goes through. */
   --panel: #18181b;
 
-  /* The design stage's size. Keep in sync with STAGE in jars/index.ts: main.ts sets its width to
-     the page's. It also sets where the jar sits on it (--jar-x, --jar-y, --jar-width,
-     --jar-height), where the tag hangs from (--tag-x, --tag-y) and the line the jar stands on
-     (--ground-y). Each bubble gets the point its tail touches the jar at (--tip-x, --tip-y). */
-  --stage-width: 1180px;
-  --stage-height: 700px;
+  /* The tag leans away from the glass. */
+  --tag-rest: -6deg;
 
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Streaming apps show the page over the video, so keep it transparent. It's never scrolled,
-   so no scrollbars when the browser source is smaller than the page. */
-body {
-  margin: 0;
-  overflow: hidden;
-  background: transparent;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* As wide as the page and scaled to fit it, at its bottom. */
-#stage {
-  --scale: 1;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: var(--stage-width);
-  height: var(--stage-height);
-  transform: translateX(-50%) scale(var(--scale));
-  transform-origin: 50% 100%;
-  color: var(--text-color);
-}
-
-/* Placed and sized by the jar: the gifts' canvas covers only the jar and the room above it, up to
-   the page's top. */
-#gifts,
-#spill {
-  position: absolute;
-}
-
-/* Each of the jar's layers gets a compositing layer of its own, so it's painted once and not
-   again while the gifts between the layers, or the bubbles and the total, change. */
-.jar {
-  position: absolute;
-  top: var(--jar-y);
-  left: var(--jar-x);
-  width: var(--jar-width);
-  height: var(--jar-height);
-  pointer-events: none;
-  will-change: opacity;
-}
-
-.jar canvas,
-.jar svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.jar svg {
-  overflow: visible;
 }
 
 /* Sparkles in the empty jar, behind the gifts, twinkling. Each one is a layer of its own, so nothing
@@ -108,48 +49,11 @@ body {
 }
 
 .coin {
-  display: inline-flex;
-  flex: none;
-  width: 24px;
-  height: 24px;
   color: var(--coin-color);
 }
 
-.coin svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* A gifter's picture, in a circle. The placeholder stays under the picture. */
 .photo {
-  position: relative;
-  flex: none;
-  box-sizing: border-box;
-  width: 34px;
-  height: 34px;
-  overflow: hidden;
   border: 2px solid var(--text-color);
-  border-radius: 50%;
-}
-
-.photo img,
-.photo svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo img {
-  position: absolute;
-  inset: 0;
-}
-
-.name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .bubble,
@@ -162,35 +66,10 @@ body {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
-/* Beside the jar, on one line, centered on where it touches the jar, with its tail pointing
-   there. Left of the jar it's right-aligned, so it grows to the left; right of it (.right) it's
-   mirrored. It never passes the page's edge: the name shortens instead. */
 .bubble {
-  position: absolute;
-  top: calc(var(--tip-y) - 22px);
-  right: calc(var(--stage-width) - var(--tip-x) + 11px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  height: 44px;
-  max-width: calc(var(--tip-x) - 20px);
-  margin: 0;
   padding: 5px 14px 5px 5px;
   border-radius: 22px;
   font-size: 18px;
-  line-height: 1;
-  white-space: nowrap;
-  transform-origin: 100% 50%;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.2s,
-    visibility 0.2s;
-}
-
-.bubble > * {
-  flex: none;
 }
 
 /* The tail, its tip 11px past the bubble, on the jar. Its sides are tangent to the bubble's
@@ -212,53 +91,14 @@ body {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.bubble.right {
-  right: auto;
-  left: calc(var(--tip-x) + 11px);
-  max-width: calc(var(--stage-width) - var(--tip-x) - 20px);
-  transform-origin: 0 50%;
-}
-
 .bubble.right::after {
   right: auto;
   left: -11px;
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
 
-.bubble.visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-.bubble .name {
-  flex: 0 1 auto;
-  max-width: 140px;
-}
-
-.bubble .gift {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.bubble .coins {
-  font-variant-numeric: tabular-nums;
-}
-
-.bubble .coin {
-  width: 20px;
-  height: 20px;
-}
-
-/* A gift tag on the bow, leaning away from the glass. main.ts swings it around the knot (the
-   middle of its top) when someone else takes the lead, and keeps its angle in TAG_REST. */
+/* A gift tag on the bow. */
 .tag {
-  position: absolute;
-  top: var(--tag-y);
-  left: calc(var(--tag-x) - 54px);
-  width: 108px;
-  transform-origin: 50% 0;
-  transform: rotate(-6deg);
   filter: drop-shadow(0 0 10px var(--accent-glow));
 }
 
@@ -414,23 +254,11 @@ body {
     inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
-/* Under the jar, centered on it. */
 .total {
-  position: absolute;
-  top: calc(var(--ground-y) + 24px);
-  left: calc(var(--jar-x) + var(--jar-width) / 2);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-sizing: border-box;
   height: 56px;
-  margin: 0;
   padding: 8px 22px 8px 10px;
   border-radius: 28px;
-  transform: translateX(-50%);
   font-size: 30px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .total .coin {

@@ -1,14 +1,14 @@
 // The crystal bowl: clear glass with a fluted rim, a round belly and three curled feet, and a rope
 // tied in a bow round its neck that the top gifter's tag hangs from, glowing softly in Tokio's
 // rose. Its pictures leave room round the bowl for the glow and the shadow.
-import type { JarPictures } from "../types";
+import type { GlowJar } from "../types";
 import backTint from "./back-tint.png";
 import back from "./back.png";
 import frontTint from "./front-tint.png";
 import front from "./front.png";
 import walls from "./walls.png?inline";
 
-export const bowl: JarPictures = {
+export const bowl: GlowJar = {
   width: 460,
   height: 450,
   back,

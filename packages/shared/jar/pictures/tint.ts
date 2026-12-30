@@ -1,7 +1,7 @@
 // Repaints a jar's pictures in the main color, when they load and when the color changes. Never
 // while gifts drop.
 
-import type { RGB } from "@tokio-overlays/shared/color";
+import type { RGB } from "../../color";
 
 /**
  * A layer of the jar: its picture on a canvas, which `paint` redraws in another color. The tint
@@ -28,7 +28,8 @@ export async function loadLayer(
   canvas.width = picture.naturalWidth;
   canvas.height = picture.naturalHeight;
   const ctx = context(canvas);
-  let painted = "";
+  ctx.drawImage(picture, 0, 0);
+  let painted = own.join();
   return {
     canvas,
     paint(rgb) {

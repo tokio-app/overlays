@@ -1,14 +1,14 @@
 // The mason jar: clear glass with a steel band, a ribbon tied round the neck and a bow the top
 // gifter's tag hangs from, glowing in Tokio's rose. Its pictures leave room round the jar for the
 // glow and the shadow.
-import type { JarPictures } from "../types";
+import type { GlowJar } from "../types";
 import backTint from "./back-tint.png";
 import back from "./back.png";
 import frontTint from "./front-tint.png";
 import front from "./front.png";
 import walls from "./walls.png?inline";
 
-export const mason: JarPictures = {
+export const mason: GlowJar = {
   width: 400,
   height: 520,
   back,
