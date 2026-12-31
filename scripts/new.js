@@ -38,6 +38,8 @@ try {
   info.set("version", "1.0.0");
   // Emptied, so the platforms are picked on purpose.
   info.set("platforms", []);
+  // So is the size.
+  info.set("size", null);
   await writeFile(infoPath, info.toString());
 
   const htmlPath = join(dir, "index.html");
@@ -53,6 +55,7 @@ try {
 console.log(`Created overlays/${id}. Next:
   - describe it in overlays/${id}/package.json ("description", shown in the catalog)
   - list the platforms it works on in info.yaml (platforms: tiktok, twitch, youtube, kick, or any)
+  - give the room it needs in Overlay Studio in info.yaml (size: { width: 440, height: 340 }, or fill)
   - edit config.yaml and index.html's setup block
   - yarn dev ${id}`);
 
