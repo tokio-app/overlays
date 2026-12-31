@@ -6,3 +6,6 @@ config: true
 # The platforms it works on: a list of tiktok, twitch, youtube and kick, or any. Tokio's
 # Official overlays lists it only on profiles with one of them.
 platforms: any
+# The room it needs in Overlay Studio with its default settings and a long name in it, in px,
+# or fill for one that adapts to any box.
+size: { width: 320, height: 120 }

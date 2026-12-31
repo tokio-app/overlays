@@ -31,7 +31,7 @@ The folder's name is the overlay's id: kebab-case, and it never changes once rel
 ```
 overlays/gift-goal/
 ├── package.json   # name @tokio-overlays/<id>, version, description, "build" script
-├── info.yaml      # name, version, config and platforms, read by Tokio
+├── info.yaml      # name, version, config, platforms and size, read by Tokio
 ├── config.yaml    # the settings streamers see in Tokio's gallery (optional)
 ├── preview.png    # shown in Tokio and on the website, 16:9 (optional)
 ├── index.html     # with the <script id="tokio-setup"> block
@@ -42,7 +42,7 @@ Use any framework, or none. The only requirement is that `yarn build` writes a s
 
 Code that several overlays use lives in `packages/shared`. Add `"@tokio-overlays/shared": "*"` to the overlay's `dependencies` and import what you need, such as `import { Streaks } from "@tokio-overlays/shared/streaks"`.
 
-`info.yaml` lists the platforms the overlay works on, `platforms: [tiktok, youtube]`, or `platforms: any` when it works on every platform Tokio connects to.
+`info.yaml` lists the platforms the overlay works on, `platforms: [tiktok, youtube]`, or `platforms: any` when it works on every platform Tokio connects to. Its `size` is the room the overlay needs in Overlay Studio, `size: { width: 440, height: 340 }` in pixels, or `size: fill` when it adapts to any box, like the jars.
 
 The build copies the YAML files into `dist/` and runs the checks Tokio's import does. The `dist/` folder is then ready to import into Tokio.
 

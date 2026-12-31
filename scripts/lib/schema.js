@@ -9,6 +9,9 @@ import { z } from "zod";
 // Where Tokio writes the overlay's ID, and its settings when it has them.
 export const SCRIPT_REGEX = /<script id="tokio-setup">[\s\S]*?<\/script>/i;
 
+// A 4K page at most
+const OverlaySideSchema = z.number().int().min(1).max(3840);
+
 export const OverlayMetaSchema = z.object({
   name: z.string(),
   version: z.string(),
@@ -22,6 +25,20 @@ export const OverlayMetaSchema = z.object({
   tokio: z.string().optional(),
   // The platforms it works on, or "any". Tokio drops the ones it doesn't know.
   platforms: z.union([z.literal("any"), z.array(z.string())]).optional(),
+  // The room it needs in Overlay Studio, in px, or "fill" for one that adapts
+  // to any box. Tokio leaves out one it can't use; a build fails.
+  size: z
+    .union(
+      [
+        z.literal("fill"),
+        z.object({ width: OverlaySideSchema, height: OverlaySideSchema }),
+      ],
+      {
+        error:
+          "the room the overlay needs in Overlay Studio: { width: 440, height: 340 }, in whole px up to 3840, or fill if it adapts to any box.",
+      },
+    )
+    .optional(),
 });
 
 // The text beside it in other languages, by language code
