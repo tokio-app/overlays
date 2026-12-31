@@ -7,12 +7,13 @@
      bubble gets the point its tail touches the jar at (--tip-x, --tip-y). */
   --stage-width: 1180px;
   --stage-height: 700px;
-  /* Set by each overlay: a bubble's height, how far its tail reaches past it, the tag's width, and
-     the angle the tag hangs at, which app.ts swings it around. */
+  /* Set by each overlay: a bubble's height, how far its tail reaches past it, the tag's width, the
+     angle it hangs at, and how much of app.ts's swing around it takes. */
   --bubble-height: 44px;
   --bubble-tail: 11px;
   --tag-width: 108px;
   --tag-rest: 0deg;
+  --tag-swing: 1deg;
 }
 
 /* Streaming apps show the page over the video, so keep it transparent. It's never scrolled,

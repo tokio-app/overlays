@@ -25,6 +25,9 @@ fields:
         - value: porcelain
           label: Chinese porcelain
           translations: { es: Porcelana china }
+        - value: maneki
+          label: Lucky cat
+          translations: { es: Gato de la suerte }
   - name: Gifts the jar holds
     id: max_gifts
     type: slider
@@ -90,11 +93,11 @@ fields:
       max: 15
       value: 5
       default: 5
-  - name: Show the top gifter on the collar
+  - name: Show the top gifter's photo and name
     id: show_top_gifter
     type: toggle
     section: gifter
-    translations: { es: Mostrar en el collar a quien más regaló }
+    translations: { es: Mostrar la foto y el nombre de quien más regaló }
     attributes:
       value: true
       default: true

@@ -3,13 +3,46 @@
 [data-cat="porcelain"] {
   --font: "Palatino Linotype", Palatino, "Book Antiqua", serif;
   --panel: url("./panel.svg");
-  --plate: url("./plate.svg");
-  --card: url("./card.svg");
-  --chain: url("./chain.svg");
   --ink: #14265a;
-  --plate-ink: #fff;
   --ring: #1d3c8f;
   --metal: #e0a93b;
-  /* It looks to the right, and is seen from a little above. */
-  --pose: perspective(1100px) rotateX(-12deg) rotateY(27deg);
+  --holder: url("./chain.svg");
+  --tag-width: 140px;
+}
+
+/* The medal hangs from the chain by the middle of its top, turned the way the cat looks: to the
+   right, and seen from a little above. */
+[data-cat="porcelain"] .pose {
+  transform: perspective(1100px) rotateX(-12deg) rotateY(27deg);
+  transform-origin: 50% 0;
+}
+
+/* The photo in its middle. */
+[data-cat="porcelain"] .card {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  background: url("./card.svg") center / contain no-repeat;
+}
+
+[data-cat="porcelain"] .tag .photo {
+  width: 47px;
+  height: 47px;
+}
+
+/* The name on a plate across its foot: a panel like the bubbles', with more room for its shadow. */
+[data-cat="porcelain"] .tag .name {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 122px;
+  height: 29px;
+  margin: -34px auto 0;
+  border: 0 solid transparent;
+  border-width: 0 17px;
+  border-image: url("./plate.svg") 0 56 fill / 0 34.6px / 17.6px stretch;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 30px;
 }

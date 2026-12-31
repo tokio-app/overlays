@@ -27,20 +27,24 @@
          layers of art, its back behind the gifts' canvas and its front over it, so the gifts look
          inside the glass. Gifts that spill out of the cat go on a canvas over the front. -->
     <div id="stage">
+      <!-- What a cat moves, behind it: the lucky cat's arm. -->
+      <div class="jar limb" aria-hidden="true">
+        <div class="forearm"></div>
+        <div class="paw"></div>
+      </div>
       <div id="jar-back" class="jar" aria-hidden="true"></div>
       <canvas id="gifts" aria-hidden="true"></canvas>
       <div id="jar-front" class="jar" aria-hidden="true"></div>
       <canvas id="spill" aria-hidden="true"></canvas>
 
-      <!-- The top gifter's name card, hanging in front of the cat's chest, and the chain it hangs
-           from. -->
+      <!-- The top gifter's name card, and what it hangs from, like the porcelain cat's chain. -->
       <div id="tag" class="tag">
         <div class="pose">
           <div class="card"><span id="tag-photo" class="photo"></span></div>
           <div id="tag-name" class="name"></div>
         </div>
       </div>
-      <div class="jar chain" aria-hidden="true"></div>
+      <div class="jar holder" aria-hidden="true"></div>
 
       <!-- app.ts fills in one bubble from the template for each place the cat has for one. -->
       <div id="bubbles"></div>

@@ -32,6 +32,8 @@ export interface PictureJarApp<J extends JarPictures> {
   dressBubble?: (el: HTMLElement) => void;
   /** Shows the colors read on the jar's layers: with each jar and after each config. */
   showColors?: (layers: readonly Layer[]) => void;
+  /** Called with each gift. */
+  onGift?: () => void;
 }
 
 // The pictures' bottom edge sits on this line, in the middle of the stage, with the total under it.
@@ -71,6 +73,7 @@ export async function startPictureJar<J extends JarPictures>({
   dressJar,
   dressBubble,
   showColors,
+  onGift,
 }: PictureJarApp<J>) {
   const stage = document.getElementById("stage")!;
   const canvas = find("gifts", HTMLCanvasElement);
@@ -316,6 +319,7 @@ export async function startPictureJar<J extends JarPictures>({
     renderTag();
     renderTotal();
     scheduleSave();
+    onGift?.();
   }
 
   // One bubble for each place the jar has for one, in place of the last jar's.
@@ -444,7 +448,7 @@ export async function startPictureJar<J extends JarPictures>({
     tagHandle = leader.handle;
     if (swing) {
       const turn = (degrees: number) => ({
-        transform: `rotate(calc(var(--tag-rest) + ${degrees}deg))`,
+        transform: `rotate(calc(var(--tag-rest) + ${degrees} * var(--tag-swing)))`,
       });
       tag.animate([turn(0), turn(12), turn(-8), turn(4), turn(0)], {
         duration: 900,
