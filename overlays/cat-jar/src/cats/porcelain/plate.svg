@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="102" viewBox="-28 -28 176 102">
+  <defs>
+    <linearGradient id="glaze" x2="0" y2="1">
+      <stop stop-color="#3157ad"/>
+      <stop offset=".5" stop-color="#1d3c8f"/>
+      <stop offset="1" stop-color="#122a68"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fbe7b0"/>
+      <stop offset="1" stop-color="#c98f2e"/>
+    </linearGradient>
+    <path id="shape" d="M35 5H92.24C100.64 5 103.9 8.78 105.39 13.41S111.9 21.86 118.62 24.5C111.9 27.14 103.99 31.4 105.39 35.59S100.64 44 92.24 44H35C26.6 44 23.34 40.22 21.85 35.59S15.34 27.14 8.62 24.5C15.34 21.86 23.25 17.6 21.85 13.41S26.6 5 35 5Z"/>
+  </defs>
+  <!-- Its shadow on the chest -->
+  <g transform="translate(-10 13.5)" fill="#0a122c" stroke="#0a122c" fill-opacity="0.038" stroke-opacity="0.038" stroke-linejoin="round"><use href="#shape" stroke-width="1"/><use href="#shape" stroke-width="3.2"/><use href="#shape" stroke-width="5.4"/><use href="#shape" stroke-width="7.6"/><use href="#shape" stroke-width="9.8"/><use href="#shape" stroke-width="12"/><use href="#shape" stroke-width="14.2"/><use href="#shape" stroke-width="16.4"/><use href="#shape" stroke-width="18.6"/><use href="#shape" stroke-width="20.8"/><use href="#shape" stroke-width="23"/><use href="#shape" stroke-width="25.2"/></g>
+  <g stroke-width="3" stroke-linejoin="round">
+  <use href="#shape" x="-7.5" y="-3" fill="#7d5418" stroke="#7d5418"/>
+  <use href="#shape" x="-6" y="-2.4" fill="#8f6320" stroke="#8f6320"/>
+  <use href="#shape" x="-4.5" y="-1.8" fill="#a87a2a" stroke="#a87a2a"/>
+  <use href="#shape" x="-3" y="-1.2" fill="#c39236" stroke="#c39236"/>
+  <use href="#shape" x="-1.5" y="-0.6" fill="#dcab4b" stroke="#dcab4b"/>
+  <use href="#shape" fill="url(#glaze)" stroke="url(#gold)"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="66" viewBox="-10 -10 140 66">
+  <defs>
+    <linearGradient id="glaze" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#f3f6fc"/>
+      <stop offset="1" stop-color="#d3deef"/>
+    </linearGradient>
+    <path id="shape" d="M28.84 1.4H91.16C99.56 1.4 102.89 5.48 104.39 10.47S110.99 19.92 117.71 23C110.99 26.08 102.99 30.99 104.39 35.53S99.56 44.6 91.16 44.6H28.84C20.44 44.6 17.11 40.52 15.61 35.53S9.01 26.08 2.29 23C9.01 19.92 17.01 15.01 15.61 10.47S20.44 1.4 28.84 1.4Z"/>
+  </defs>
+  <g transform="translate(0 2.6)" fill="#0a122c" stroke="#0a122c" fill-opacity="0.042" stroke-opacity="0.042" stroke-linejoin="round"><use href="#shape" stroke-width="0.5"/><use href="#shape" stroke-width="1.8"/><use href="#shape" stroke-width="3.1"/><use href="#shape" stroke-width="4.4"/><use href="#shape" stroke-width="5.7"/><use href="#shape" stroke-width="7"/><use href="#shape" stroke-width="8.3"/><use href="#shape" stroke-width="9.6"/><use href="#shape" stroke-width="10.9"/><use href="#shape" stroke-width="12.2"/></g>
+  <use href="#shape" fill="url(#glaze)" stroke="#1d3c8f" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M31 5H89C97.4 5 100.19 8.4 101.69 12.56S106.13 20.43 112.85 23C106.13 25.57 100.29 29.66 101.69 33.44S97.4 41 89 41H31C22.6 41 19.81 37.6 18.31 33.44S13.87 25.57 7.15 23C13.87 20.43 19.71 16.34 18.31 12.56S22.6 5 31 5Z" fill="none" stroke="#1d3c8f" stroke-width="1" stroke-linejoin="round"/>
+</svg>

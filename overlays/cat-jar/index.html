@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Jar</title>
+    <!-- Tokio rewrites this block with the overlay's ID and saved settings. Keep it exactly
+         like this, before the scripts that read it, with the defaults from config.yaml. -->
+    <script id="tokio-setup">
+      window.__OVERLAY_ID__ = "";
+      window.__OVERLAY_CONFIG__ = {
+        jar: "porcelain",
+        max_gifts: 150,
+        overflow: false,
+        gift_size: 20,
+        reset_hours: 6,
+        show_total: true,
+        show_bubbles: true,
+        bubble_seconds: 5,
+        show_top_gifter: true,
+      };
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <!-- A stage as wide as the page, scaled to fit it, with the cat in the middle. The cat is two
+         layers of art, its back behind the gifts' canvas and its front over it, so the gifts look
+         inside the glass. Gifts that spill out of the cat go on a canvas over the front. -->
+    <div id="stage">
+      <!-- What a cat moves, behind it: the lucky cat's arm. -->
+      <div class="jar limb" aria-hidden="true">
+        <div class="forearm"></div>
+        <div class="paw"></div>
+      </div>
+      <div id="jar-back" class="jar" aria-hidden="true"></div>
+      <canvas id="gifts" aria-hidden="true"></canvas>
+      <div id="jar-front" class="jar" aria-hidden="true"></div>
+      <canvas id="spill" aria-hidden="true"></canvas>
+
+      <!-- The top gifter's name card, and what it hangs from, like the porcelain cat's chain. -->
+      <div id="tag" class="tag">
+        <div class="pose">
+          <div class="card"><span id="tag-photo" class="photo"></span></div>
+          <div id="tag-name" class="name"></div>
+        </div>
+      </div>
+      <div class="jar holder" aria-hidden="true"></div>
+
+      <!-- app.ts fills in one bubble from the template for each place the cat has for one. -->
+      <div id="bubbles"></div>
+
+      <p id="total" class="total">
+        <span class="coin"></span>
+        <span id="total-coins"></span>
+      </p>
+    </div>
+
+    <template id="bubble-template">
+      <p class="bubble">
+        <span class="photo"></span>
+        <span class="name"></span>
+        <img class="gift" alt="" />
+        <span class="coins"></span>
+        <span class="coin"></span>
+      </p>
+    </template>
+  </body>
+</html>

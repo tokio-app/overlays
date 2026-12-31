@@ -37,7 +37,7 @@ Each frame an overlay draws costs the computer the game runs on, for as long as 
 
 ## The jars
 
-`jar/` holds the jars' physics and the app gift-jar and magic-jar run (`startJarApp`). glow-jar has its own page and uses the rest (`.claude/rules/glow-jar.md`). gift-jar and magic-jar keep their jar designs in their `src/jars/`.
+`jar/` holds the jars' physics and the app gift-jar and magic-jar run (`startJarApp`). glow-jar and cat-jar, whose jars are pictures, run `startPictureJar` in `jar/pictures/` instead (`.claude/rules/picture-jars.md`). gift-jar and magic-jar keep their jar designs in their `src/jars/`.
 
 - `Jar` bends the gifts behind the glass only for a design with `lenses`.
 - Gifts that leave the jar fall to the stage's bottom, under the gifter pill and the total. With both turned off in the settings (not while the total is 0), the jar stands on the stage's bottom instead. `setDesign` then pours the gifts in again, as moving the jar would push the ones on the floor into it.
@@ -45,7 +45,7 @@ Each frame an overlay draws costs the computer the game runs on, for as long as 
 
 ## The Christmas theme
 
-`christmas/` is the look every overlay offers through the same `theme` dropdown, first in its look section: Standard, the default, or Christmas (off by default is the user's call).
+`christmas/` is the look every overlay but cat-jar offers through the same `theme` dropdown, first in its look section: Standard, the default, or Christmas (off by default is the user's call).
 
 - Call `applyTheme` on load and on each config.
 - `style.css` hides the snow caps, lights, Santa hats and holly unless the page is Christmas, so an overlay adds them once.

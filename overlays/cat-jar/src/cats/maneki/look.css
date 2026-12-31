@@ -1,0 +1,102 @@
+/* Red enamel edged in gold, like its collar, with a bell at each end. */
+[data-cat="maneki"] {
+  --font: "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Segoe UI", sans-serif;
+  --panel: url("./panel.svg");
+  --ink: #fff6e0;
+  --ring: #f6d27e;
+  --metal: #ffd257;
+  --tag-width: 122.1px;
+  /* Its paw holds the card, so it only nudges it. */
+  --tag-swing: 0.3deg;
+}
+
+/* The name card is its own koban: the same one, in the same place, without its writing. Until someone
+   leads, the cat's picture shows it as it's painted. */
+[data-cat="maneki"] .tag {
+  height: 154px;
+  background: url("./card.webp") center / 100% 100% no-repeat;
+  transform-origin: 40% 35%;
+}
+
+/* The photo and the name lean the way the writing did, each by its middle. */
+[data-cat="maneki"] .card,
+[data-cat="maneki"] .tag .name {
+  position: absolute;
+  transform: translate(-50%, -50%) matrix(0.87, -0.23, 0.03, 1, 0, 0);
+}
+
+[data-cat="maneki"] .card {
+  left: 71px;
+  top: 64px;
+}
+
+[data-cat="maneki"] .tag .photo {
+  width: 46px;
+  height: 46px;
+  box-shadow:
+    0 0 0 2.2px #d3a652,
+    0 0 0 3.2px #7a5520,
+    0 1.4px 0 3.2px #ffe9ae;
+}
+
+/* Black and raised, like the writing it takes the place of. On two lines if it's long. */
+[data-cat="maneki"] .tag .name {
+  left: 68px;
+  top: 109px;
+  display: -webkit-box;
+  width: 82px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #1b120a;
+  font-family: "Hiragino Maru Gothic ProN", "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 15px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 1px 0 rgb(255 236 176 / 0.9),
+    0 -1px 0 rgb(94 62 16 / 0.35);
+}
+
+/* The arm that beckons. It rocks forward at the elbow, so from here the paw dips and the forearm looks
+   shorter: by as much as the paw goes down, so they stay together. */
+[data-cat="maneki"] .forearm {
+  left: 356.3px;
+  top: 89.6px;
+  width: 86px;
+  height: 194px;
+  background: url("./arm-forearm.webp") center / 100% 100% no-repeat;
+  transform-origin: 50% 97%;
+}
+
+[data-cat="maneki"] .paw {
+  left: 374.5px;
+  top: 71.8px;
+  width: 88px;
+  height: 66px;
+  background: url("./arm-paw.webp") center / 100% 100% no-repeat;
+  transform-origin: 69% 91%;
+}
+
+[data-cat="maneki"] .moving .forearm {
+  animation: maneki-forearm 1.1s ease-in-out 3;
+}
+
+[data-cat="maneki"] .moving .paw {
+  animation: maneki-paw 1.1s ease-in-out 3;
+}
+
+/* The wrist is 146px over the elbow. */
+@keyframes maneki-forearm {
+  50% {
+    transform: scaleY(0.7);
+  }
+}
+
+@keyframes maneki-paw {
+  50% {
+    transform: translateY(44px) rotate(-8deg) scale(1.06);
+  }
+}

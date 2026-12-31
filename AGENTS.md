@@ -44,7 +44,7 @@ Notes for one area live in `.claude/rules/`. Claude Code loads each one when it 
 **Other agents:** these rules don't load on their own. Before you read or edit files a rule's `paths` match, read that rule.
 
 - `shared.md`: `packages/shared`, what it holds and what overlays using it must keep in step, the Christmas theme included
-- `glow-jar.md`: glow-jar's picture jars, and how to add one
+- `picture-jars.md`: glow-jar's and cat-jar's picture jars, and how to add one
 - `releases.md`: the release script, the workflow and the catalog
 
 ## Overlays

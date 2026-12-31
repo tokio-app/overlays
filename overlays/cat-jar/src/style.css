@@ -1,0 +1,94 @@
+/* How the bubbles and the total are laid out, and what the cats' name cards share. What they're made
+   of is each cat's own: its look.css sets the variables without a value here, and lays out its card. */
+:root {
+  --bubble-height: 46px;
+  --bubble-tail: 1px;
+}
+
+body {
+  font-family: var(--font);
+}
+
+/* A panel drawn 120 by 46, with room round it for its shadow: its ends as they are, 28 wide, and its
+   middle stretched between them. An end's point is the bubble's tail. */
+.bubble,
+.total {
+  border: 0 solid transparent;
+  border-width: 0 var(--end);
+  border-image: var(--panel) 0 38 fill / 0 calc(var(--end) + var(--room)) /
+    var(--room) stretch;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.coin {
+  color: var(--metal);
+}
+
+.photo {
+  border: 2px solid var(--ring);
+}
+
+.bubble {
+  --end: 28px;
+  --room: 10px;
+  font-size: 18px;
+  /* On a layer of its own. Without it, each bubble's entrance made one and dropped it, and drew the
+     page under it again: 10 redraws a gift instead of 2. */
+  will-change: transform, opacity;
+}
+
+/* Into the panel's end, so its curve goes round the photo. */
+.bubble .photo {
+  width: 32px;
+  height: 32px;
+  margin-left: -13px;
+}
+
+/* Room for the letters that reach under the line. */
+.bubble .name {
+  line-height: 1.4;
+}
+
+.bubble > :last-child {
+  margin-right: -10px;
+}
+
+/* The name card. Each cat's look.css lays it out, and has what it hangs from, if anything: a drawing
+   as big as the cat's pictures, behind it. */
+.tag {
+  z-index: 1;
+}
+
+.tag .photo {
+  display: block;
+  border: none;
+}
+
+/* What a cat moves, in pieces behind it. Its look.css has their pictures and their motion, which plays
+   while the stage is .moving. */
+.limb > * {
+  position: absolute;
+  will-change: transform;
+}
+
+.holder {
+  background: var(--holder) center / 100% 100% no-repeat;
+}
+
+.tag[hidden] + .holder {
+  display: none;
+}
+
+.total {
+  height: 54px;
+  --end: 33px;
+  --room: 11.7px;
+  font-size: 30px;
+}
+
+.total .coin {
+  width: 30px;
+  height: 30px;
+  margin-left: -9px;
+}

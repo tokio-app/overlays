@@ -1,16 +1,18 @@
 // Reads a jar's walls picture into the edges its gifts collide with, once, when the overlay loads.
-import { areaBelow, simplify } from "@tokio-overlays/shared/jar/geometry";
-import type { Point } from "@tokio-overlays/shared/jar/types";
+import { areaBelow, simplify } from "../geometry";
+import type { Point } from "../types";
 import type { JarDesign, JarPictures } from "./types";
 
 /**
  * The jar with its edges. Each row of the walls picture crosses the glass on both sides: where
  * the inside runs across the row, the glass's inner edges are the inner wall, down to the floor;
- * its outer edges are the outside, down to the bottom. Rows are read one unit apart.
+ * its outer edges are the outside, down to the bottom, solid across. Rows are read one unit apart.
  */
 // shortcut: each row may cross the glass once on each side, which a jar with an inward lip or two
 // lobes (a heart) breaks; trace the picture as a contour when a jar like that comes.
-export async function loadDesign(jar: JarPictures): Promise<JarDesign> {
+export async function loadDesign<J extends JarPictures>(
+  jar: J,
+): Promise<JarDesign<J>> {
   const img = new Image();
   img.src = jar.walls;
   await img.decode();
@@ -47,7 +49,17 @@ export async function loadDesign(jar: JarPictures): Promise<JarDesign> {
     while (b < c && solid(b, row)) b++;
     let d = c;
     while (d > b && solid(d, row)) d--;
-    if (solid(b, row)) continue;
+    if (solid(b, row)) {
+      if (innerLeft.length === 0) {
+        throw new Error(
+          "The jar's walls picture starts on one side: a lid across its mouth.",
+        );
+      }
+      continue;
+    }
+    if (innerLeft.length > 0 && y > floor) {
+      throw new Error("The jar's walls picture is open under its floor.");
+    }
     innerLeft.push({ x: b / scale, y: y + 0.5 });
     innerRight.push({ x: (d + 1) / scale, y: y + 0.5 });
     floor = y + 1;

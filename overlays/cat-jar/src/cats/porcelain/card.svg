@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="-76 -76 152 152">
+  <defs>
+    <radialGradient id="glaze" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="54">
+      <stop offset=".4" stop-color="#0f2154"/>
+      <stop offset=".66" stop-color="#1d3c8f"/>
+      <stop offset=".88" stop-color="#3560b8"/>
+      <stop offset="1" stop-color="#6b92d8"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop offset=".62" stop-color="#0a122c" stop-opacity=".46"/>
+      <stop offset=".8" stop-color="#0a122c" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#0a122c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fbe7b0"/>
+      <stop offset=".5" stop-color="#e0a93b"/>
+      <stop offset="1" stop-color="#b57c22"/>
+    </linearGradient>
+    <path id="outline" d="M0-16C-11-20-19-31-17-41-15.5-46.5-11-48-8-45.5-6.5-51-2-52.5 0-49.5 2-52.5 6.5-51 8-45.5 11-48 15.5-46.5 17-41 19-31 11-20 0-16Z"/>
+    <g id="petal">
+      <use href="#outline" fill="url(#glaze)" stroke="#f0cd80" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0-28V-42M-5.5-27.5-9.5-39.5M5.5-27.5 9.5-39.5" fill="none" stroke="#c7d8f5" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <path id="crown" d="M-13.5-46.5-15-59-7.5-53 0-63 7.5-53 15-59 13.5-46.5Z"/>
+    <g id="shape">
+      <use href="#crown"/>
+      <use href="#outline" transform="rotate(22.5)"/>
+      <use href="#outline" transform="rotate(67.5)"/>
+      <use href="#outline" transform="rotate(112.5)"/>
+      <use href="#outline" transform="rotate(157.5)"/>
+      <use href="#outline" transform="rotate(202.5)"/>
+      <use href="#outline" transform="rotate(247.5)"/>
+      <use href="#outline" transform="rotate(292.5)"/>
+      <use href="#outline" transform="rotate(337.5)"/>
+    </g>
+  </defs>
+  <!-- Its shadow on the chest, which it hangs clear of -->
+  <circle cx="-9" cy="13" r="66" fill="url(#shade)"/>
+  <!-- Its thickness, seen on the left as it's turned to the right -->
+  <g stroke-width="1.5" stroke-linejoin="round">
+    <use href="#shape" x="-5" y="-1.8" fill="#7d5418" stroke="#7d5418"/>
+    <use href="#shape" x="-4" y="-1.44" fill="#8f6320" stroke="#8f6320"/>
+    <use href="#shape" x="-3" y="-1.08" fill="#a87a2a" stroke="#a87a2a"/>
+    <use href="#shape" x="-2" y="-0.72" fill="#c39236" stroke="#c39236"/>
+    <use href="#shape" x="-1" y="-0.36" fill="#dcab4b" stroke="#dcab4b"/>
+  </g>
+  <!-- The ring the chain goes through -->
+  <ellipse cx="-.6" cy="-67.2" rx="4.6" ry="6.4" fill="none" stroke="#8f6320" stroke-width="3"/>
+  <ellipse cx="0" cy="-67.6" rx="4.6" ry="6.4" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+  <use href="#crown" fill="url(#gold)" stroke="#a06f20" stroke-width="1" stroke-linejoin="round"/>
+  <use href="#petal" transform="rotate(22.5)"/>
+  <use href="#petal" transform="rotate(67.5)"/>
+  <use href="#petal" transform="rotate(112.5)"/>
+  <use href="#petal" transform="rotate(157.5)"/>
+  <use href="#petal" transform="rotate(202.5)"/>
+  <use href="#petal" transform="rotate(247.5)"/>
+  <use href="#petal" transform="rotate(292.5)"/>
+  <use href="#petal" transform="rotate(337.5)"/>
+  <circle r="28" fill="url(#gold)"/>
+  <circle r="25.6" fill="#fff"/>
+</svg>

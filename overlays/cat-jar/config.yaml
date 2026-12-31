@@ -1,0 +1,103 @@
+# The settings streamers see in Tokio's gallery. Each field's id is a key of
+# window.__OVERLAY_CONFIG__. Keep the defaults in index.html's setup block in sync.
+sections:
+  - name: Jar
+    id: jar
+    translations: { es: Frasco }
+  - name: Gift bubbles
+    id: bubbles
+    translations: { es: Burbujas de regalos }
+  - name: Top gifter
+    id: gifter
+    translations: { es: Quien más regaló }
+fields:
+  - name: Cat
+    id: jar
+    type: dropdown
+    section: jar
+    translations: { es: Gato }
+    attributes:
+      multiple: false
+      searchable: false
+      value: porcelain
+      default: porcelain
+      options:
+        - value: porcelain
+          label: Chinese porcelain
+          translations: { es: Porcelana china }
+        - value: maneki
+          label: Lucky cat
+          translations: { es: Gato de la suerte }
+  - name: Gifts the jar holds
+    id: max_gifts
+    type: slider
+    section: jar
+    translations: { es: Regalos que caben en el frasco }
+    attributes:
+      min: 30
+      max: 1000
+      value: 150
+      default: 150
+  - name: Let the gifts overflow the jar
+    id: overflow
+    type: toggle
+    section: jar
+    translations: { es: Dejar que los regalos se salgan del frasco }
+    attributes:
+      value: false
+      default: false
+  - name: Gift size
+    id: gift_size
+    type: slider
+    section: jar
+    translations: { es: Tamaño de los regalos }
+    attributes:
+      min: 20
+      max: 50
+      value: 20
+      default: 20
+  - name: Empty the jar after this many hours without gifts
+    id: reset_hours
+    type: slider
+    section: jar
+    translations: { es: Horas sin regalos para vaciar el frasco }
+    attributes:
+      min: 1
+      max: 24
+      value: 6
+      default: 6
+  - name: Show the jar's total coins
+    id: show_total
+    type: toggle
+    section: jar
+    translations: { es: Mostrar el total de monedas del frasco }
+    attributes:
+      value: true
+      default: true
+  - name: Show a bubble for each gift
+    id: show_bubbles
+    type: toggle
+    section: bubbles
+    translations: { es: Mostrar una burbuja por cada regalo }
+    attributes:
+      value: true
+      default: true
+  - name: Seconds each bubble stays
+    id: bubble_seconds
+    type: slider
+    section: bubbles
+    when: { show_bubbles: true }
+    translations: { es: Segundos que dura cada burbuja }
+    attributes:
+      min: 2
+      max: 15
+      value: 5
+      default: 5
+  - name: Show the top gifter's photo and name
+    id: show_top_gifter
+    type: toggle
+    section: gifter
+    translations: { es: Mostrar la foto y el nombre de quien más regaló }
+    attributes:
+      value: true
+      default: true
