@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/cat-jar",
   "version": "1.1.0",
   "description": "Gifts drop into a glass cat through its head and pile up, with a bubble for the latest gifts and the top gifter's photo and name. Pick a porcelain cat, or a lucky cat that beckons.",
+  "translations": {
+    "es": "Los regalos caen por la cabeza de un gato de vidrio y se amontonan, con una burbuja para los últimos regalos y la foto y el nombre de quien más regaló. Elige un gato de porcelana o uno de la suerte que mueve la pata.",
+    "pt": "Os presentes caem pela cabeça de um gato de vidro e se acumulam, com um balão para os últimos presentes e a foto e o nome de quem mais enviou. Escolha um gato de porcelana ou um gato da sorte que mexe a pata."
+  },
   "private": true,
   "type": "module",
   "scripts": {

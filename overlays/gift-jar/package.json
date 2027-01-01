@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/gift-jar",
   "version": "1.6.0",
   "description": "Gifts drop into a jar and pile up, with a message for each gift and the gifter's coins.",
+  "translations": {
+    "es": "Los regalos caen en un frasco y se amontonan, con un mensaje por cada regalo y las monedas de quien lo envió.",
+    "pt": "Os presentes caem em um pote e se acumulam, com uma mensagem para cada presente e as moedas de quem enviou."
+  },
   "private": true,
   "type": "module",
   "scripts": {

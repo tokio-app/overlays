@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/magic-jar",
   "version": "1.5.0",
   "description": "Gifts drop into a drawn cup, chest, cauldron or trophy and pile up, with a message for each gift and the gifter's coins.",
+  "translations": {
+    "es": "Los regalos caen en una copa, un cofre, un caldero o un trofeo dibujado y se amontonan, con un mensaje por cada regalo y las monedas de quien lo envió.",
+    "pt": "Os presentes caem em uma taça, um baú, um caldeirão ou um troféu desenhado e se acumulam, com uma mensagem para cada presente e as moedas de quem enviou."
+  },
   "private": true,
   "type": "module",
   "scripts": {

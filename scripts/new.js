@@ -28,8 +28,9 @@ try {
   const pkg = await readJSON(pkgPath);
   pkg.name = `@tokio-overlays/${id}`;
   pkg.version = "1.0.0";
-  // Left empty so the build asks for one.
+  // Left empty so the build asks for them.
   pkg.description = "";
+  pkg.translations = { es: "", pt: "" };
   await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 
   const infoPath = join(dir, "info.yaml");
@@ -53,7 +54,7 @@ try {
 }
 
 console.log(`Created overlays/${id}. Next:
-  - describe it in overlays/${id}/package.json ("description", shown in the catalog)
+  - describe it in overlays/${id}/package.json ("description" and its "translations", shown in the catalog)
   - list the platforms it works on in info.yaml (platforms: tiktok, twitch, youtube, kick, or any)
   - give the room it needs in Overlay Studio in info.yaml (size: { width: 440, height: 340 }, or fill)
   - edit config.yaml and index.html's setup block

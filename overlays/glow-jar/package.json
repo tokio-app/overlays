@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/glow-jar",
   "version": "1.5.0",
   "description": "Gifts drop into a glowing glass jar or crystal bowl and pile up, with a bubble for each gift and the top gifter's photo on a tag hanging from its bow.",
+  "translations": {
+    "es": "Los regalos caen en un frasco de vidrio o un cuenco de cristal que brilla y se amontonan, con una burbuja por cada regalo y la foto de quien más regaló en una etiqueta que cuelga del moño.",
+    "pt": "Os presentes caem em um pote de vidro ou em uma tigela de cristal que brilha e se acumulam, com um balão para cada presente e a foto de quem mais enviou em uma etiqueta pendurada no laço."
+  },
   "private": true,
   "type": "module",
   "scripts": {

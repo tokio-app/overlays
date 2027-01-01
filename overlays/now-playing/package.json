@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/now-playing",
   "version": "1.2.0",
   "description": "The song playing from your music requests, its cover turning like a record, with the next songs in the queue.",
+  "translations": {
+    "es": "La canción que suena de tus pedidos de canciones, con la portada girando como un disco y las siguientes de la cola.",
+    "pt": "A música que está tocando dos seus pedidos, com a capa girando como um disco e as próximas da fila."
+  },
   "private": true,
   "type": "module",
   "scripts": {

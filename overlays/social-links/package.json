@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/social-links",
   "version": "1.4.0",
   "description": "A card with your other social accounts, one at a time or all at once, each with a Follow button.",
+  "translations": {
+    "es": "Una tarjeta con tus otras redes, una a la vez o todas juntas, cada una con un botón de seguir.",
+    "pt": "Um cartão com suas outras redes, uma por vez ou todas juntas, cada uma com um botão de seguir."
+  },
   "private": true,
   "type": "module",
   "scripts": {

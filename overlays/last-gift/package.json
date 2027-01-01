@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/last-gift",
   "version": "1.3.0",
   "description": "The last gift sent on your LIVE, big on spinning rays, with the gifter's name and photo, the combo count and the coins.",
+  "translations": {
+    "es": "El último regalo de tu LIVE, en grande sobre rayos que giran, con el nombre y la foto de quien lo envió, el combo y las monedas.",
+    "pt": "O último presente da sua LIVE, bem grande sobre raios que giram, com o nome e a foto de quem enviou, o combo e as moedas."
+  },
   "private": true,
   "type": "module",
   "scripts": {

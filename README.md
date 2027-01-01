@@ -30,7 +30,7 @@ The folder's name is the overlay's id: kebab-case, and it never changes once rel
 
 ```
 overlays/gift-goal/
-├── package.json   # name @tokio-overlays/<id>, version, description, "build" script
+├── package.json   # name @tokio-overlays/<id>, version, description and its translations, "build" script
 ├── info.yaml      # name, version, config, platforms and size, read by Tokio
 ├── config.yaml    # the settings streamers see in Tokio's gallery (optional)
 ├── preview.png    # shown in Tokio and on the website, 16:9 (optional)
@@ -128,6 +128,10 @@ https://github.com/tokio-app/overlays/releases/latest/download/overlays.json
       "sha256": "…",
       "preview": "https://github.com/tokio-app/overlays/releases/download/v0.2.0/gift-goal.png",
       "description": "A bar that fills up with gifts until it reaches a goal.",
+      "translations": {
+        "es": "Una barra que se llena de regalos hasta llegar a una meta.",
+        "pt": "Uma barra que se enche de presentes até chegar a uma meta."
+      },
       "platforms": ["tiktok", "youtube"],
       "versions": [
         {
@@ -148,23 +152,24 @@ https://github.com/tokio-app/overlays/releases/latest/download/overlays.json
 }
 ```
 
-| Field         | Description                                                             |
-| ------------- | ----------------------------------------------------------------------- |
-| `schema`      | The catalog format. It changes only when a field is renamed or removed. |
-| `release`     | The release this catalog was published with.                            |
-| `id`          | The overlay's folder name. Stable across versions.                      |
-| `name`        | From `info.yaml`.                                                       |
-| `version`     | From `info.yaml`. Compare it to tell whether an overlay was updated.    |
-| `description` | From the overlay's `package.json`.                                      |
-| `config`      | Whether the overlay has settings.                                       |
-| `release`     | The release that holds this version's zip.                              |
-| `url`, `file` | Where to download the zip, and its name.                                |
-| `size`        | The zip's size in bytes.                                                |
-| `sha256`      | The zip's SHA-256, to check the download.                               |
-| `preview`     | The preview image's URL, or `null`.                                     |
-| `platforms`   | Where it works, from `info.yaml`. Missing means every platform.         |
-| `versions`    | Newer versions that need a newer Tokio, newest first. Optional.         |
-| `tokio`       | In `versions`: the first Tokio release that runs that version.          |
+| Field          | Description                                                             |
+| -------------- | ----------------------------------------------------------------------- |
+| `schema`       | The catalog format. It changes only when a field is renamed or removed. |
+| `release`      | The release this catalog was published with.                            |
+| `id`           | The overlay's folder name. Stable across versions.                      |
+| `name`         | From `info.yaml`.                                                       |
+| `version`      | From `info.yaml`. Compare it to tell whether an overlay was updated.    |
+| `description`  | From the overlay's `package.json`, in English.                          |
+| `translations` | The description in other languages, by language code. Optional.         |
+| `config`       | Whether the overlay has settings.                                       |
+| `release`      | The release that holds this version's zip.                              |
+| `url`, `file`  | Where to download the zip, and its name.                                |
+| `size`         | The zip's size in bytes.                                                |
+| `sha256`       | The zip's SHA-256, to check the download.                               |
+| `preview`      | The preview image's URL, or `null`.                                     |
+| `platforms`    | Where it works, from `info.yaml`. Missing means every platform.         |
+| `versions`     | Newer versions that need a newer Tokio, newest first. Optional.         |
+| `tokio`        | In `versions`: the first Tokio release that runs that version.          |
 
 The top-level fields from `name` to `preview` describe the newest version that every Tokio build runs. Newer builds pick the newest of `versions` whose `tokio` they meet, and fall back to the top level.
 

@@ -63,8 +63,10 @@ const CatalogEntrySchema = z.object({
   // Its newest version that every Tokio build runs. Released Tokio builds read only these
   // fields, and strip the ones they don't know.
   ...VersionSchema.shape,
-  // From the overlay's package.json.
+  // From the overlay's package.json, in English, and its other languages by language code.
+  // Optional, since catalogs published before them have none.
   description: z.string(),
+  translations: z.record(z.string(), z.string()).optional(),
   // From info.yaml: the platforms it works on (tiktok, twitch, youtube, kick), left out for any.
   // Optional, since catalogs published before it have none. Tokio and the website read a missing
   // one as every platform.
@@ -159,13 +161,17 @@ try {
     // Every overlay built, or the script stopped above.
     if (!info) continue;
     const old = previous.get(overlay.id);
-    const description = overlay.pkg.description?.trim() ?? "";
-    const platforms = info.platforms === "any" ? undefined : info.platforms;
+    // What lives in the catalog alone, so it changes without a new version.
+    const listing = {
+      description: overlay.pkg.description?.trim() ?? "",
+      translations: overlay.pkg.translations,
+      platforms: info.platforms === "any" ? undefined : info.platforms,
+    };
     const same = old && versionsOf(old).find((v) => v.version === info.version);
 
     if (same && same.release !== version) {
-      // Same zip as before. Only fields that live in the catalog alone are refreshed.
-      entries.push({ ...old, description, platforms });
+      // Same zip as before.
+      entries.push({ ...old, ...listing });
       changes.unchanged.push(overlay.id);
       const warning = await unbumped(overlay, same);
       if (warning) changes.warnings.push(warning);
@@ -189,8 +195,7 @@ try {
       entries.push({
         id: overlay.id,
         ...VersionSchema.parse(old),
-        description,
-        platforms,
+        ...listing,
         versions,
       });
     } else {
@@ -199,7 +204,7 @@ try {
           `${overlay.id} ${info.version} sets no tokio in info.yaml, so every Tokio build gets it and the versions that need a newer Tokio (${old.versions.map((v) => `${v.version} for ${v.tokio}`).join(", ")}) leave the catalog. Keep tokio in the versions after one that needs it.`,
         );
       }
-      entries.push({ id: overlay.id, ...packed, description, platforms });
+      entries.push({ id: overlay.id, ...packed, ...listing });
     }
     if (old) {
       changes.updated.push({

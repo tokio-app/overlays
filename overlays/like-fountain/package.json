@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/like-fountain",
   "version": "1.3.0",
   "description": "Hearts rise from the bottom of the screen for every like, with the viewer's profile picture.",
+  "translations": {
+    "es": "Con cada Me gusta suben corazones desde la parte de abajo de la pantalla, con la foto de perfil del espectador.",
+    "pt": "A cada curtida, corações sobem da parte de baixo da tela, com a foto de perfil do espectador."
+  },
   "private": true,
   "type": "module",
   "scripts": {
