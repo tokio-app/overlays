@@ -4,22 +4,22 @@
 sections:
   - name: Songs
     id: songs
-    translations: { es: Canciones }
+    translations: { es: Canciones, pt: Músicas }
   - name: Look
     id: look
-    translations: { es: Aspecto }
+    translations: { es: Aspecto, pt: Aparência }
   - name: Animations
     id: animations
-    translations: { es: Animaciones }
+    translations: { es: Animaciones, pt: Animações }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Songs up next
     id: next_count
     type: slider
     section: songs
-    translations: { es: Siguientes canciones }
+    translations: { es: Siguientes canciones, pt: Próximas músicas }
     attributes:
       min: 0
       max: 5
@@ -30,7 +30,11 @@ fields:
     type: dropdown
     section: songs
     when: { next_count: { not: 0 } }
-    translations: { es: Cómo se ven las siguientes canciones }
+    translations:
+      {
+        es: Cómo se ven las siguientes canciones,
+        pt: Aparência das próximas músicas,
+      }
     attributes:
       multiple: false
       value: list
@@ -38,36 +42,40 @@ fields:
       options:
         - value: list
           label: List
-          translations: { es: Lista }
+          translations: { es: Lista, pt: Lista }
         - value: covers
           label: List with covers
-          translations: { es: Lista con portadas }
+          translations: { es: Lista con portadas, pt: Lista com capas }
         - value: discs
           label: Covers only
-          translations: { es: Solo portadas }
+          translations: { es: Solo portadas, pt: Só capas }
         - value: ticker
           label: Ticker
-          translations: { es: Marquesina }
+          translations: { es: Marquesina, pt: Letreiro }
         - value: inside
           label: Inside the card
-          translations: { es: Dentro de la tarjeta }
+          translations: { es: Dentro de la tarjeta, pt: Dentro do cartão }
   - name: Text before the next songs
     id: next_label
     type: input
     section: songs
     when: { next_count: { not: 0 } }
-    translations: { es: Texto antes de las siguientes canciones }
+    translations:
+      {
+        es: Texto antes de las siguientes canciones,
+        pt: Texto antes das próximas músicas,
+      }
     attributes:
       mode: text
       placeholder: Up next
-      translations: { es: A continuación }
+      translations: { es: A continuación, pt: A seguir }
       value: Up next
       default: Up next
   - name: Theme
     id: theme
     type: dropdown
     section: look
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -75,15 +83,15 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Layout
     id: layout
     type: dropdown
     section: look
-    translations: { es: Diseño }
+    translations: { es: Diseño, pt: Layout }
     attributes:
       multiple: false
       value: pill
@@ -91,24 +99,24 @@ fields:
       options:
         - value: pill
           label: Pill with a disc
-          translations: { es: Cápsula con disco }
+          translations: { es: Cápsula con disco, pt: Pílula com disco }
         - value: sleeve
           label: Record sleeve
-          translations: { es: Funda de disco }
+          translations: { es: Funda de disco, pt: Capa de disco }
         - value: big
           label: Big cover
-          translations: { es: Portada grande }
+          translations: { es: Portada grande, pt: Capa grande }
         - value: bar
           label: Slim bar
-          translations: { es: Barra delgada }
+          translations: { es: Barra delgada, pt: Barra fina }
         - value: text
           label: Text only
-          translations: { es: Solo texto }
+          translations: { es: Solo texto, pt: Só texto }
   - name: Alignment
     id: align
     type: dropdown
     section: look
-    translations: { es: Alineación }
+    translations: { es: Alineación, pt: Alinhamento }
     attributes:
       multiple: false
       value: left
@@ -116,18 +124,18 @@ fields:
       options:
         - value: left
           label: Left
-          translations: { es: Izquierda }
+          translations: { es: Izquierda, pt: Esquerda }
         - value: center
           label: Center
-          translations: { es: Centro }
+          translations: { es: Centro, pt: Centro }
         - value: right
           label: Right
-          translations: { es: Derecha }
+          translations: { es: Derecha, pt: Direita }
   - name: Font
     id: font
     type: font
     section: look
-    translations: { es: Fuente }
+    translations: { es: Fuente, pt: Fonte }
     attributes:
       value: ""
       default: ""
@@ -135,7 +143,7 @@ fields:
     id: size
     type: slider
     section: look
-    translations: { es: Tamaño (%) }
+    translations: { es: Tamaño (%), pt: "Tamanho (%)" }
     attributes:
       min: 50
       max: 200
@@ -145,7 +153,7 @@ fields:
     id: entrance
     type: dropdown
     section: animations
-    translations: { es: Cómo entra la tarjeta }
+    translations: { es: Cómo entra la tarjeta, pt: Como o cartão entra }
     attributes:
       multiple: false
       value: slide
@@ -153,28 +161,32 @@ fields:
       options:
         - value: slide
           label: Slide
-          translations: { es: Deslizar }
+          translations: { es: Deslizar, pt: Deslizar }
         - value: fade
           label: Fade
-          translations: { es: Fundido }
+          translations: { es: Fundido, pt: Esmaecer }
         - value: pop
           label: Pop
-          translations: { es: Aparición }
+          translations: { es: Aparición, pt: Surgir }
         - value: drop
           label: Drop
-          translations: { es: Caída }
+          translations: { es: Caída, pt: Cair }
         - value: flip
           label: Flip
-          translations: { es: Volteo }
+          translations: { es: Volteo, pt: Virar }
         - value: wipe
           label: Wipe
-          translations: { es: Barrido }
+          translations: { es: Barrido, pt: Cortina }
   - name: Turn the cover while a song plays
     id: spin
     type: toggle
     section: animations
     when: { layout: [pill, sleeve, bar] }
-    translations: { es: Girar la portada mientras suena una canción }
+    translations:
+      {
+        es: Girar la portada mientras suena una canción,
+        pt: Girar a capa enquanto uma música toca,
+      }
     attributes:
       value: true
       default: true
@@ -182,7 +194,7 @@ fields:
     id: card_color
     type: color
     section: colors
-    translations: { es: Tarjeta }
+    translations: { es: Tarjeta, pt: Cartão }
     attributes:
       value: "18181b"
       default: "18181b"
@@ -190,7 +202,7 @@ fields:
     id: text_color
     type: color
     section: colors
-    translations: { es: Texto }
+    translations: { es: Texto, pt: Texto }
     attributes:
       value: f1f5f9
       default: f1f5f9
@@ -198,7 +210,7 @@ fields:
     id: accent_color
     type: color
     section: colors
-    translations: { es: Destacado }
+    translations: { es: Destacado, pt: Destaque }
     attributes:
       value: f43f5e
       default: f43f5e

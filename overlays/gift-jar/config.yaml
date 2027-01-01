@@ -3,22 +3,22 @@
 sections:
   - name: Jar
     id: jar
-    translations: { es: Frasco }
+    translations: { es: Frasco, pt: Pote }
   - name: Gift message
     id: message
-    translations: { es: Mensaje del regalo }
+    translations: { es: Mensaje del regalo, pt: Mensagem do presente }
   - name: Gifter
     id: gifter
-    translations: { es: Quien regala }
+    translations: { es: Quien regala, pt: Quem enviou }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Theme
     id: theme
     type: dropdown
     section: jar
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -26,15 +26,15 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Jar
     id: jar
     type: dropdown
     section: jar
-    translations: { es: Frasco }
+    translations: { es: Frasco, pt: Pote }
     attributes:
       multiple: false
       searchable: false
@@ -43,27 +43,28 @@ fields:
       options:
         - value: mason
           label: Mason jar
-          translations: { es: Frasco de conserva }
+          translations: { es: Frasco de conserva, pt: Pote de conserva }
         - value: apothecary
           label: Candy jar
-          translations: { es: Frasco de dulces }
+          translations: { es: Frasco de dulces, pt: Pote de doces }
         - value: fishbowl
           label: Fishbowl
-          translations: { es: Pecera }
+          translations: { es: Pecera, pt: Aquário }
         - value: tip
           label: Tip jar
-          translations: { es: Frasco de propinas }
+          translations: { es: Frasco de propinas, pt: Pote de gorjetas }
         - value: honey
           label: Honey jar
-          translations: { es: Frasco de miel }
+          translations: { es: Frasco de miel, pt: Pote de mel }
         - value: heart
           label: Heart bowl
-          translations: { es: Cuenco de corazón }
+          translations: { es: Cuenco de corazón, pt: Tigela de coração }
   - name: Gifts the jar holds
     id: max_gifts
     type: slider
     section: jar
-    translations: { es: Regalos que caben en el frasco }
+    translations:
+      { es: Regalos que caben en el frasco, pt: Presentes que cabem no pote }
     attributes:
       min: 30
       max: 1000
@@ -73,7 +74,11 @@ fields:
     id: overflow
     type: toggle
     section: jar
-    translations: { es: Dejar que los regalos se salgan del frasco }
+    translations:
+      {
+        es: Dejar que los regalos se salgan del frasco,
+        pt: Deixar os presentes transbordarem do pote,
+      }
     attributes:
       value: false
       default: false
@@ -81,7 +86,7 @@ fields:
     id: gift_size
     type: slider
     section: jar
-    translations: { es: Tamaño de los regalos }
+    translations: { es: Tamaño de los regalos, pt: Tamanho dos presentes }
     attributes:
       min: 20
       max: 50
@@ -91,7 +96,11 @@ fields:
     id: reset_hours
     type: slider
     section: jar
-    translations: { es: Horas sin regalos para vaciar el frasco }
+    translations:
+      {
+        es: Horas sin regalos para vaciar el frasco,
+        pt: Horas sem presentes para esvaziar o pote,
+      }
     attributes:
       min: 1
       max: 24
@@ -101,7 +110,11 @@ fields:
     id: show_total
     type: toggle
     section: jar
-    translations: { es: Mostrar el total de monedas del frasco }
+    translations:
+      {
+        es: Mostrar el total de monedas del frasco,
+        pt: Mostrar o total de moedas do pote,
+      }
     attributes:
       value: true
       default: true
@@ -109,7 +122,11 @@ fields:
     id: show_message
     type: toggle
     section: message
-    translations: { es: Mostrar un mensaje por cada regalo }
+    translations:
+      {
+        es: Mostrar un mensaje por cada regalo,
+        pt: Mostrar uma mensagem para cada presente,
+      }
     attributes:
       value: true
       default: true
@@ -118,7 +135,8 @@ fields:
     type: slider
     section: message
     when: { show_message: true }
-    translations: { es: Segundos que dura el mensaje }
+    translations:
+      { es: Segundos que dura el mensaje, pt: Segundos que a mensagem fica }
     attributes:
       min: 2
       max: 15
@@ -128,7 +146,11 @@ fields:
     id: show_gifter
     type: toggle
     section: gifter
-    translations: { es: Mostrar a quien envió el último regalo }
+    translations:
+      {
+        es: Mostrar a quien envió el último regalo,
+        pt: Mostrar quem enviou o último presente,
+      }
     attributes:
       value: true
       default: true
@@ -137,7 +159,11 @@ fields:
     type: slider
     section: gifter
     when: { show_gifter: true }
-    translations: { es: Segundos que se queda quien regala }
+    translations:
+      {
+        es: Segundos que se queda quien regala,
+        pt: Segundos que quem enviou fica na tela,
+      }
     attributes:
       min: 3
       max: 30
@@ -147,7 +173,7 @@ fields:
     id: glass_color
     type: color
     section: colors
-    translations: { es: Vidrio }
+    translations: { es: Vidrio, pt: Vidro }
     attributes:
       value: c4d0d8
       default: c4d0d8
@@ -155,7 +181,7 @@ fields:
     id: text_color
     type: color
     section: colors
-    translations: { es: Texto }
+    translations: { es: Texto, pt: Texto }
     attributes:
       value: ffffff
       default: ffffff
@@ -163,7 +189,7 @@ fields:
     id: coin_color
     type: color
     section: colors
-    translations: { es: Monedas }
+    translations: { es: Monedas, pt: Moedas }
     attributes:
       value: ffc93c
       default: ffc93c
@@ -172,7 +198,8 @@ fields:
     type: color
     section: colors
     when: { show_gifter: true }
-    translations: { es: Barra de cuenta regresiva }
+    translations:
+      { es: Barra de cuenta regresiva, pt: Barra de contagem regressiva }
     attributes:
       value: e8222b
       default: e8222b
@@ -180,7 +207,11 @@ fields:
     id: panel_color
     type: color
     section: colors
-    translations: { es: Fondo del mensaje y de quien regala }
+    translations:
+      {
+        es: Fondo del mensaje y de quien regala,
+        pt: Fundo da mensagem e de quem enviou,
+      }
     attributes:
       value: 1f1f23
       default: 1f1f23

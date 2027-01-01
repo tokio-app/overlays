@@ -3,16 +3,16 @@
 sections:
   - name: Hearts
     id: hearts
-    translations: { es: Corazones }
+    translations: { es: Corazones, pt: Corações }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Theme
     id: theme
     type: dropdown
     section: hearts
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -20,15 +20,16 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Where the hearts rise from
     id: origin
     type: dropdown
     section: hearts
-    translations: { es: De dónde suben los corazones }
+    translations:
+      { es: De dónde suben los corazones, pt: De onde os corações sobem }
     attributes:
       multiple: false
       searchable: false
@@ -37,24 +38,25 @@ fields:
       options:
         - value: right
           label: Right
-          translations: { es: Derecha }
+          translations: { es: Derecha, pt: Direita }
         - value: left
           label: Left
-          translations: { es: Izquierda }
+          translations: { es: Izquierda, pt: Esquerda }
         - value: middle
           label: Middle
-          translations: { es: Centro }
+          translations: { es: Centro, pt: Meio }
         - value: sides
           label: Right and left
-          translations: { es: Derecha e izquierda }
+          translations: { es: Derecha e izquierda, pt: Direita e esquerda }
         - value: all
           label: All along the bottom
-          translations: { es: Todo el borde inferior }
+          translations:
+            { es: Todo el borde inferior, pt: Toda a borda de baixo }
   - name: Heart size
     id: heart_size
     type: slider
     section: hearts
-    translations: { es: Tamaño de los corazones }
+    translations: { es: Tamaño de los corazones, pt: Tamanho dos corações }
     attributes:
       min: 20
       max: 120
@@ -64,7 +66,11 @@ fields:
     id: show_pictures
     type: toggle
     section: hearts
-    translations: { es: Mostrar la foto de perfil del espectador }
+    translations:
+      {
+        es: Mostrar la foto de perfil del espectador,
+        pt: Mostrar a foto de perfil do espectador,
+      }
     attributes:
       value: true
       default: true
@@ -72,7 +78,7 @@ fields:
     id: heart_color
     type: color
     section: colors
-    translations: { es: Color de los corazones }
+    translations: { es: Color de los corazones, pt: Cor dos corações }
     attributes:
       value: ff1f2f
       default: ff1f2f
@@ -80,7 +86,8 @@ fields:
     id: second_color
     type: color
     section: colors
-    translations: { es: Segundo color de los corazones }
+    translations:
+      { es: Segundo color de los corazones, pt: Segunda cor dos corações }
     # Quoted, since YAML reads 22e632 as a number.
     attributes:
       value: "22e632"

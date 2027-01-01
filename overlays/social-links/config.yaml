@@ -4,29 +4,29 @@
 sections:
   - name: Accounts
     id: accounts
-    translations: { es: Cuentas }
+    translations: { es: Cuentas, pt: Contas }
   - name: Timing
     id: timing
-    translations: { es: Tiempos }
+    translations: { es: Tiempos, pt: Tempos }
   - name: Card
     id: card
-    translations: { es: Tarjeta }
+    translations: { es: Tarjeta, pt: Cartão }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Shown in this order
     id: accounts
     type: table
     section: accounts
-    translations: { es: Se muestran en este orden }
+    translations: { es: Se muestran en este orden, pt: Aparecem nesta ordem }
     attributes:
       max: 10
       columns:
         - name: Platform
           id: platform
           type: dropdown
-          translations: { es: Plataforma }
+          translations: { es: Plataforma, pt: Plataforma }
           attributes:
             multiple: false
             searchable: true
@@ -84,26 +84,26 @@ fields:
                 label: GitHub
               - value: website
                 label: Website
-                translations: { es: Sitio web }
+                translations: { es: Sitio web, pt: Site }
         - name: Username
           id: username
           type: input
-          translations: { es: Usuario }
+          translations: { es: Usuario, pt: Usuário }
           attributes:
             mode: text
             placeholder: "@yourname"
-            translations: { es: "@tunombre" }
+            translations: { es: "@tunombre", pt: "@seunome" }
             default: ""
         - name: Icon color
           id: icon_color
           type: color
-          translations: { es: Color del ícono }
+          translations: { es: Color del ícono, pt: Ícone }
           attributes:
             default: "f1f5f9"
         - name: Icon background
           id: icon_background
           type: color
-          translations: { es: Fondo del ícono }
+          translations: { es: Fondo del ícono, pt: Fundo }
           attributes:
             default: "f43f5e"
       value:
@@ -136,7 +136,7 @@ fields:
     id: layout
     type: dropdown
     section: accounts
-    translations: { es: Diseño }
+    translations: { es: Diseño, pt: Layout }
     attributes:
       multiple: false
       value: one
@@ -144,15 +144,15 @@ fields:
       options:
         - value: one
           label: One at a time
-          translations: { es: Uno a la vez }
+          translations: { es: Uno a la vez, pt: Uma por vez }
         - value: all
           label: All at once
-          translations: { es: Todos a la vez }
+          translations: { es: Todos a la vez, pt: Todas juntas }
   - name: Seconds per account
     id: account_seconds
     type: slider
     section: accounts
-    translations: { es: Segundos por cuenta }
+    translations: { es: Segundos por cuenta, pt: Segundos por conta }
     attributes:
       min: 3
       max: 30
@@ -162,7 +162,7 @@ fields:
     id: visibility
     type: dropdown
     section: timing
-    translations: { es: Cuándo aparece }
+    translations: { es: Cuándo aparece, pt: Quando aparece }
     attributes:
       multiple: false
       value: always
@@ -170,19 +170,24 @@ fields:
       options:
         - value: always
           label: All the time
-          translations: { es: Todo el tiempo }
+          translations: { es: Todo el tiempo, pt: O tempo todo }
         - value: interval
           label: Every few minutes
-          translations: { es: Cada cierto tiempo }
+          translations: { es: Cada cierto tiempo, pt: De tempos em tempos }
         - value: command
           label: Only on the chat command
-          translations: { es: Solo con el comando de chat }
+          translations:
+            { es: Solo con el comando de chat, pt: Só com o comando de chat }
   - name: Minutes hidden between rounds
     id: hidden_minutes
     type: slider
     section: timing
     when: { visibility: interval }
-    translations: { es: Minutos sin mostrarse entre rondas }
+    translations:
+      {
+        es: Minutos sin mostrarse entre rondas,
+        pt: Minutos sem aparecer entre rodadas,
+      }
     attributes:
       min: 1
       max: 30
@@ -193,7 +198,11 @@ fields:
     type: input
     section: timing
     when: { visibility: [interval, command] }
-    translations: { es: Comando de chat (vacío lo desactiva) }
+    translations:
+      {
+        es: Comando de chat (vacío lo desactiva),
+        pt: Comando de chat (vazio desativa),
+      }
     attributes:
       mode: text
       # Tokio's chat translation leaves messages that start with it as typed
@@ -205,7 +214,7 @@ fields:
     id: theme
     type: dropdown
     section: card
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -213,15 +222,15 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Name shown
     id: text
     type: dropdown
     section: card
-    translations: { es: Nombre que se muestra }
+    translations: { es: Nombre que se muestra, pt: Nome que aparece }
     attributes:
       multiple: false
       value: username
@@ -229,18 +238,18 @@ fields:
       options:
         - value: username
           label: Username
-          translations: { es: Usuario }
+          translations: { es: Usuario, pt: Usuário }
         - value: platform
           label: Platform name
-          translations: { es: Nombre de la plataforma }
+          translations: { es: Nombre de la plataforma, pt: Nome da plataforma }
         - value: both
           label: Both
-          translations: { es: Ambos }
+          translations: { es: Ambos, pt: Ambos }
   - name: Follow button
     id: show_button
     type: toggle
     section: card
-    translations: { es: Botón de seguir }
+    translations: { es: Botón de seguir, pt: Botão de seguir }
     attributes:
       value: true
       default: true
@@ -249,18 +258,22 @@ fields:
     type: input
     section: card
     when: { show_button: true }
-    translations: { es: Texto del botón (vacío deja solo el corazón) }
+    translations:
+      {
+        es: Texto del botón (vacío deja solo el corazón),
+        pt: Texto do botão (vazio deixa só o coração),
+      }
     attributes:
       mode: text
       placeholder: Follow
-      translations: { es: Seguir }
+      translations: { es: Seguir, pt: Seguir }
       value: Follow
       default: Follow
   - name: Font
     id: font
     type: font
     section: card
-    translations: { es: Fuente }
+    translations: { es: Fuente, pt: Fonte }
     attributes:
       value: ""
       default: ""
@@ -268,7 +281,7 @@ fields:
     id: size
     type: slider
     section: card
-    translations: { es: Tamaño (%) }
+    translations: { es: Tamaño (%), pt: "Tamanho (%)" }
     attributes:
       min: 50
       max: 200
@@ -278,7 +291,7 @@ fields:
     id: roundness
     type: slider
     section: card
-    translations: { es: Radio de las esquinas }
+    translations: { es: Radio de las esquinas, pt: Raio dos cantos }
     attributes:
       min: 0
       max: 24
@@ -288,7 +301,7 @@ fields:
     id: align
     type: dropdown
     section: card
-    translations: { es: Alineación }
+    translations: { es: Alineación, pt: Alinhamento }
     attributes:
       multiple: false
       value: left
@@ -296,18 +309,18 @@ fields:
       options:
         - value: left
           label: Left
-          translations: { es: Izquierda }
+          translations: { es: Izquierda, pt: Esquerda }
         - value: center
           label: Center
-          translations: { es: Centro }
+          translations: { es: Centro, pt: Centro }
         - value: right
           label: Right
-          translations: { es: Derecha }
+          translations: { es: Derecha, pt: Direita }
   - name: Transition
     id: transition
     type: dropdown
     section: card
-    translations: { es: Transición }
+    translations: { es: Transición, pt: Transição }
     attributes:
       multiple: false
       value: flip
@@ -315,18 +328,18 @@ fields:
       options:
         - value: flip
           label: Flip
-          translations: { es: Volteo }
+          translations: { es: Volteo, pt: Virar }
         - value: slide
           label: Slide
-          translations: { es: Deslizar }
+          translations: { es: Deslizar, pt: Deslizar }
         - value: fade
           label: Fade
-          translations: { es: Fundido }
+          translations: { es: Fundido, pt: Esmaecer }
   - name: Card
     id: card_color
     type: color
     section: colors
-    translations: { es: Tarjeta }
+    translations: { es: Tarjeta, pt: Cartão }
     attributes:
       value: "18181b"
       default: "18181b"
@@ -334,7 +347,7 @@ fields:
     id: text_color
     type: color
     section: colors
-    translations: { es: Texto }
+    translations: { es: Texto, pt: Texto }
     attributes:
       value: "f1f5f9"
       default: "f1f5f9"
