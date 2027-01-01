@@ -5,16 +5,16 @@ sections:
     id: ranking
   - name: Total likes
     id: total
-    translations: { es: Total de Me gusta }
+    translations: { es: Total de Me gusta, pt: Total de curtidas }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Theme
     id: theme
     type: dropdown
     section: ranking
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -22,15 +22,16 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Viewers shown
     id: max_users
     type: slider
     section: ranking
-    translations: { es: Espectadores que se muestran }
+    translations:
+      { es: Espectadores que se muestran, pt: Espectadores que aparecem }
     attributes:
       min: 3
       max: 20
@@ -40,7 +41,7 @@ fields:
     id: show_crown
     type: toggle
     section: ranking
-    translations: { es: Corona en el primer lugar }
+    translations: { es: Corona en el primer lugar, pt: Coroa no primeiro lugar }
     attributes:
       value: true
       default: true
@@ -48,7 +49,11 @@ fields:
     id: reset_hours
     type: slider
     section: ranking
-    translations: { es: Horas sin Me gusta para empezar de nuevo }
+    translations:
+      {
+        es: Horas sin Me gusta para empezar de nuevo,
+        pt: Horas sem curtidas para recomeçar,
+      }
     attributes:
       min: 1
       max: 24
@@ -58,7 +63,11 @@ fields:
     id: show_total
     type: toggle
     section: total
-    translations: { es: Mostrar el total de Me gusta del LIVE }
+    translations:
+      {
+        es: Mostrar el total de Me gusta del LIVE,
+        pt: Mostrar o total de curtidas da LIVE,
+      }
     attributes:
       value: true
       default: true
@@ -67,18 +76,18 @@ fields:
     type: input
     section: total
     when: { show_total: true }
-    translations: { es: Etiqueta }
+    translations: { es: Etiqueta, pt: Etiqueta }
     attributes:
       mode: text
       placeholder: likes
-      translations: { es: Me gusta }
+      translations: { es: Me gusta, pt: curtidas }
       value: likes
       default: likes
   - name: Names
     id: name_color
     type: color
     section: colors
-    translations: { es: Nombres }
+    translations: { es: Nombres, pt: Nomes }
     attributes:
       value: 3b9ae1
       default: 3b9ae1
@@ -86,7 +95,7 @@ fields:
     id: count_color
     type: color
     section: colors
-    translations: { es: Me gusta y posiciones }
+    translations: { es: Me gusta y posiciones, pt: Curtidas e posições }
     attributes:
       value: e6e6e6
       default: e6e6e6
@@ -94,7 +103,7 @@ fields:
     id: heart_color
     type: color
     section: colors
-    translations: { es: Corazones }
+    translations: { es: Corazones, pt: Corações }
     attributes:
       value: e8222b
       default: e8222b

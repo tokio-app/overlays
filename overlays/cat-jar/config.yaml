@@ -3,19 +3,19 @@
 sections:
   - name: Jar
     id: jar
-    translations: { es: Frasco }
+    translations: { es: Frasco, pt: Pote }
   - name: Gift bubbles
     id: bubbles
-    translations: { es: Burbujas de regalos }
+    translations: { es: Burbujas de regalos, pt: Balões de presentes }
   - name: Top gifter
     id: gifter
-    translations: { es: Quien más regaló }
+    translations: { es: Quien más regaló, pt: Quem mais enviou }
 fields:
   - name: Cat
     id: jar
     type: dropdown
     section: jar
-    translations: { es: Gato }
+    translations: { es: Gato, pt: Gato }
     attributes:
       multiple: false
       searchable: false
@@ -24,15 +24,16 @@ fields:
       options:
         - value: porcelain
           label: Chinese porcelain
-          translations: { es: Porcelana china }
+          translations: { es: Porcelana china, pt: Porcelana chinesa }
         - value: maneki
           label: Lucky cat
-          translations: { es: Gato de la suerte }
+          translations: { es: Gato de la suerte, pt: Gato da sorte }
   - name: Gifts the jar holds
     id: max_gifts
     type: slider
     section: jar
-    translations: { es: Regalos que caben en el frasco }
+    translations:
+      { es: Regalos que caben en el frasco, pt: Presentes que cabem no pote }
     attributes:
       min: 30
       max: 1000
@@ -42,7 +43,11 @@ fields:
     id: overflow
     type: toggle
     section: jar
-    translations: { es: Dejar que los regalos se salgan del frasco }
+    translations:
+      {
+        es: Dejar que los regalos se salgan del frasco,
+        pt: Deixar os presentes transbordarem do pote,
+      }
     attributes:
       value: false
       default: false
@@ -50,7 +55,7 @@ fields:
     id: gift_size
     type: slider
     section: jar
-    translations: { es: Tamaño de los regalos }
+    translations: { es: Tamaño de los regalos, pt: Tamanho dos presentes }
     attributes:
       min: 20
       max: 50
@@ -60,7 +65,11 @@ fields:
     id: reset_hours
     type: slider
     section: jar
-    translations: { es: Horas sin regalos para vaciar el frasco }
+    translations:
+      {
+        es: Horas sin regalos para vaciar el frasco,
+        pt: Horas sem presentes para esvaziar o pote,
+      }
     attributes:
       min: 1
       max: 24
@@ -70,7 +79,11 @@ fields:
     id: show_total
     type: toggle
     section: jar
-    translations: { es: Mostrar el total de monedas del frasco }
+    translations:
+      {
+        es: Mostrar el total de monedas del frasco,
+        pt: Mostrar o total de moedas do pote,
+      }
     attributes:
       value: true
       default: true
@@ -78,7 +91,11 @@ fields:
     id: show_bubbles
     type: toggle
     section: bubbles
-    translations: { es: Mostrar una burbuja por cada regalo }
+    translations:
+      {
+        es: Mostrar una burbuja por cada regalo,
+        pt: Mostrar um balão para cada presente,
+      }
     attributes:
       value: true
       default: true
@@ -87,7 +104,8 @@ fields:
     type: slider
     section: bubbles
     when: { show_bubbles: true }
-    translations: { es: Segundos que dura cada burbuja }
+    translations:
+      { es: Segundos que dura cada burbuja, pt: Segundos que cada balão fica }
     attributes:
       min: 2
       max: 15
@@ -97,7 +115,11 @@ fields:
     id: show_top_gifter
     type: toggle
     section: gifter
-    translations: { es: Mostrar la foto y el nombre de quien más regaló }
+    translations:
+      {
+        es: Mostrar la foto y el nombre de quien más regaló,
+        pt: Mostrar a foto e o nome de quem mais enviou,
+      }
     attributes:
       value: true
       default: true

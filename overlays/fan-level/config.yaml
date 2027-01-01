@@ -4,21 +4,22 @@
 sections:
   - name: Fans
     id: fans
+    translations: { pt: Fãs }
   - name: Look
     id: look
-    translations: { es: Aspecto }
+    translations: { es: Aspecto, pt: Aparência }
   - name: Animations
     id: animations
-    translations: { es: Animaciones }
+    translations: { es: Animaciones, pt: Animações }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: Lowest fan level that shows
     id: min_level
     type: slider
     section: fans
-    translations: { es: Nivel mínimo de fan }
+    translations: { es: Nivel mínimo de fan, pt: Nível mínimo de fã }
     attributes:
       min: 1
       max: 50
@@ -28,7 +29,7 @@ fields:
     id: superfans_only
     type: toggle
     section: fans
-    translations: { es: Solo Super Fans }
+    translations: { es: Solo Super Fans, pt: Só Superfãs }
     attributes:
       value: false
       default: false
@@ -36,7 +37,8 @@ fields:
     id: seconds
     type: slider
     section: fans
-    translations: { es: Segundos que se queda cada fan }
+    translations:
+      { es: Segundos que se queda cada fan, pt: Segundos que cada fã fica }
     attributes:
       min: 2
       max: 15
@@ -46,7 +48,7 @@ fields:
     id: theme
     type: dropdown
     section: look
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -54,15 +56,15 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Name on the banner
     id: shown_name
     type: dropdown
     section: look
-    translations: { es: Nombre en el banner }
+    translations: { es: Nombre en el banner, pt: Nome na faixa }
     attributes:
       multiple: false
       value: name
@@ -70,26 +72,26 @@ fields:
       options:
         - value: name
           label: Name
-          translations: { es: Nombre }
+          translations: { es: Nombre, pt: Nome }
         - value: handle
           label: "@handle"
-          translations: { es: "@usuario" }
+          translations: { es: "@usuario", pt: "@usuário" }
   - name: Text before the level
     id: label
     type: input
     section: look
-    translations: { es: Texto antes del nivel }
+    translations: { es: Texto antes del nivel, pt: Texto antes do nível }
     attributes:
       mode: text
       placeholder: Fan level
-      translations: { es: Nivel de fan }
+      translations: { es: Nivel de fan, pt: Nível de fã }
       value: Fan level
       default: Fan level
   - name: Alignment
     id: align
     type: dropdown
     section: look
-    translations: { es: Alineación }
+    translations: { es: Alineación, pt: Alinhamento }
     attributes:
       multiple: false
       value: left
@@ -97,18 +99,18 @@ fields:
       options:
         - value: left
           label: Left
-          translations: { es: Izquierda }
+          translations: { es: Izquierda, pt: Esquerda }
         - value: center
           label: Center
-          translations: { es: Centro }
+          translations: { es: Centro, pt: Centro }
         - value: right
           label: Right
-          translations: { es: Derecha }
+          translations: { es: Derecha, pt: Direita }
   - name: Font
     id: font
     type: font
     section: look
-    translations: { es: Fuente }
+    translations: { es: Fuente, pt: Fonte }
     attributes:
       value: ""
       default: ""
@@ -116,7 +118,7 @@ fields:
     id: size
     type: slider
     section: look
-    translations: { es: Tamaño (%) }
+    translations: { es: Tamaño (%), pt: "Tamanho (%)" }
     attributes:
       min: 50
       max: 200
@@ -126,7 +128,7 @@ fields:
     id: entrance
     type: dropdown
     section: animations
-    translations: { es: Cómo entra un fan }
+    translations: { es: Cómo entra un fan, pt: Como um fã entra }
     attributes:
       multiple: false
       value: slide
@@ -134,27 +136,27 @@ fields:
       options:
         - value: slide
           label: Slide
-          translations: { es: Deslizar }
+          translations: { es: Deslizar, pt: Deslizar }
         - value: fade
           label: Fade
-          translations: { es: Fundido }
+          translations: { es: Fundido, pt: Esmaecer }
         - value: pop
           label: Pop
-          translations: { es: Aparición }
+          translations: { es: Aparición, pt: Surgir }
         - value: drop
           label: Drop
-          translations: { es: Caída }
+          translations: { es: Caída, pt: Cair }
         - value: flip
           label: Flip
-          translations: { es: Volteo }
+          translations: { es: Volteo, pt: Virar }
         - value: wipe
           label: Wipe
-          translations: { es: Barrido }
+          translations: { es: Barrido, pt: Cortina }
   - name: Super Fan effect
     id: superfan_effect
     type: dropdown
     section: animations
-    translations: { es: Efecto de Super Fan }
+    translations: { es: Efecto de Super Fan, pt: Efeito de Superfã }
     attributes:
       multiple: false
       value: sweep
@@ -162,20 +164,21 @@ fields:
       options:
         - value: sweep
           label: Light sweep
-          translations: { es: Barrido de luz }
+          translations: { es: Barrido de luz, pt: Varredura de luz }
         - value: pulse
           label: Pulsing glow
-          translations: { es: Resplandor pulsante }
+          translations: { es: Resplandor pulsante, pt: Brilho pulsante }
         - value: sparkles
           label: Sparkles
-          translations: { es: Destellos }
+          translations: { es: Destellos, pt: Faíscas }
         - value: none
           label: None
-          translations: { es: Ninguno }
+          translations: { es: Ninguno, pt: Nenhum }
   - name: Banner
     id: banner_color
     type: color
     section: colors
+    translations: { pt: Faixa }
     attributes:
       value: "18181b"
       default: "18181b"
@@ -183,7 +186,7 @@ fields:
     id: name_color
     type: color
     section: colors
-    translations: { es: Texto }
+    translations: { es: Texto, pt: Texto }
     attributes:
       value: f1f5f9
       default: f1f5f9
@@ -191,7 +194,7 @@ fields:
     id: level_color
     type: color
     section: colors
-    translations: { es: Nivel }
+    translations: { es: Nivel, pt: Nível }
     attributes:
       value: f43f5e
       default: f43f5e
@@ -199,6 +202,7 @@ fields:
     id: superfan_color
     type: color
     section: colors
+    translations: { pt: Superfã }
     attributes:
       value: f43f5e
       default: f43f5e

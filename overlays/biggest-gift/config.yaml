@@ -4,22 +4,22 @@
 sections:
   - name: Gift
     id: gift
-    translations: { es: Regalo }
+    translations: { es: Regalo, pt: Presente }
   - name: Look
     id: look
-    translations: { es: Aspecto }
+    translations: { es: Aspecto, pt: Aparência }
   - name: Animations
     id: animations
-    translations: { es: Animaciones }
+    translations: { es: Animaciones, pt: Animações }
   - name: Colors
     id: colors
-    translations: { es: Colores }
+    translations: { es: Colores, pt: Cores }
 fields:
   - name: When it shows
     id: visibility
     type: dropdown
     section: gift
-    translations: { es: Cuándo aparece }
+    translations: { es: Cuándo aparece, pt: Quando aparece }
     attributes:
       multiple: false
       value: always
@@ -27,16 +27,24 @@ fields:
       options:
         - value: always
           label: All the time
-          translations: { es: Todo el tiempo }
+          translations: { es: Todo el tiempo, pt: O tempo todo }
         - value: after_gift
           label: For a few seconds when it changes
-          translations: { es: Unos segundos cuando cambia }
+          translations:
+            {
+              es: Unos segundos cuando cambia,
+              pt: Por alguns segundos quando muda,
+            }
   - name: Seconds it stays after it changes
     id: seconds
     type: slider
     section: gift
     when: { visibility: after_gift }
-    translations: { es: Segundos que se queda después de cambiar }
+    translations:
+      {
+        es: Segundos que se queda después de cambiar,
+        pt: Segundos que fica depois de mudar,
+      }
     attributes:
       min: 3
       max: 60
@@ -46,7 +54,11 @@ fields:
     id: clear_hours
     type: slider
     section: gift
-    translations: { es: Horas sin regalos para quitar el regalo más grande }
+    translations:
+      {
+        es: Horas sin regalos para quitar el regalo más grande,
+        pt: Horas sem presentes para tirar o maior presente,
+      }
     attributes:
       min: 1
       max: 24
@@ -56,18 +68,20 @@ fields:
     id: title
     type: input
     section: gift
-    translations: { es: Título (vacío lo oculta) }
+    translations:
+      { es: Título (vacío lo oculta), pt: Título (vazio para ocultar) }
     attributes:
       mode: text
       placeholder: Biggest gift
-      translations: { es: Regalo más grande }
+      translations: { es: Regalo más grande, pt: Maior presente }
       value: Biggest gift
       default: Biggest gift
   - name: Show the gifter's photo
     id: show_photo
     type: toggle
     section: gift
-    translations: { es: Mostrar la foto de quien regala }
+    translations:
+      { es: Mostrar la foto de quien regala, pt: Mostrar a foto de quem enviou }
     attributes:
       value: true
       default: true
@@ -75,7 +89,7 @@ fields:
     id: show_combo
     type: toggle
     section: gift
-    translations: { es: Mostrar el combo (×5) }
+    translations: { es: Mostrar el combo (×5), pt: Mostrar o combo (×5) }
     attributes:
       value: true
       default: true
@@ -83,7 +97,7 @@ fields:
     id: show_coins
     type: toggle
     section: gift
-    translations: { es: Mostrar las monedas }
+    translations: { es: Mostrar las monedas, pt: Mostrar as moedas }
     attributes:
       value: true
       default: true
@@ -91,7 +105,7 @@ fields:
     id: theme
     type: dropdown
     section: look
-    translations: { es: Tema }
+    translations: { es: Tema, pt: Tema }
     attributes:
       multiple: false
       value: standard
@@ -99,15 +113,15 @@ fields:
       options:
         - value: standard
           label: Standard
-          translations: { es: Estándar }
+          translations: { es: Estándar, pt: Padrão }
         - value: christmas
           label: Christmas
-          translations: { es: Navidad }
+          translations: { es: Navidad, pt: Natal }
   - name: Layout
     id: layout
     type: dropdown
     section: look
-    translations: { es: Diseño }
+    translations: { es: Diseño, pt: Layout }
     attributes:
       multiple: false
       value: stacked
@@ -115,15 +129,15 @@ fields:
       options:
         - value: stacked
           label: Stacked
-          translations: { es: Apilado }
+          translations: { es: Apilado, pt: Empilhado }
         - value: row
           label: In a row
-          translations: { es: En fila }
+          translations: { es: En fila, pt: Em linha }
   - name: Alignment
     id: align
     type: dropdown
     section: look
-    translations: { es: Alineación }
+    translations: { es: Alineación, pt: Alinhamento }
     attributes:
       multiple: false
       value: center
@@ -131,18 +145,18 @@ fields:
       options:
         - value: left
           label: Left
-          translations: { es: Izquierda }
+          translations: { es: Izquierda, pt: Esquerda }
         - value: center
           label: Center
-          translations: { es: Centro }
+          translations: { es: Centro, pt: Centro }
         - value: right
           label: Right
-          translations: { es: Derecha }
+          translations: { es: Derecha, pt: Direita }
   - name: Font
     id: font
     type: font
     section: look
-    translations: { es: Fuente }
+    translations: { es: Fuente, pt: Fonte }
     attributes:
       value: ""
       default: ""
@@ -150,7 +164,7 @@ fields:
     id: size
     type: slider
     section: look
-    translations: { es: Tamaño (%) }
+    translations: { es: Tamaño (%), pt: "Tamanho (%)" }
     attributes:
       min: 50
       max: 200
@@ -160,7 +174,8 @@ fields:
     id: entrance
     type: dropdown
     section: animations
-    translations: { es: Cómo entra un regalo nuevo }
+    translations:
+      { es: Cómo entra un regalo nuevo, pt: Como um presente novo entra }
     attributes:
       multiple: false
       value: pop
@@ -168,24 +183,24 @@ fields:
       options:
         - value: pop
           label: Pop
-          translations: { es: Aparición }
+          translations: { es: Aparición, pt: Surgir }
         - value: drop
           label: Drop
-          translations: { es: Caída }
+          translations: { es: Caída, pt: Cair }
         - value: spin
           label: Spin
-          translations: { es: Giro }
+          translations: { es: Giro, pt: Girar }
         - value: slide
           label: Slide
-          translations: { es: Deslizar }
+          translations: { es: Deslizar, pt: Deslizar }
         - value: fade
           label: Fade
-          translations: { es: Fundido }
+          translations: { es: Fundido, pt: Esmaecer }
   - name: Light behind the gift
     id: light
     type: dropdown
     section: animations
-    translations: { es: Luz detrás del regalo }
+    translations: { es: Luz detrás del regalo, pt: Luz atrás do presente }
     attributes:
       multiple: false
       value: rays
@@ -193,40 +208,40 @@ fields:
       options:
         - value: rays
           label: Rays
-          translations: { es: Rayos }
+          translations: { es: Rayos, pt: Raios }
         - value: sunburst
           label: Sunburst
-          translations: { es: Sol radiante }
+          translations: { es: Sol radiante, pt: Raios de sol }
         - value: spiral
           label: Spiral
-          translations: { es: Espiral }
+          translations: { es: Espiral, pt: Espiral }
         - value: spotlights
           label: Spotlights
-          translations: { es: Reflectores }
+          translations: { es: Reflectores, pt: Holofotes }
         - value: burst
           label: Comic burst
-          translations: { es: Estallido de cómic }
+          translations: { es: Estallido de cómic, pt: Explosão de quadrinhos }
         - value: ripples
           label: Ripples
-          translations: { es: Ondas }
+          translations: { es: Ondas, pt: Ondas }
         - value: star
           label: Star
-          translations: { es: Estrella }
+          translations: { es: Estrella, pt: Estrela }
         - value: hearts
           label: Hearts
-          translations: { es: Corazones }
+          translations: { es: Corazones, pt: Corações }
         - value: glow
           label: Glow
-          translations: { es: Resplandor }
+          translations: { es: Resplandor, pt: Brilho }
         - value: none
           label: None
-          translations: { es: Ninguna }
+          translations: { es: Ninguna, pt: Nenhuma }
   - name: Let the light move
     id: light_moves
     type: toggle
     section: animations
     when: { light: { not: none } }
-    translations: { es: Mover la luz }
+    translations: { es: Mover la luz, pt: Mover a luz }
     attributes:
       value: true
       default: true
@@ -234,7 +249,7 @@ fields:
     id: float
     type: toggle
     section: animations
-    translations: { es: Hacer flotar el regalo }
+    translations: { es: Hacer flotar el regalo, pt: Fazer o presente flutuar }
     attributes:
       value: true
       default: true
@@ -242,7 +257,11 @@ fields:
     id: sparkles
     type: toggle
     section: animations
-    translations: { es: Mostrar destellos cuando entra un regalo }
+    translations:
+      {
+        es: Mostrar destellos cuando entra un regalo,
+        pt: Mostrar faíscas quando um presente entra,
+      }
     attributes:
       value: true
       default: true
@@ -250,7 +269,7 @@ fields:
     id: main_color
     type: color
     section: colors
-    translations: { es: Color principal }
+    translations: { es: Color principal, pt: Cor principal }
     attributes:
       value: f43f5e
       default: f43f5e
@@ -258,7 +277,7 @@ fields:
     id: light_color
     type: color
     section: colors
-    translations: { es: Luz }
+    translations: { es: Luz, pt: Luz }
     attributes:
       value: f43f5e
       default: f43f5e
@@ -266,7 +285,7 @@ fields:
     id: name_color
     type: color
     section: colors
-    translations: { es: Nombre }
+    translations: { es: Nombre, pt: Nome }
     attributes:
       value: f1f5f9
       default: f1f5f9
@@ -274,7 +293,7 @@ fields:
     id: coin_color
     type: color
     section: colors
-    translations: { es: Monedas }
+    translations: { es: Monedas, pt: Moedas }
     attributes:
       value: ffc93c
       default: ffc93c
@@ -282,7 +301,7 @@ fields:
     id: outline_color
     type: color
     section: colors
-    translations: { es: Contorno }
+    translations: { es: Contorno, pt: Contorno }
     attributes:
       value: "18181b"
       default: "18181b"
