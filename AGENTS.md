@@ -24,8 +24,8 @@ Verify changes with `yarn format:check`, `yarn lint`, `yarn typecheck` and `yarn
 
 ## Agent models
 
-- **Planning:** Opus 5.5 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
-- **Implementation subagents:** Sonnet 5.5 at high effort for well-scoped changes that follow existing patterns, such as a new overlay. Otherwise Opus 5.5: medium effort for moderate tasks, high for complex or cross-cutting ones (the release script, the catalog format, the workflows).
+- **Planning:** Opus 5.6 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
+- **Implementation subagents:** Sonnet 5.6 at high effort for well-scoped changes that follow existing patterns, such as a new overlay. Otherwise Opus 5.6: medium effort for moderate tasks, high for complex or cross-cutting ones (the release script, the catalog format, the workflows).
 
 ## Layout
 
