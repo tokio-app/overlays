@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/top-likes",
   "version": "1.3.0",
   "description": "The viewers who sent the most likes, with medals and a crown for the top three.",
+  "translations": {
+    "es": "Los espectadores que más Me gusta enviaron, con medallas y una corona para los tres primeros.",
+    "pt": "Os espectadores que mais enviaram curtidas, com medalhas e uma coroa para os três primeiros."
+  },
   "private": true,
   "type": "module",
   "scripts": {

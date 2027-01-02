@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/fan-level",
   "version": "1.3.0",
   "description": "Your fans take turns on a banner with their fan level and badge, and Super Fans get a glowing rim and a sparkle.",
+  "translations": {
+    "es": "Tus fans se turnan en un banner con su nivel de fan y su insignia, y los Super Fans llevan un borde que brilla y un destello.",
+    "pt": "Seus fãs se revezam em uma faixa com o nível de fã e o selo, e os Superfãs ganham uma borda que brilha e faíscas."
+  },
   "private": true,
   "type": "module",
   "scripts": {

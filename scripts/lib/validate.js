@@ -15,6 +15,9 @@ const ABSOLUTE_PATH_REGEX = /\s(?:src|href)=["']?(\/(?!\/)[^"'\s>]*)/i;
 // The platforms Tokio connects to (PLATFORMS in tokio's src/common/util/platforms.ts).
 const PLATFORMS = ["tiktok", "twitch", "youtube", "kick"];
 
+// Tokio's languages besides English (the files in tokio's src/common/i18n/locales).
+const LANGUAGES = ["es", "pt"];
+
 // A Tokio release, prerelease tag included.
 const TOKIO_VERSION = /^\d+\.\d+\.\d+(-[0-9a-z.]+)?$/i;
 
@@ -39,6 +42,14 @@ export async function validate(overlay) {
 
   if (!overlay.pkg.description?.trim()) {
     errors.push("package.json needs a description, shown in the catalog.");
+  }
+  const missing = LANGUAGES.filter(
+    (code) => !overlay.pkg.translations?.[code]?.trim(),
+  );
+  if (missing.length > 0) {
+    errors.push(
+      `package.json's translations need its description in ${missing.join(" and ")}, shown in the catalog.`,
+    );
   }
 
   const info = await readYAML(overlay.dist, "info.yaml", errors);

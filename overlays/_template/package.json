@@ -2,6 +2,10 @@
   "name": "@tokio-overlays/template",
   "version": "1.0.0",
   "description": "A title and the LIVE's total likes. The starting point for new overlays.",
+  "translations": {
+    "es": "Un título y el total de Me gusta del LIVE. El punto de partida para overlays nuevos.",
+    "pt": "Um título e o total de curtidas da LIVE. O ponto de partida para novos overlays."
+  },
   "private": true,
   "type": "module",
   "scripts": {
